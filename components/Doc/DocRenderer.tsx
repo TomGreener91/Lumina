@@ -1,0 +1,213 @@
+import React, { useEffect, useState } from 'react';
+import { useParams, Navigate, useLocation, Link } from 'react-router-dom';
+import { AutoLinkText } from '../../utils/autoLinker';
+import { TableOfContents } from '../Layout/TableOfContents';
+import { Calendar, Hash, ChevronRight, Home, Edit3, Loader2, Tag } from 'lucide-react';
+import { DocService } from '../../services/DocService';
+import { DocPage, NavItem } from '../../types';
+import { MediaRenderer } from '../Shared/MediaRenderer';
+
+export const DocRenderer = () => {
+  const { docId } = useParams<{ docId: string }>();
+  const location = useLocation();
+  const [currentDoc, setCurrentDoc] = useState<DocPage | null>(null);
+  const [breadcrumbs, setBreadcrumbs] = useState<NavItem[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+
+  // Fetch Doc Content on ID change
+  useEffect(() => {
+    if (!docId) return;
+    setIsLoading(true);
+    
+    // Parallel fetch: Doc content and breadcrumbs structure
+    Promise.all([
+      DocService.getDoc(docId),
+      DocService.getBreadcrumbs(docId)
+    ]).then(([doc, crumbs]) => {
+        setCurrentDoc(doc);
+        setBreadcrumbs(crumbs);
+        setIsLoading(false);
+    });
+  }, [docId]);
+
+  // Handle Hash Scrolling
+  useEffect(() => {
+    if (!isLoading && location.hash) {
+      const id = location.hash.replace('#', '');
+      const element = document.getElementById(id);
+      if (element) {
+        setTimeout(() => {
+          element.scrollIntoView({ behavior: 'smooth' });
+        }, 100);
+      }
+    } else if (!isLoading) {
+        window.scrollTo(0, 0);
+    }
+  }, [location, docId, isLoading]);
+
+  if (isLoading) {
+      return (
+          <div className="flex h-[50vh] w-full items-center justify-center text-slate-400 gap-2">
+              <Loader2 className="w-6 h-6 animate-spin" />
+              <span>Loading documentation...</span>
+          </div>
+      );
+  }
+
+  if (!currentDoc) {
+    if (!docId) return <Navigate to="/docs/introduction" replace />;
+    return (
+      <div className="flex flex-col items-center justify-center h-full text-slate-500 p-12">
+        <h2 className="text-2xl font-bold text-slate-800 mb-2">404 - Document Not Found</h2>
+        <p>The document "{docId}" does not exist in the registry.</p>
+        <button 
+            onClick={() => window.history.back()}
+            className="mt-6 px-4 py-2 bg-brand-600 text-white rounded-md hover:bg-brand-700 transition-colors"
+        >
+            Go Back
+        </button>
+      </div>
+    );
+  }
+
+  // Helper function to render content lines
+  const renderContent = (content: string) => {
+    return content.split('\n').map((line, idx) => {
+      // Check for Markdown Image/Media syntax: ![alt](src)
+      const mediaMatch = line.match(/^!\[(.*?)\]\((.*?)\)$/);
+      
+      if (mediaMatch) {
+        return <MediaRenderer key={idx} alt={mediaMatch[1]} src={mediaMatch[2]} />;
+      }
+      
+      // Regular paragraph
+      // Only render if line has content to avoid too many empty divs, but allow spacing
+      if (!line.trim()) return <br key={idx} />;
+
+      return (
+        <p key={idx} className="mb-4">
+          <AutoLinkText text={line} currentDocId={currentDoc.id} />
+        </p>
+      );
+    });
+  };
+
+  return (
+    <div className="flex flex-col xl:flex-row gap-12 max-w-7xl mx-auto px-4 sm:px-8 py-8">
+      {/* Main Content */}
+      <article className="flex-1 min-w-0">
+        
+        {/* Breadcrumbs */}
+        <nav aria-label="Breadcrumb" className="flex items-center text-sm text-slate-500 mb-6 gap-2">
+            <Link 
+              to="/" 
+              className="flex items-center hover:text-brand-600 hover:bg-slate-100 p-1 -ml-1 rounded transition-colors"
+              title="Home"
+            >
+              <Home className="w-4 h-4" />
+            </Link>
+            
+            {breadcrumbs.map((item, index) => (
+              <React.Fragment key={item.path}>
+                <ChevronRight className="w-3 h-3 text-slate-300 flex-shrink-0" />
+                {index === breadcrumbs.length - 1 ? (
+                   <span className="font-medium text-slate-900 truncate" aria-current="page">
+                     {item.title}
+                   </span>
+                ) : (
+                   <Link 
+                     to={`/docs/${item.path}`} 
+                     className="hover:text-brand-600 transition-colors truncate max-w-[150px]"
+                   >
+                     {item.title}
+                   </Link>
+                )}
+              </React.Fragment>
+            ))}
+        </nav>
+
+        {/* Page Header */}
+        <header className="mb-10 pb-6 border-b border-slate-100 relative group/header">
+            <div className="flex flex-wrap items-center gap-3 mb-4">
+                <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-brand-100 text-brand-700 border border-brand-200">
+                    {currentDoc.category}
+                </span>
+                {currentDoc.lastUpdated && (
+                    <span className="flex items-center gap-1 text-xs text-slate-400 border-l border-slate-200 pl-3">
+                        <Calendar className="w-3 h-3" />
+                        Updated {currentDoc.lastUpdated}
+                    </span>
+                )}
+                
+                {/* Tags Display */}
+                {currentDoc.tags && currentDoc.tags.length > 0 && (
+                    <div className="flex items-center gap-2 border-l border-slate-200 pl-3">
+                        <Tag className="w-3 h-3 text-slate-400" />
+                        <div className="flex gap-1.5 flex-wrap">
+                            {currentDoc.tags.map(tag => (
+                                <span key={tag} className="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded hover:bg-slate-200 cursor-default">
+                                    {tag}
+                                </span>
+                            ))}
+                        </div>
+                    </div>
+                )}
+            </div>
+            
+            <div className="flex justify-between items-start">
+                 <h1 className="text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight mb-4">
+                    {currentDoc.title}
+                 </h1>
+                 <Link 
+                    to={`/edit/${currentDoc.id}`}
+                    className="flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-slate-500 bg-white border border-slate-200 rounded-lg hover:border-brand-300 hover:text-brand-600 transition-colors shadow-sm"
+                 >
+                    <Edit3 className="w-4 h-4" />
+                    Edit Page
+                 </Link>
+            </div>
+            <p className="text-xl text-slate-500 leading-relaxed font-light">
+                Overview of {currentDoc.title} and its relation to other components in the system.
+            </p>
+        </header>
+
+        {/* Sections */}
+        <div className="space-y-12">
+          {currentDoc.sections.map((section) => (
+            <section key={section.id} id={section.id} className="scroll-mt-24 group">
+              <div className="relative">
+                 <a href={`#${section.id}`} className="absolute -left-6 top-1.5 opacity-0 group-hover:opacity-100 transition-opacity text-slate-300 hover:text-brand-500">
+                    <Hash className="w-5 h-5" />
+                 </a>
+                 <h2 className="text-2xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+                    {section.title}
+                 </h2>
+              </div>
+              <div className="text-slate-600 leading-7 text-lg">
+                 {renderContent(section.content)}
+              </div>
+            </section>
+          ))}
+        </div>
+
+        {/* Page Footer */}
+        <div className="mt-16 pt-8 border-t border-slate-200">
+            <div className="flex justify-between items-center">
+                <div className="text-sm text-slate-500">
+                    Copyright &copy; 2023 Lumina Corp. All rights reserved.
+                </div>
+                <div className="flex gap-4">
+                     <Link to={`/edit/${currentDoc.id}`} className="text-slate-400 hover:text-brand-600 transition-colors text-sm">
+                        Suggest Changes
+                    </Link>
+                </div>
+            </div>
+        </div>
+
+      </article>
+
+      {/* Table of Contents - Right Side */}
+      <TableOfContents doc={currentDoc} />
+    </div>
+  );
+};
