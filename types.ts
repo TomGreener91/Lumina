@@ -5,20 +5,28 @@ export interface DocSection {
   content: string;
 }
 
-// The shape of the data as it exists in the "Database" (or file system)
-export interface StoredDoc {
-  id: string;
+// 1. THE MANIFEST ENTRY (Metadata only, small size)
+// This represents what would be in a "docs.json" or "search-index.json"
+export interface DocMetadata {
+  id: string; // The URL slug
   title: string;
   category: string;
-  content: string; // Raw Markdown content
+  summary: string; // A short excerpt for previews (not the full content)
   lastUpdated?: string;
   pinned?: boolean;
   tags?: string[];
+  fileName: string; // The pointer to the static .md file
 }
 
-// The shape of the data consumed by the UI (parsed)
-export interface DocPage extends StoredDoc {
+// 2. THE CONTENT (Fetched on demand)
+export interface DocContent {
+  rawMarkdown: string;
+}
+
+// 3. THE UI MODEL (Metadata + Parsed Sections)
+export interface DocPage extends DocMetadata {
   sections: DocSection[];
+  content: string; // The raw markdown content
 }
 
 // Lightweight metadata for the AutoLinker and Sidebar
@@ -44,7 +52,6 @@ export interface SearchResult {
   matchSnippet: string;
 }
 
-// Simulates a GitHub Pull Request
 export interface PullRequest {
   id: string;
   docId: string;

@@ -1,6 +1,7 @@
+
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { navigationTree, docDatabase } from '../../data/docs';
+import { navigationTree, docRegistry } from '../../data/docs';
 import { ArrowRight, BookOpen, Clock, Pin, Star, Terminal, Layers, ShieldCheck, FileText, Tag, Hash, X, Search, ChevronDown, ChevronUp } from 'lucide-react';
 
 export const HomePage = () => {
@@ -8,55 +9,48 @@ export const HomePage = () => {
   const [tagSearch, setTagSearch] = useState('');
   const [showAllTags, setShowAllTags] = useState(false);
 
-  // Logic to get recent docs (excluding roots to keep it interesting)
+  // Logic to get recent docs (Metadata only)
   const recentDocs = useMemo(() => {
-    return docDatabase
+    return docRegistry
       .filter(d => d.lastUpdated && d.category !== 'Root')
       .sort((a, b) => new Date(b.lastUpdated!).getTime() - new Date(a.lastUpdated!).getTime());
   }, []);
 
   // Logic for pinned docs
   const pinnedDocs = useMemo(() => {
-    return docDatabase.filter(d => d.pinned);
+    return docRegistry.filter(d => d.pinned);
   }, []);
 
   // Logic for Tags
   const allTags = useMemo(() => {
     const counts = new Map<string, number>();
-    docDatabase.forEach(doc => {
+    docRegistry.forEach(doc => {
         doc.tags?.forEach(tag => {
             counts.set(tag, (counts.get(tag) || 0) + 1);
         });
     });
-    // Sort by frequency
     return Array.from(counts.entries())
         .sort((a, b) => b[1] - a[1])
         .map(e => e[0]);
   }, []);
 
-  // Filtered/Displayed Tags based on search and show/hide state
+  // Filtered/Displayed Tags
   const displayedTags = useMemo(() => {
       let tags = allTags;
-      
-      // Filter by search query if exists
       if (tagSearch.trim()) {
           tags = tags.filter(t => t.toLowerCase().includes(tagSearch.toLowerCase()));
       }
-      
-      // If not searching and not expanded, limit to top 10
       if (!tagSearch.trim() && !showAllTags) {
           return tags.slice(0, 10);
       }
-      
       return tags;
   }, [allTags, tagSearch, showAllTags]);
 
   const filteredByTag = useMemo(() => {
       if (!activeTag) return [];
-      return docDatabase.filter(doc => doc.tags?.includes(activeTag));
+      return docRegistry.filter(doc => doc.tags?.includes(activeTag));
   }, [activeTag]);
 
-  // Helper to get icon for section (Hardcoded for demo visual flair)
   const getSectionIcon = (path: string) => {
     switch(path) {
       case 'getting-started': return <Terminal className="w-8 h-8 text-brand-600" />;
@@ -67,7 +61,6 @@ export const HomePage = () => {
     }
   };
 
-  // Height calc: approx 85px per item -> 5 items ~= 425px
   const SCROLL_CONTAINER_CLASS = "max-h-[425px] overflow-y-auto custom-scrollbar pr-2 scroll-smooth";
 
   return (
@@ -113,7 +106,7 @@ export const HomePage = () => {
           </div>
           
           <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8">
-              {/* Tag Controls */}
+              {/* Controls */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                   <div className="text-sm text-slate-500">
                       Select a topic to filter documentation.
@@ -130,7 +123,7 @@ export const HomePage = () => {
                   </div>
               </div>
 
-              {/* Tag Cloud */}
+              {/* Cloud */}
               <div className="flex flex-wrap gap-2 mb-6">
                   {displayedTags.length > 0 ? (
                       displayedTags.map(tag => {
@@ -157,7 +150,6 @@ export const HomePage = () => {
                   )}
               </div>
               
-              {/* Show More / Less Toggle */}
               {!tagSearch && allTags.length > 10 && (
                   <button 
                     onClick={() => setShowAllTags(!showAllTags)}
@@ -171,7 +163,7 @@ export const HomePage = () => {
                   </button>
               )}
 
-              {/* Tag Results */}
+              {/* Results */}
               {activeTag && (
                   <div className="mt-8 pt-8 border-t border-slate-100 animate-in fade-in slide-in-from-top-2 duration-300">
                       <div className="flex items-center justify-between mb-4 pb-2">
@@ -199,7 +191,7 @@ export const HomePage = () => {
                                   </div>
                                   <h4 className="font-bold text-slate-800 group-hover:text-brand-700 mb-1">{doc.title}</h4>
                                   <p className="text-xs text-slate-500 line-clamp-2">
-                                    {doc.content.substring(0, 100).replace(/[#*_]/g, '')}...
+                                    {doc.summary}
                                   </p>
                               </Link>
                           ))}

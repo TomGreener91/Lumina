@@ -1,0 +1,23 @@
+[
+  {"id":"getting-started","title":"Getting Started","content":"This section guides you through the initial setup and philosophy of Lumina. We recommend reading the Introduction first. Contents: Introduction, Installation"},
+  {"id":"introduction","title":"Introduction","content":"Welcome to Lumina. Lumina is a next-generation documentation platform designed to make technical knowledge accessible. Philosophy: We believe that documentation should be living. When you read about Data Flow, you should be able to instantly jump to the definition of API Guidelines."},
+  {"id":"installation","title":"Installation","content":"Prerequisites: Before starting, ensure you have Node.js installed. Quick Setup: Run npm install @lumina/core to get started."},
+  {"id":"core-concepts","title":"Core Concepts","content":"Deep Dive: Understand the underlying Architecture and patterns that power the system."},
+  {"id":"architecture","title":"Architecture","content":"System Overview: The system follows a microservices Architecture. It relies heavily on strict Data Flow patterns. Modules: Key modules include the Auth Service, Payment Gateway."},
+  {"id":"data-flow","title":"Data Flow","content":"Unidirectional Flow: We strictly enforce unidirectional Data Flow. This is similar to how React handles state."},
+  {"id":"standards","title":"Engineering Standards","content":"Code Standards: Strict guidelines for Frontend and Backend development to ensure maintainability."},
+  {"id":"frontend","title":"Frontend Standards","content":"UI Engineering: Our frontend stack is agnostic but opinionated. Whether you use Vue.js or React, we have specific guidelines."},
+  {"id":"vue-js","title":"Vue.js Standards","content":"Component Structure: In Vue.js, use single-file components. State Management: Use Pinia for global state."},
+  {"id":"react-standards","title":"React Standards","content":"Hooks Usage: Custom hooks should be used to abstract logic. React components should remain presentational."},
+  {"id":"backend-standards","title":"Backend Standards","content":"C# & .NET: We use .NET 8 for all new services. Ensure dependency injection is used."},
+  {"id":"api-guidelines","title":"API Guidelines","content":"RESTful Practices: All endpoints must return JSON. Error codes should follow standard HTTP status codes."},
+  {"id":"reference","title":"Reference","content":"About: Glossary and other reference materials."},
+  {"id":"glossary","title":"Glossary","content":"Key Terms: Architecture, Data Flow, Frontend, Backend definitions."},
+  {"id":"deployment","title":"Deployment Strategies","content":"CI/CD: Automated pipelines."},
+  {"id":"security","title":"Security Protocols","content":"Auth: OAuth2 and JWT standards."},
+  {"id":"testing","title":"Testing Frameworks","content":"Unit Tests: Jest and Vitest guidelines."},
+  {"id":"mobile","title":"Mobile Development","content":"React Native: Building for iOS and Android."},
+  {"id":"database","title":"Database Schema","content":"SQL Standards: Naming conventions for tables."},
+  {"id":"cloud","title":"Cloud Infrastructure","content":"AWS: Terraform modules."},
+  {"id":"analytics","title":"Analytics Integration","content":"Tracking: Event schema definition."}
+]

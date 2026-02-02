@@ -1,16 +1,23 @@
-import { docDatabase, navigationTree as initialTree } from '../data/docs';
-import { DocPage, DocManifestItem, SearchResult, PullRequest, NavItem, StoredDoc, DocSection } from '../types';
+
+import { docRegistry, navigationTree as initialTree } from '../data/docs';
+import { DocPage, DocManifestItem, SearchResult, PullRequest, NavItem, DocMetadata, DocSection } from '../types';
 
 /**
- * SIMULATED GITHUB API & ASSET SERVICE
+ * PRODUCTION-SIMULATED DOC SERVICE
+ * 
+ * Fetches actual .md files from /public/docs/
+ * Fetches search-index.json from /public/
  */
 
-// Simulate network latency
+// Simulate slight network latency for realism
 const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
-// IN-MEMORY STATE (Simulating a database/git repo state)
+// IN-MEMORY STATE
 let currentTree: NavItem[] = JSON.parse(JSON.stringify(initialTree));
-let currentDocs: StoredDoc[] = JSON.parse(JSON.stringify(docDatabase));
+const registry: DocMetadata[] = JSON.parse(JSON.stringify(docRegistry));
+
+// Cache the search index after first load
+let searchIndexCache: { id: string, title: string, content: string }[] | null = null;
 
 // Helper to find a node and its parent array in the tree
 const findNodeAndParent = (tree: NavItem[], path: string): { node: NavItem | null, parentArray: NavItem[] | null, index: number } => {
@@ -27,12 +34,10 @@ const findNodeAndParent = (tree: NavItem[], path: string): { node: NavItem | nul
 };
 
 // --- MARKDOWN PARSER ---
-// This splits raw markdown into sections based on H2 (##) headers
 const parseMarkdownToSections = (markdown: string): DocSection[] => {
   const lines = markdown.split('\n');
   const sections: DocSection[] = [];
   
-  // Default first section (if no H2 is found at start)
   let currentSection: DocSection = { 
     id: 'overview', 
     title: 'Overview', 
@@ -44,12 +49,9 @@ const parseMarkdownToSections = (markdown: string): DocSection[] => {
   lines.forEach(line => {
     const h2Match = line.match(/^##\s+(.+)$/);
     if (h2Match) {
-      // If we have accumulated content in the previous section, push it
       if (hasContent) {
         sections.push({ ...currentSection, content: currentSection.content.trim() });
       }
-      
-      // Start new section
       const title = h2Match[1].trim();
       const id = title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
       currentSection = { id, title, content: '' };
@@ -60,7 +62,6 @@ const parseMarkdownToSections = (markdown: string): DocSection[] => {
     }
   });
 
-  // Push the final section
   if (hasContent || sections.length === 0) {
      sections.push({ ...currentSection, content: currentSection.content.trim() });
   }
@@ -74,35 +75,25 @@ export const DocService = {
   // --- READ OPERATIONS ---
 
   async getNavigationTree(): Promise<NavItem[]> {
-      await delay(100);
       return currentTree;
   },
 
   async getBreadcrumbs(docId: string): Promise<NavItem[]> {
-    // Helper to find path recursively
     const findPath = (nodes: NavItem[], targetId: string): NavItem[] | null => {
       for (const node of nodes) {
-        if (node.path === targetId) {
-          return [node];
-        }
+        if (node.path === targetId) return [node];
         if (node.children) {
           const childPath = findPath(node.children, targetId);
-          if (childPath) {
-            return [node, ...childPath];
-          }
+          if (childPath) return [node, ...childPath];
         }
       }
       return null;
     };
-
-    // Calculate immediately, no delay needed for this calc usually, but consistent with service
     return findPath(currentTree, docId) || [];
   },
 
   async getManifest(): Promise<DocManifestItem[]> {
-    await delay(300);
-    // Flatten tree or use database
-    return currentDocs.map(doc => ({
+    return registry.map(doc => ({
       id: doc.id,
       title: doc.title,
       category: doc.category,
@@ -110,63 +101,104 @@ export const DocService = {
     }));
   },
 
+  /**
+   * FETCHES ACTUAL MARKDOWN FILE
+   */
   async getDoc(id: string): Promise<DocPage | null> {
-    await delay(400);
-    const doc = currentDocs.find(d => d.id === id);
-    if (!doc) return null;
+    // 1. Get Metadata
+    const metadata = registry.find(d => d.id === id);
+    if (!metadata) return null;
 
-    // PARSE: Convert Raw Markdown -> Structured Sections for the UI
-    const sections = parseMarkdownToSections(doc.content);
+    // 2. Fetch Content via HTTP
+    try {
+        // In a real build, files are in /public/docs/ which serves at /docs/
+        const response = await fetch(`/docs/${metadata.fileName}`);
+        
+        if (!response.ok) {
+            console.error(`Failed to fetch doc: ${response.statusText}`);
+            return null;
+        }
 
-    return {
-        ...doc,
-        sections
-    };
+        const rawMarkdown = await response.text();
+
+        // 3. Parse
+        const sections = parseMarkdownToSections(rawMarkdown);
+
+        return {
+            ...metadata,
+            sections,
+            content: rawMarkdown
+        };
+    } catch (error) {
+        console.error("Network error loading doc", error);
+        return null;
+    }
   },
 
+  /**
+   * SEARCHES VIA INDEX.JSON
+   */
   async searchDocs(query: string): Promise<SearchResult[]> {
-    await delay(200);
     if (!query.trim()) return [];
     
+    // Load search index if not cached
+    if (!searchIndexCache) {
+        try {
+            const res = await fetch('/search-index.json');
+            if (res.ok) {
+                searchIndexCache = await res.json();
+            } else {
+                searchIndexCache = []; // Fallback empty
+            }
+        } catch (e) {
+            console.error("Failed to load search index", e);
+            searchIndexCache = [];
+        }
+    }
+
     const results: SearchResult[] = [];
     const q = query.toLowerCase();
 
-    currentDocs.forEach(doc => {
-        let isMatch = false;
-        let snippet = '';
-
-        // Search Title
+    // 1. Search Metadata (Registry) - Prioritize Title Matches
+    registry.forEach(doc => {
         if (doc.title.toLowerCase().includes(q)) {
-            isMatch = true;
-            snippet = `Page matching "${query}"`;
-        }
-        // Search Tags
-        else if (doc.tags && doc.tags.some(tag => tag.toLowerCase().includes(q))) {
-            isMatch = true;
+             results.push({
+                pageId: doc.id,
+                pageTitle: doc.title,
+                matchSnippet: `Page matching "${query}"`
+             });
+        } else if (doc.tags?.some(tag => tag.toLowerCase().includes(q))) {
             const matchedTag = doc.tags.find(tag => tag.toLowerCase().includes(q));
-            snippet = `Tagged with "${matchedTag}"`;
-        }
-        
-        // Search Content
-        if (!isMatch) {
-            const contentLower = doc.content.toLowerCase();
-            if (contentLower.includes(q)) {
-                 isMatch = true;
-                 const idx = contentLower.indexOf(q);
-                 const start = Math.max(0, idx - 40);
-                 const end = Math.min(doc.content.length, idx + 60);
-                 snippet = (start > 0 ? '...' : '') + doc.content.substring(start, end) + (end < doc.content.length ? '...' : '');
-            }
-        }
-
-        if (isMatch) {
             results.push({
                 pageId: doc.id,
                 pageTitle: doc.title,
-                matchSnippet: snippet
-            });
+                matchSnippet: `Tagged with "${matchedTag}"`
+             });
         }
     });
+
+    // 2. Search Content (Full Text Index)
+    if (searchIndexCache) {
+        searchIndexCache.forEach(item => {
+            // Avoid duplicates if we already matched the title in step 1
+            if (results.some(r => r.pageId === item.id)) return;
+
+            const contentLower = item.content.toLowerCase();
+            if (contentLower.includes(q)) {
+                const idx = contentLower.indexOf(q);
+                const start = Math.max(0, idx - 40);
+                const end = Math.min(item.content.length, idx + 60);
+                const snippet = (start > 0 ? '...' : '') + item.content.substring(start, end) + (end < item.content.length ? '...' : '');
+                
+                results.push({
+                    pageId: item.id,
+                    pageTitle: item.title,
+                    matchSnippet: snippet
+                });
+            }
+        });
+    }
+
     return results.slice(0, 8);
   },
 
@@ -182,16 +214,19 @@ export const DocService = {
         children: type === 'folder' ? [] : undefined
     };
 
-    // If it's a file, we also need a dummy entry in docDatabase
     if (type === 'file') {
-        currentDocs.push({
+        const fileName = `${slug}.md`;
+        registry.push({
             id: slug,
             title: title,
             category: 'New',
-            content: `## Overview\nStart writing your new documentation here...`,
+            summary: 'New document',
+            fileName: fileName,
             lastUpdated: new Date().toISOString().split('T')[0],
             tags: []
         });
+        // Note: We cannot actually write a file to the server in this demo
+        console.log(`[Simulated] Created file public/docs/${fileName}`);
     }
 
     if (parentPath === 'root') {
@@ -208,15 +243,10 @@ export const DocService = {
 
   async moveNode(itemPath: string, newParentPath: string | 'root'): Promise<void> {
     await delay(500);
-
-    // 1. Remove from old location
     const { node, parentArray, index } = findNodeAndParent(currentTree, itemPath);
     if (!node || !parentArray) throw new Error("Item not found");
-    
-    // Remove
     parentArray.splice(index, 1);
 
-    // 2. Add to new location
     if (newParentPath === 'root') {
         currentTree.push(node);
     } else {
@@ -224,7 +254,6 @@ export const DocService = {
         if (parentNode && parentNode.children) {
             parentNode.children.push(node);
         } else {
-             // Fallback: put back in root if parent failed
              currentTree.push(node);
              throw new Error("Target parent not found");
         }
@@ -247,13 +276,12 @@ export const DocService = {
   async submitChangeRequest(docId: string, newContent: string, summary: string, pinned: boolean): Promise<PullRequest> {
     await delay(1500);
     
-    // Update local in-memory doc for immediate feedback
-    const doc = currentDocs.find(d => d.id === docId);
-    if (doc) {
-        doc.content = newContent;
-        doc.pinned = pinned;
-        // Update lastUpdated to reflect the edit for "Recently Updated" list
-        doc.lastUpdated = new Date().toISOString().split('T')[0];
+    // Update local state for immediate feedback
+    const docMeta = registry.find(d => d.id === docId);
+    if (docMeta) {
+        docMeta.pinned = pinned;
+        docMeta.lastUpdated = new Date().toISOString().split('T')[0];
+        console.log(`[Simulated] Pull Request submitted. Content for ${docMeta.fileName} updated.`);
     }
 
     return {

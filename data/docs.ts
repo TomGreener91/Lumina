@@ -1,4 +1,5 @@
-import { StoredDoc, NavItem } from '../types';
+
+import { DocMetadata, NavItem } from '../types';
 
 export const navigationTree: NavItem[] = [
   {
@@ -15,6 +16,10 @@ export const navigationTree: NavItem[] = [
     children: [
       { title: 'Architecture', path: 'architecture' },
       { title: 'Data Flow', path: 'data-flow' },
+      { title: 'Deployment', path: 'deployment' },
+      { title: 'Database', path: 'database' },
+      { title: 'Cloud Infra', path: 'cloud' },
+      { title: 'Analytics', path: 'analytics' },
     ]
   },
   {
@@ -31,6 +36,9 @@ export const navigationTree: NavItem[] = [
       },
       { title: 'Backend', path: 'backend-standards' },
       { title: 'API Guidelines', path: 'api-guidelines' },
+      { title: 'Security', path: 'security' },
+      { title: 'Testing', path: 'testing' },
+      { title: 'Mobile', path: 'mobile' },
     ]
   },
   {
@@ -42,63 +50,53 @@ export const navigationTree: NavItem[] = [
   }
 ];
 
-// DATA STORE: This mimics a collection of .md files
-export const docDatabase: StoredDoc[] = [
-  // --- ROOTS & FOLDERS ---
+/**
+ * THE MANIFEST (Metadata Registry)
+ * In a real app, this is a JSON file generated at build time.
+ * It does NOT contain the full body content.
+ */
+export const docRegistry: DocMetadata[] = [
+  // --- ROOTS ---
   {
     id: 'getting-started',
     title: 'Getting Started',
     category: 'Root',
     tags: ['guide', 'onboarding'],
-    content: `
-This section guides you through the initial setup and philosophy of Lumina. We recommend reading the Introduction first.
-
-## Contents
-- Introduction
-- Installation
-    `
+    summary: 'Initial setup and philosophy of Lumina.',
+    fileName: 'getting-started.md'
   },
   {
     id: 'core-concepts',
     title: 'Core Concepts',
     category: 'Root',
     tags: ['theory', 'architecture'],
-    content: `
-## Deep Dive
-Understand the underlying Architecture and patterns that power the system.
-    `
+    summary: 'Deep dive into architecture and patterns.',
+    fileName: 'core-concepts.md'
   },
   {
     id: 'standards',
     title: 'Engineering Standards',
     category: 'Root',
     tags: ['guidelines', 'best-practices'],
-    content: `
-## Code Standards
-Strict guidelines for Frontend and Backend development to ensure maintainability.
-    `
+    summary: 'Strict guidelines for Frontend and Backend development.',
+    fileName: 'standards.md'
   },
   {
     id: 'frontend',
     title: 'Frontend Standards',
     category: 'Standards',
     tags: ['frontend', 'ui', 'guidelines'],
-    content: `
-## UI Engineering
-Our frontend stack is agnostic but opinionated. Whether you use Vue.js or React, we have specific guidelines.
-    `
+    summary: 'UI Engineering standards and stack definitions.',
+    fileName: 'frontend.md'
   },
   {
     id: 'reference',
     title: 'Reference',
     category: 'Root',
     tags: ['reference'],
-    content: `
-## About
-Glossary and other reference materials.
-    `
+    summary: 'Glossary and reference materials.',
+    fileName: 'reference.md'
   },
-
   // --- LEAF PAGES ---
   {
     id: 'introduction',
@@ -107,13 +105,8 @@ Glossary and other reference materials.
     lastUpdated: '2023-10-25',
     pinned: true,
     tags: ['onboarding', 'philosophy'],
-    content: `
-## Welcome to Lumina
-Lumina is a next-generation documentation platform designed to make technical knowledge accessible. Unlike traditional static site generators, Lumina features an intelligent Auto-Linker that connects concepts automatically.
-
-## Philosophy
-We believe that documentation should be living. When you read about Data Flow, you should be able to instantly jump to the definition of API Guidelines without manual linking.
-    `
+    summary: 'Welcome to Lumina, the next-generation documentation platform.',
+    fileName: 'introduction.md'
   },
   {
     id: 'installation',
@@ -121,13 +114,8 @@ We believe that documentation should be living. When you read about Data Flow, y
     category: 'Getting Started',
     lastUpdated: '2023-11-01',
     tags: ['setup', 'npm'],
-    content: `
-## Prerequisites
-Before starting, ensure you have Node.js installed. You will also need a basic understanding of Architecture concepts.
-
-## Quick Setup
-Run \`npm install @lumina/core\` to get started. This will pull in all necessary dependencies for the Frontend and Backend.
-    `
+    summary: 'Prerequisites and quick setup guide.',
+    fileName: 'installation.md'
   },
   {
     id: 'architecture',
@@ -136,13 +124,8 @@ Run \`npm install @lumina/core\` to get started. This will pull in all necessary
     lastUpdated: '2023-12-10',
     pinned: true,
     tags: ['architecture', 'backend', 'system-design'],
-    content: `
-## System Overview
-The system follows a microservices Architecture. It relies heavily on strict Data Flow patterns to ensure consistency.
-
-## Modules
-Key modules include the Auth Service, the Payment Gateway, and the Notification Engine. All modules adhere to our API Guidelines.
-    `
+    summary: 'System overview, microservices, and modular design.',
+    fileName: 'architecture.md'
   },
   {
     id: 'data-flow',
@@ -150,10 +133,8 @@ Key modules include the Auth Service, the Payment Gateway, and the Notification 
     category: 'Core Concepts',
     lastUpdated: '2023-11-15',
     tags: ['architecture', 'state-management', 'patterns'],
-    content: `
-## Unidirectional Flow
-We strictly enforce unidirectional Data Flow. This is similar to how React handles state, preventing race conditions.
-    `
+    summary: 'Understanding unidirectional data flow conventions.',
+    fileName: 'data-flow.md'
   },
   {
     id: 'vue-js',
@@ -162,13 +143,8 @@ We strictly enforce unidirectional Data Flow. This is similar to how React handl
     lastUpdated: '2023-12-05',
     pinned: true,
     tags: ['frontend', 'vue', 'javascript'],
-    content: `
-## Component Structure
-In Vue.js, use single-file components. Ensure you follow the Naming Conventions outlined in the Frontend section.
-
-## State Management
-Use Pinia for global state. Avoid prop drilling where possible. Refer to Data Flow for best practices.
-    `
+    summary: 'Component structure and state management for Vue.',
+    fileName: 'vue-js.md'
   },
   {
     id: 'react-standards',
@@ -176,10 +152,8 @@ Use Pinia for global state. Avoid prop drilling where possible. Refer to Data Fl
     category: 'Standards',
     lastUpdated: '2023-12-08',
     tags: ['frontend', 'react', 'hooks'],
-    content: `
-## Hooks Usage
-Custom hooks should be used to abstract logic. React components should remain presentational.
-    `
+    summary: 'Hooks usage and component patterns for React.',
+    fileName: 'react-standards.md'
   },
   {
     id: 'api-guidelines',
@@ -188,10 +162,8 @@ Custom hooks should be used to abstract logic. React components should remain pr
     lastUpdated: '2023-11-20',
     pinned: true,
     tags: ['backend', 'api', 'rest'],
-    content: `
-## RESTful Practices
-All endpoints must return JSON. Error codes should follow standard HTTP status codes. See the Backend section for implementation details.
-    `
+    summary: 'RESTful practices, error codes, and JSON standards.',
+    fileName: 'api-guidelines.md'
   },
   {
     id: 'backend-standards',
@@ -199,10 +171,8 @@ All endpoints must return JSON. Error codes should follow standard HTTP status c
     category: 'Standards',
     lastUpdated: '2023-10-30',
     tags: ['backend', 'csharp', 'dotnet'],
-    content: `
-## C# & .NET
-We use .NET 8 for all new services. Ensure dependency injection is used throughout the Architecture.
-    `
+    summary: 'C# & .NET 8 service requirements.',
+    fileName: 'backend-standards.md'
   },
   {
     id: 'glossary',
@@ -210,15 +180,9 @@ We use .NET 8 for all new services. Ensure dependency injection is used througho
     category: 'Reference',
     lastUpdated: '2023-09-15',
     tags: ['reference', 'definitions'],
-    content: `
-## Key Terms
-**Architecture**: The fundamental structure of the system.
-**Data Flow**: The movement of information between modules.
-**Frontend**: The client-side application (Vue.js or React).
-**Backend**: Server-side logic and databases.
-    `
+    summary: 'Key terms and definitions used in the system.',
+    fileName: 'glossary.md'
   },
-  // --- ADDED FOR SCROLL DEMO ---
   {
     id: 'deployment',
     title: 'Deployment Strategies',
@@ -226,7 +190,8 @@ We use .NET 8 for all new services. Ensure dependency injection is used througho
     lastUpdated: '2023-12-12',
     pinned: true,
     tags: ['devops', 'cicd'],
-    content: `## CI/CD\nAutomated pipelines.`
+    summary: 'CI/CD pipelines and automation strategies.',
+    fileName: 'deployment.md'
   },
   {
     id: 'security',
@@ -235,7 +200,8 @@ We use .NET 8 for all new services. Ensure dependency injection is used througho
     lastUpdated: '2023-12-11',
     pinned: true,
     tags: ['security', 'auth', 'oauth'],
-    content: `## Auth\nOAuth2 and JWT standards.`
+    summary: 'OAuth2, JWT, and general security standards.',
+    fileName: 'security.md'
   },
   {
     id: 'testing',
@@ -244,7 +210,8 @@ We use .NET 8 for all new services. Ensure dependency injection is used througho
     lastUpdated: '2023-12-09',
     pinned: true,
     tags: ['qa', 'testing', 'jest'],
-    content: `## Unit Tests\nJest and Vitest guidelines.`
+    summary: 'Unit testing guidelines using Jest and Vitest.',
+    fileName: 'testing.md'
   },
   {
     id: 'mobile',
@@ -252,7 +219,8 @@ We use .NET 8 for all new services. Ensure dependency injection is used througho
     category: 'Standards',
     lastUpdated: '2023-12-01',
     tags: ['mobile', 'react-native', 'ios', 'android'],
-    content: `## React Native\nBuilding for iOS and Android.`
+    summary: 'Building for iOS and Android with React Native.',
+    fileName: 'mobile.md'
   },
   {
     id: 'database',
@@ -260,7 +228,8 @@ We use .NET 8 for all new services. Ensure dependency injection is used througho
     category: 'Core Concepts',
     lastUpdated: '2023-11-28',
     tags: ['backend', 'database', 'sql'],
-    content: `## SQL Standards\nNaming conventions for tables.`
+    summary: 'SQL naming conventions and schema design.',
+    fileName: 'database.md'
   },
   {
     id: 'cloud',
@@ -268,15 +237,17 @@ We use .NET 8 for all new services. Ensure dependency injection is used througho
     category: 'Core Concepts',
     lastUpdated: '2023-11-25',
     tags: ['devops', 'cloud', 'aws', 'terraform'],
-    content: `## AWS\nTerraform modules.`
+    summary: 'AWS infrastructure and Terraform modules.',
+    fileName: 'cloud.md'
   },
-    {
+  {
     id: 'analytics',
     title: 'Analytics Integration',
     category: 'Core Concepts',
     lastUpdated: '2023-11-22',
     pinned: true,
     tags: ['analytics', 'data', 'tracking'],
-    content: `## Tracking\nEvent schema definition.`
+    summary: 'Event schema definitions and tracking.',
+    fileName: 'analytics.md'
   }
 ];

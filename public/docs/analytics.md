@@ -1,0 +1,2 @@
+## Tracking
+Event schema definition.
