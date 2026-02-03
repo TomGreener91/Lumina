@@ -1,6 +1,6 @@
 
 import { docRegistry, navigationTree as initialTree } from '../data/docs';
-import { DocPage, DocManifestItem, SearchResult, PullRequest, NavItem, DocMetadata, DocSection } from '../types';
+import { DocPage, DocManifestItem, SearchResult, PullRequest, NavItem, DocMetadata, DocSection, DocTocItem } from '../types';
 
 /**
  * PRODUCTION-SIMULATED DOC SERVICE
@@ -34,7 +34,7 @@ const findNodeAndParent = (tree: NavItem[], path: string): { node: NavItem | nul
 };
 
 // --- MARKDOWN PARSER ---
-const parseMarkdown = (raw: string): { frontmatter: any, content: string, sections: DocSection[] } => {
+const parseMarkdown = (raw: string): { frontmatter: any, content: string, sections: DocSection[], toc: DocTocItem[] } => {
   let content = raw;
   const frontmatter: any = {};
 
@@ -46,10 +46,14 @@ const parseMarkdown = (raw: string): { frontmatter: any, content: string, sectio
       // For now, we rely on the pre-built registry for metadata, but we must strip the block from content.
   }
 
-  // 2. Parse Sections
   const lines = content.split('\n');
   const sections: DocSection[] = [];
+  const toc: DocTocItem[] = [];
   
+  // 2. Build Table of Contents & Parse Sections
+  // We keep the "Section" logic (splitting by H2) for the layout, 
+  // but we build a granular TOC for the sidebar.
+
   let currentSection: DocSection = { 
     id: 'overview', 
     title: 'Overview', 
@@ -59,6 +63,16 @@ const parseMarkdown = (raw: string): { frontmatter: any, content: string, sectio
   let hasContent = false;
 
   lines.forEach(line => {
+    // TOC Extraction (H1 - H4)
+    const headerMatch = line.match(/^(#{1,4})\s+(.+)$/);
+    if (headerMatch) {
+      const level = headerMatch[1].length;
+      const text = headerMatch[2].trim();
+      const id = text.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      toc.push({ id, text, level });
+    }
+
+    // Section Splitting (Mainly driven by H2 for layout)
     const h2Match = line.match(/^##\s+(.+)$/);
     if (h2Match) {
       if (hasContent) {
@@ -78,7 +92,7 @@ const parseMarkdown = (raw: string): { frontmatter: any, content: string, sectio
      sections.push({ ...currentSection, content: currentSection.content.trim() });
   }
 
-  return { frontmatter, content, sections };
+  return { frontmatter, content, sections, toc };
 };
 
 
@@ -133,11 +147,12 @@ export const DocService = {
         const rawText = await response.text();
 
         // 3. Parse
-        const { content, sections } = parseMarkdown(rawText);
+        const { content, sections, toc } = parseMarkdown(rawText);
 
         return {
             ...metadata,
             sections,
+            toc,
             content // Return stripped content
         };
     } catch (error) {

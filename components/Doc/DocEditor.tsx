@@ -110,8 +110,12 @@ export const DocEditor = () => {
   // Preview Renderer
   const renderPreview = () => {
      return markdownContent.split('\n').map((line, i) => {
+        // Headers
         if (line.startsWith('## ')) return <h2 key={i} className="text-2xl font-bold mt-8 mb-4">{line.replace('## ', '')}</h2>;
+        if (line.startsWith('### ')) return <h3 key={i} className="text-lg font-bold mt-6 mb-3 text-slate-800">{line.replace('### ', '')}</h3>;
+        if (line.startsWith('#### ')) return <h4 key={i} className="text-base font-bold mt-4 mb-2 text-slate-700">{line.replace('#### ', '')}</h4>;
         
+        // Media
         const mediaMatch = line.match(/^!\[(.*?)\]\((.*?)\)$/);
         if (mediaMatch) {
             return <MediaRenderer key={i} alt={mediaMatch[1]} src={mediaMatch[2]} />;

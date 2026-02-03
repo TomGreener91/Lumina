@@ -18,8 +18,9 @@ export const TableOfContents = ({ doc }: { doc: DocPage }) => {
       { rootMargin: '0px 0px -80% 0px' }
     );
 
-    doc.sections.forEach((section) => {
-      const element = document.getElementById(section.id);
+    // Observe all TOC items
+    doc.toc.forEach((item) => {
+      const element = document.getElementById(item.id);
       if (element) observer.observe(element);
     });
 
@@ -35,6 +36,15 @@ export const TableOfContents = ({ doc }: { doc: DocPage }) => {
       }
   };
 
+  // Determine indentation based on header level
+  const getIndentClass = (level: number) => {
+      switch (level) {
+          case 3: return 'pl-7';
+          case 4: return 'pl-10';
+          default: return 'pl-4'; // Level 2 (H2) or 1 (H1)
+      }
+  };
+
   return (
     <div className="hidden xl:block w-64 flex-shrink-0">
       <div className="sticky top-24 pr-4">
@@ -43,24 +53,28 @@ export const TableOfContents = ({ doc }: { doc: DocPage }) => {
           On this page
         </h5>
         <ul className="space-y-1 relative border-l border-slate-200">
-          {/* Active Indicator Line */}
-          {/* Note: Implementing a moving active indicator line is complex with variable heights, using simple border-l styles instead */}
           
-          {doc.sections.map((section) => {
-             const isActive = activeId === section.id;
+          {doc.toc.map((item) => {
+             // Skip H1 (usually the page title) in the side nav if desired, 
+             // but if user manually added an H1 in content, it will show up.
+             // Generally filtering out 'overview' or main title duplication is good,
+             // but let's just show everything found for now.
+             
+             const isActive = activeId === item.id;
              return (
-              <li key={section.id}>
+              <li key={item.id}>
                 <a
-                  href={`#${section.id}`}
-                  onClick={(e) => handleClick(e, section.id)}
+                  href={`#${item.id}`}
+                  onClick={(e) => handleClick(e, item.id)}
                   className={`
-                    block pl-4 py-1.5 text-sm transition-colors duration-200 border-l-2 -ml-[1px]
+                    block py-1.5 text-sm transition-colors duration-200 border-l-2 -ml-[1px]
+                    ${getIndentClass(item.level)}
                     ${isActive 
                       ? 'border-brand-500 text-brand-600 font-medium' 
                       : 'border-transparent text-slate-500 hover:text-slate-800 hover:border-slate-300'}
                   `}
                 >
-                  {section.title}
+                  {item.text}
                 </a>
               </li>
             );

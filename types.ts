@@ -5,6 +5,12 @@ export interface DocSection {
   content: string;
 }
 
+export interface DocTocItem {
+  id: string;
+  text: string;
+  level: number; // 1, 2, 3, 4
+}
+
 // 1. THE MANIFEST ENTRY (Metadata only, small size)
 // This represents what would be in a "docs.json" or "search-index.json"
 export interface DocMetadata {
@@ -28,6 +34,7 @@ export interface DocContent {
 // 3. THE UI MODEL (Metadata + Parsed Sections)
 export interface DocPage extends DocMetadata {
   sections: DocSection[];
+  toc: DocTocItem[]; // Hierarchical table of contents
   content: string; // The raw markdown content
 }
 

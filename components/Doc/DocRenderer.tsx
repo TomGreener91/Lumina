@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from 'react';
 import { useParams, Navigate, useLocation, Link } from 'react-router-dom';
 import { AutoLinkText } from '../../utils/autoLinker';
@@ -78,6 +79,29 @@ export const DocRenderer = () => {
       
       if (mediaMatch) {
         return <MediaRenderer key={idx} alt={mediaMatch[1]} src={mediaMatch[2]} />;
+      }
+
+      // Check for Subheaders (H3, H4) inside the content
+      const h3Match = line.match(/^###\s+(.+)$/);
+      if (h3Match) {
+          const text = h3Match[1].trim();
+          const id = text.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+          return (
+             <h3 key={idx} id={id} className="text-lg font-bold text-slate-800 mt-6 mb-3 scroll-mt-24">
+                 {text}
+             </h3>
+          );
+      }
+
+      const h4Match = line.match(/^####\s+(.+)$/);
+      if (h4Match) {
+          const text = h4Match[1].trim();
+          const id = text.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+          return (
+             <h4 key={idx} id={id} className="text-base font-bold text-slate-700 mt-4 mb-2 scroll-mt-24">
+                 {text}
+             </h4>
+          );
       }
       
       // Regular paragraph
@@ -175,14 +199,17 @@ export const DocRenderer = () => {
         <div className="space-y-12">
           {currentDoc.sections.map((section) => (
             <section key={section.id} id={section.id} className="scroll-mt-24 group">
-              <div className="relative">
-                 <a href={`#${section.id}`} className="absolute -left-6 top-1.5 opacity-0 group-hover:opacity-100 transition-opacity text-slate-300 hover:text-brand-500">
-                    <Hash className="w-5 h-5" />
-                 </a>
-                 <h2 className="text-2xl font-bold text-slate-800 mb-4 flex items-center gap-2">
-                    {section.title}
-                 </h2>
-              </div>
+              {/* Only render H2 if it's not the generic 'overview' created for content without headers */}
+              {(section.id !== 'overview' || section.title !== 'Overview') && (
+                  <div className="relative">
+                     <a href={`#${section.id}`} className="absolute -left-6 top-1.5 opacity-0 group-hover:opacity-100 transition-opacity text-slate-300 hover:text-brand-500">
+                        <Hash className="w-5 h-5" />
+                     </a>
+                     <h2 className="text-2xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+                        {section.title}
+                     </h2>
+                  </div>
+              )}
               <div className="text-slate-600 leading-7 text-lg">
                  {renderContent(section.content)}
               </div>
