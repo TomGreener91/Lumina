@@ -34,8 +34,20 @@ const findNodeAndParent = (tree: NavItem[], path: string): { node: NavItem | nul
 };
 
 // --- MARKDOWN PARSER ---
-const parseMarkdownToSections = (markdown: string): DocSection[] => {
-  const lines = markdown.split('\n');
+const parseMarkdown = (raw: string): { frontmatter: any, content: string, sections: DocSection[] } => {
+  let content = raw;
+  const frontmatter: any = {};
+
+  // 1. Strip Frontmatter (simple regex)
+  const fmMatch = raw.match(/^---\n([\s\S]*?)\n---\n/);
+  if (fmMatch) {
+      content = raw.replace(fmMatch[0], '');
+      // We could parse yaml here if we needed to override registry data dynamically
+      // For now, we rely on the pre-built registry for metadata, but we must strip the block from content.
+  }
+
+  // 2. Parse Sections
+  const lines = content.split('\n');
   const sections: DocSection[] = [];
   
   let currentSection: DocSection = { 
@@ -66,7 +78,7 @@ const parseMarkdownToSections = (markdown: string): DocSection[] => {
      sections.push({ ...currentSection, content: currentSection.content.trim() });
   }
 
-  return sections;
+  return { frontmatter, content, sections };
 };
 
 
@@ -111,7 +123,6 @@ export const DocService = {
 
     // 2. Fetch Content via HTTP
     try {
-        // In a real build, files are in /public/docs/ which serves at /docs/
         const response = await fetch(`/docs/${metadata.fileName}`);
         
         if (!response.ok) {
@@ -119,15 +130,15 @@ export const DocService = {
             return null;
         }
 
-        const rawMarkdown = await response.text();
+        const rawText = await response.text();
 
         // 3. Parse
-        const sections = parseMarkdownToSections(rawMarkdown);
+        const { content, sections } = parseMarkdown(rawText);
 
         return {
             ...metadata,
             sections,
-            content: rawMarkdown
+            content // Return stripped content
         };
     } catch (error) {
         console.error("Network error loading doc", error);
@@ -273,7 +284,14 @@ export const DocService = {
     }
   },
 
-  async submitChangeRequest(docId: string, newContent: string, summary: string, pinned: boolean): Promise<PullRequest> {
+  async submitChangeRequest(
+    docId: string, 
+    newContent: string, 
+    summary: string, 
+    pinned: boolean, 
+    icon?: string, 
+    color?: string
+  ): Promise<PullRequest> {
     await delay(1500);
     
     // Update local state for immediate feedback
@@ -281,8 +299,25 @@ export const DocService = {
     if (docMeta) {
         docMeta.pinned = pinned;
         docMeta.lastUpdated = new Date().toISOString().split('T')[0];
+        if (icon !== undefined) docMeta.icon = icon;
+        if (color) docMeta.color = color;
+        
         console.log(`[Simulated] Pull Request submitted. Content for ${docMeta.fileName} updated.`);
     }
+
+    // Update Navigation Tree Icons/Colors if they exist there too
+    // (In a real app, nav tree is rebuilt from registry, but here we sync partially)
+    const updateNode = (nodes: NavItem[]) => {
+      for (const node of nodes) {
+        if (node.path === docId) {
+          if (icon !== undefined) node.icon = icon;
+          if (color) node.color = color;
+          return;
+        }
+        if (node.children) updateNode(node.children);
+      }
+    };
+    updateNode(currentTree);
 
     return {
       id: Math.random().toString(36).substr(2, 9),

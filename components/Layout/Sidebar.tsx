@@ -1,9 +1,10 @@
+
 import React, { useState, useEffect } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { NavItem } from '../../types';
-import { ChevronDown, ChevronRight, FileText, Folder, FolderOpen, Settings2 } from 'lucide-react';
+import { ChevronDown, ChevronRight, Folder, FolderOpen, Settings2 } from 'lucide-react';
 import { StructureManagerModal } from '../Doc/StructureManagerModal';
-import { DocService } from '../../services/DocService';
+import { getIconComponent, getColorClass } from '../../utils/iconMap';
 
 interface TreeNodeProps {
   item: NavItem;
@@ -24,6 +25,11 @@ const TreeNode: React.FC<TreeNodeProps> = ({ item, depth = 0 }) => {
   const [isOpen, setIsOpen] = useState(() => hasActiveChild(item));
   const hasChildren = item.children && item.children.length > 0;
   const paddingLeft = depth * 16 + 12;
+
+  // Resolve Custom Icon and Color
+  const CustomIcon = item.icon ? getIconComponent(item.icon) : null;
+  // Get specific text color if defined, otherwise default logic handles it
+  const customTextColor = item.color ? getColorClass(item.color).split(' ')[0] : 'text-slate-400';
 
   // Sync open state if deep linking occurs
   useEffect(() => {
@@ -70,10 +76,21 @@ const TreeNode: React.FC<TreeNodeProps> = ({ item, depth = 0 }) => {
         >
              {/* Icon Logic */}
              {hasChildren ? (
-                 isOpen ? <FolderOpen className={`w-4 h-4 ${isActive ? 'text-brand-500' : 'text-slate-400'}`} /> 
+                 // --- FOLDER ---
+                 CustomIcon ? (
+                    <CustomIcon className={`w-4 h-4 ${isActive ? 'text-brand-600' : customTextColor}`} />
+                 ) : (
+                    isOpen 
+                        ? <FolderOpen className={`w-4 h-4 ${isActive ? 'text-brand-500' : 'text-slate-400'}`} /> 
                         : <Folder className={`w-4 h-4 ${isActive ? 'text-brand-500' : 'text-slate-400'}`} />
+                 )
              ) : (
-                 <div className={`w-1.5 h-1.5 rounded-full ${isActive ? 'bg-brand-500' : 'bg-slate-300 group-hover:bg-slate-400'}`} />
+                 // --- FILE ---
+                 CustomIcon ? (
+                    <CustomIcon className={`w-4 h-4 ${isActive ? 'text-brand-600' : customTextColor} opacity-90`} />
+                 ) : (
+                    <div className={`w-1.5 h-1.5 rounded-full ${isActive ? 'bg-brand-500' : 'bg-slate-300 group-hover:bg-slate-400'}`} />
+                 )
              )}
              
              <span className="truncate">{item.title}</span>
@@ -102,15 +119,7 @@ interface SidebarProps {
 
 export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose, items, title, rootPath }) => {
   const [isManagerOpen, setIsManagerOpen] = useState(false);
-  
-  // Since we are modifying the tree, we need local state to trigger re-renders
-  // In a real app with React Query, this would be automatic.
-  // We'll use a hacky increment to force re-fetch or rely on the parent updating
-  // For this demo, we'll force a reload of the layout, but actually, 
-  // MainLayout passes 'items' down.
-  // To keep it simple: We just won't see the update until we refresh OR 
-  // we would need to lift the state up to MainLayout.
-  // Given the constraints, I'll refresh the page after update.
+
   const handleUpdate = () => {
       window.location.reload();
   };

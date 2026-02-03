@@ -5,6 +5,8 @@ export const navigationTree: NavItem[] = [
   {
     title: 'Getting Started',
     path: 'getting-started',
+    icon: 'Terminal',
+    color: 'blue',
     children: [
       { title: 'Introduction', path: 'introduction' },
       { title: 'Installation', path: 'installation' },
@@ -13,6 +15,8 @@ export const navigationTree: NavItem[] = [
   {
     title: 'Core Concepts',
     path: 'core-concepts',
+    icon: 'Layers',
+    color: 'purple',
     children: [
       { title: 'Architecture', path: 'architecture' },
       { title: 'Data Flow', path: 'data-flow' },
@@ -25,13 +29,56 @@ export const navigationTree: NavItem[] = [
   {
     title: 'Standards',
     path: 'standards',
+    icon: 'ShieldCheck',
+    color: 'emerald',
     children: [
       { 
         title: 'Frontend',
         path: 'frontend',
+        icon: 'Code',
+        color: 'blue',
         children: [
-          { title: 'Vue.js', path: 'vue-js' },
+          { 
+            title: 'Vue.js', 
+            path: 'vue-js',
+            icon: 'Zap',
+            color: 'emerald'
+          },
           { title: 'React', path: 'react-standards' }
+        ]
+      },
+      {
+        title: 'Design System',
+        path: 'design-system',
+        icon: 'Layout',
+        color: 'rose',
+        children: [
+          { 
+            title: 'Principles', 
+            path: 'principles',
+            icon: 'BookOpen',
+            color: 'rose'
+          },
+          {
+            title: 'Components',
+            path: 'components',
+            icon: 'Box',
+            color: 'indigo',
+            children: [
+              { 
+                title: 'Buttons', 
+                path: 'buttons', 
+                icon: 'Zap', 
+                color: 'amber' 
+              },
+              { 
+                title: 'Inputs', 
+                path: 'inputs', 
+                icon: 'Terminal', 
+                color: 'blue' 
+              }
+            ]
+          }
         ]
       },
       { title: 'Backend', path: 'backend-standards' },
@@ -42,8 +89,19 @@ export const navigationTree: NavItem[] = [
     ]
   },
   {
+    title: 'Community',
+    path: 'community',
+    icon: 'Globe',
+    color: 'cyan',
+    children: [
+      { title: 'Contributing', path: 'contributing', icon: 'GitPullRequest', color: 'cyan' },
+    ]
+  },
+  {
     title: 'Reference',
     path: 'reference',
+    icon: 'BookOpen',
+    color: 'amber',
     children: [
       { title: 'Glossary', path: 'glossary' },
     ]
@@ -63,7 +121,9 @@ export const docRegistry: DocMetadata[] = [
     category: 'Root',
     tags: ['guide', 'onboarding'],
     summary: 'Initial setup and philosophy of Lumina.',
-    fileName: 'getting-started.md'
+    fileName: 'getting-started/index.md',
+    icon: 'Terminal',
+    color: 'blue'
   },
   {
     id: 'core-concepts',
@@ -71,7 +131,9 @@ export const docRegistry: DocMetadata[] = [
     category: 'Root',
     tags: ['theory', 'architecture'],
     summary: 'Deep dive into architecture and patterns.',
-    fileName: 'core-concepts.md'
+    fileName: 'core-concepts/index.md',
+    icon: 'Layers',
+    color: 'purple'
   },
   {
     id: 'standards',
@@ -79,7 +141,9 @@ export const docRegistry: DocMetadata[] = [
     category: 'Root',
     tags: ['guidelines', 'best-practices'],
     summary: 'Strict guidelines for Frontend and Backend development.',
-    fileName: 'standards.md'
+    fileName: 'standards/index.md',
+    icon: 'ShieldCheck',
+    color: 'emerald'
   },
   {
     id: 'frontend',
@@ -87,7 +151,19 @@ export const docRegistry: DocMetadata[] = [
     category: 'Standards',
     tags: ['frontend', 'ui', 'guidelines'],
     summary: 'UI Engineering standards and stack definitions.',
-    fileName: 'frontend.md'
+    fileName: 'standards/frontend/index.md',
+    icon: 'Code',
+    color: 'blue'
+  },
+  {
+    id: 'community',
+    title: 'Community',
+    category: 'Root',
+    tags: ['community', 'open-source'],
+    summary: 'Join the Lumina community and contribute.',
+    fileName: 'community/index.md',
+    icon: 'Globe',
+    color: 'cyan'
   },
   {
     id: 'reference',
@@ -95,9 +171,74 @@ export const docRegistry: DocMetadata[] = [
     category: 'Root',
     tags: ['reference'],
     summary: 'Glossary and reference materials.',
-    fileName: 'reference.md'
+    fileName: 'reference/index.md',
+    icon: 'BookOpen',
+    color: 'amber'
   },
-  // --- LEAF PAGES ---
+  // --- COMMUNITY ---
+  {
+    id: 'contributing',
+    title: 'Contributing',
+    category: 'Community',
+    tags: ['contribution', 'git'],
+    summary: 'How to contribute to the Lumina codebase.',
+    fileName: 'community/contributing.md',
+    icon: 'GitPullRequest',
+    color: 'cyan'
+  },
+  // --- DESIGN SYSTEM & NESTED ---
+  {
+    id: 'design-system',
+    title: 'Design System',
+    category: 'Standards',
+    tags: ['design', 'ui', 'ux'],
+    summary: 'Our unified visual design language and component library.',
+    fileName: 'standards/design-system/index.md',
+    icon: 'Layout',
+    color: 'rose'
+  },
+  {
+    id: 'principles',
+    title: 'Design Principles',
+    category: 'Design System',
+    tags: ['design', 'philosophy'],
+    summary: 'Core principles: Clarity, Efficiency, and Consistency.',
+    fileName: 'standards/design-system/principles.md',
+    icon: 'BookOpen',
+    color: 'rose'
+  },
+  {
+    id: 'components',
+    title: 'UI Components',
+    category: 'Design System',
+    tags: ['ui', 'library'],
+    summary: 'Reusable React and Vue components.',
+    fileName: 'standards/design-system/components/index.md',
+    icon: 'Box',
+    color: 'indigo'
+  },
+  {
+    id: 'buttons',
+    title: 'Buttons',
+    category: 'Components',
+    tags: ['ui', 'components', 'interactive'],
+    summary: 'Primary, Secondary, and Ghost button styles.',
+    fileName: 'standards/design-system/components/buttons.md',
+    icon: 'Zap',
+    color: 'amber'
+  },
+  {
+    id: 'inputs',
+    title: 'Inputs & Forms',
+    category: 'Components',
+    tags: ['ui', 'components', 'forms'],
+    summary: 'Text inputs, checkboxes, and validation states.',
+    fileName: 'standards/design-system/components/inputs.md',
+    icon: 'Terminal',
+    color: 'blue'
+  },
+
+  // --- EXISTING LEAF PAGES ---
   {
     id: 'introduction',
     title: 'Introduction',
@@ -106,7 +247,7 @@ export const docRegistry: DocMetadata[] = [
     pinned: true,
     tags: ['onboarding', 'philosophy'],
     summary: 'Welcome to Lumina, the next-generation documentation platform.',
-    fileName: 'introduction.md'
+    fileName: 'getting-started/introduction.md'
   },
   {
     id: 'installation',
@@ -115,7 +256,7 @@ export const docRegistry: DocMetadata[] = [
     lastUpdated: '2023-11-01',
     tags: ['setup', 'npm'],
     summary: 'Prerequisites and quick setup guide.',
-    fileName: 'installation.md'
+    fileName: 'getting-started/installation.md'
   },
   {
     id: 'architecture',
@@ -125,7 +266,8 @@ export const docRegistry: DocMetadata[] = [
     pinned: true,
     tags: ['architecture', 'backend', 'system-design'],
     summary: 'System overview, microservices, and modular design.',
-    fileName: 'architecture.md'
+    fileName: 'core-concepts/architecture.md',
+    icon: 'Server'
   },
   {
     id: 'data-flow',
@@ -134,7 +276,8 @@ export const docRegistry: DocMetadata[] = [
     lastUpdated: '2023-11-15',
     tags: ['architecture', 'state-management', 'patterns'],
     summary: 'Understanding unidirectional data flow conventions.',
-    fileName: 'data-flow.md'
+    fileName: 'core-concepts/data-flow.md',
+    icon: 'Activity'
   },
   {
     id: 'vue-js',
@@ -144,7 +287,9 @@ export const docRegistry: DocMetadata[] = [
     pinned: true,
     tags: ['frontend', 'vue', 'javascript'],
     summary: 'Component structure and state management for Vue.',
-    fileName: 'vue-js.md'
+    fileName: 'standards/frontend/vue-js.md',
+    icon: 'Zap',
+    color: 'emerald'
   },
   {
     id: 'react-standards',
@@ -153,7 +298,7 @@ export const docRegistry: DocMetadata[] = [
     lastUpdated: '2023-12-08',
     tags: ['frontend', 'react', 'hooks'],
     summary: 'Hooks usage and component patterns for React.',
-    fileName: 'react-standards.md'
+    fileName: 'standards/frontend/react-standards.md'
   },
   {
     id: 'api-guidelines',
@@ -163,7 +308,8 @@ export const docRegistry: DocMetadata[] = [
     pinned: true,
     tags: ['backend', 'api', 'rest'],
     summary: 'RESTful practices, error codes, and JSON standards.',
-    fileName: 'api-guidelines.md'
+    fileName: 'standards/api-guidelines.md',
+    icon: 'Cloud'
   },
   {
     id: 'backend-standards',
@@ -172,7 +318,8 @@ export const docRegistry: DocMetadata[] = [
     lastUpdated: '2023-10-30',
     tags: ['backend', 'csharp', 'dotnet'],
     summary: 'C# & .NET 8 service requirements.',
-    fileName: 'backend-standards.md'
+    fileName: 'standards/backend-standards.md',
+    icon: 'Code'
   },
   {
     id: 'glossary',
@@ -181,7 +328,7 @@ export const docRegistry: DocMetadata[] = [
     lastUpdated: '2023-09-15',
     tags: ['reference', 'definitions'],
     summary: 'Key terms and definitions used in the system.',
-    fileName: 'glossary.md'
+    fileName: 'reference/glossary.md'
   },
   {
     id: 'deployment',
@@ -191,7 +338,8 @@ export const docRegistry: DocMetadata[] = [
     pinned: true,
     tags: ['devops', 'cicd'],
     summary: 'CI/CD pipelines and automation strategies.',
-    fileName: 'deployment.md'
+    fileName: 'core-concepts/deployment.md',
+    icon: 'Box'
   },
   {
     id: 'security',
@@ -201,7 +349,8 @@ export const docRegistry: DocMetadata[] = [
     pinned: true,
     tags: ['security', 'auth', 'oauth'],
     summary: 'OAuth2, JWT, and general security standards.',
-    fileName: 'security.md'
+    fileName: 'standards/security.md',
+    icon: 'Lock'
   },
   {
     id: 'testing',
@@ -211,7 +360,8 @@ export const docRegistry: DocMetadata[] = [
     pinned: true,
     tags: ['qa', 'testing', 'jest'],
     summary: 'Unit testing guidelines using Jest and Vitest.',
-    fileName: 'testing.md'
+    fileName: 'standards/testing.md',
+    icon: 'Zap'
   },
   {
     id: 'mobile',
@@ -220,7 +370,8 @@ export const docRegistry: DocMetadata[] = [
     lastUpdated: '2023-12-01',
     tags: ['mobile', 'react-native', 'ios', 'android'],
     summary: 'Building for iOS and Android with React Native.',
-    fileName: 'mobile.md'
+    fileName: 'standards/mobile.md',
+    icon: 'Smartphone'
   },
   {
     id: 'database',
@@ -229,7 +380,8 @@ export const docRegistry: DocMetadata[] = [
     lastUpdated: '2023-11-28',
     tags: ['backend', 'database', 'sql'],
     summary: 'SQL naming conventions and schema design.',
-    fileName: 'database.md'
+    fileName: 'core-concepts/database.md',
+    icon: 'Database'
   },
   {
     id: 'cloud',
@@ -238,7 +390,8 @@ export const docRegistry: DocMetadata[] = [
     lastUpdated: '2023-11-25',
     tags: ['devops', 'cloud', 'aws', 'terraform'],
     summary: 'AWS infrastructure and Terraform modules.',
-    fileName: 'cloud.md'
+    fileName: 'core-concepts/cloud.md',
+    icon: 'Cloud'
   },
   {
     id: 'analytics',
@@ -248,6 +401,7 @@ export const docRegistry: DocMetadata[] = [
     pinned: true,
     tags: ['analytics', 'data', 'tracking'],
     summary: 'Event schema definitions and tracking.',
-    fileName: 'analytics.md'
+    fileName: 'core-concepts/analytics.md',
+    icon: 'Activity'
   }
 ];

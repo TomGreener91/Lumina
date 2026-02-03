@@ -16,6 +16,8 @@ export interface DocMetadata {
   pinned?: boolean;
   tags?: string[];
   fileName: string; // The pointer to the static .md file
+  icon?: string; // Icon name for the section/page
+  color?: string; // Color theme for the section
 }
 
 // 2. THE CONTENT (Fetched on demand)
@@ -42,6 +44,8 @@ export interface NavItem {
   path: string;
   children?: NavItem[];
   isOpen?: boolean;
+  icon?: string;
+  color?: string;
 }
 
 export interface SearchResult {

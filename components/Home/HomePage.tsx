@@ -2,7 +2,8 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { navigationTree, docRegistry } from '../../data/docs';
-import { ArrowRight, BookOpen, Clock, Pin, Star, Terminal, Layers, ShieldCheck, FileText, Tag, Hash, X, Search, ChevronDown, ChevronUp } from 'lucide-react';
+import { ArrowRight, Clock, Pin, Hash, X, Search, ChevronDown, ChevronUp, Tag, FileText } from 'lucide-react';
+import { getIconComponent, getColorClass } from '../../utils/iconMap';
 
 export const HomePage = () => {
   const [activeTag, setActiveTag] = useState<string | null>(null);
@@ -51,16 +52,6 @@ export const HomePage = () => {
       return docRegistry.filter(doc => doc.tags?.includes(activeTag));
   }, [activeTag]);
 
-  const getSectionIcon = (path: string) => {
-    switch(path) {
-      case 'getting-started': return <Terminal className="w-8 h-8 text-brand-600" />;
-      case 'core-concepts': return <Layers className="w-8 h-8 text-purple-600" />;
-      case 'standards': return <ShieldCheck className="w-8 h-8 text-emerald-600" />;
-      case 'reference': return <BookOpen className="w-8 h-8 text-amber-600" />;
-      default: return <FileText className="w-8 h-8 text-slate-600" />;
-    }
-  };
-
   const SCROLL_CONTAINER_CLASS = "max-h-[425px] overflow-y-auto custom-scrollbar pr-2 scroll-smooth";
 
   return (
@@ -79,21 +70,29 @@ export const HomePage = () => {
 
       {/* Main Sections Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
-        {navigationTree.map((item) => (
-          <Link 
-            key={item.path} 
-            to={`/docs/${item.path}`}
-            className="group relative bg-white border border-slate-200 rounded-2xl p-6 hover:shadow-xl hover:shadow-slate-200/50 hover:border-brand-200 transition-all duration-300"
-          >
-            <div className="mb-4 bg-slate-50 w-16 h-16 rounded-xl flex items-center justify-center group-hover:bg-brand-50 transition-colors">
-              {getSectionIcon(item.path)}
-            </div>
-            <h3 className="text-xl font-bold text-slate-900 mb-2 group-hover:text-brand-700">{item.title}</h3>
-            <div className="flex items-center text-sm font-medium text-slate-400 group-hover:text-brand-600 transition-colors">
-              Explore Section <ArrowRight className="w-4 h-4 ml-1 transform group-hover:translate-x-1 transition-transform" />
-            </div>
-          </Link>
-        ))}
+        {navigationTree.map((item) => {
+          const Icon = getIconComponent(item.icon);
+          const colorClass = getColorClass(item.color);
+          // Split bg/text for styling
+          const bgClass = colorClass.split(' ')[1] || 'bg-slate-50';
+          const textClass = colorClass.split(' ')[0] || 'text-slate-600';
+
+          return (
+            <Link 
+              key={item.path} 
+              to={`/docs/${item.path}`}
+              className="group relative bg-white border border-slate-200 rounded-2xl p-6 hover:shadow-xl hover:shadow-slate-200/50 hover:border-brand-200 transition-all duration-300"
+            >
+              <div className={`mb-4 w-16 h-16 rounded-xl flex items-center justify-center transition-colors ${bgClass} group-hover:bg-brand-50`}>
+                <Icon className={`w-8 h-8 ${textClass} group-hover:text-brand-600`} />
+              </div>
+              <h3 className="text-xl font-bold text-slate-900 mb-2 group-hover:text-brand-700">{item.title}</h3>
+              <div className="flex items-center text-sm font-medium text-slate-400 group-hover:text-brand-600 transition-colors">
+                Explore Section <ArrowRight className="w-4 h-4 ml-1 transform group-hover:translate-x-1 transition-transform" />
+              </div>
+            </Link>
+          );
+        })}
       </div>
 
       {/* Tags Section */}
@@ -177,24 +176,30 @@ export const HomePage = () => {
                       </div>
                       
                       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                          {filteredByTag.map(doc => (
-                              <Link 
-                                key={doc.id}
-                                to={`/docs/${doc.id}`}
-                                className="block p-4 rounded-xl border border-slate-200 hover:border-brand-300 hover:shadow-sm transition-all group bg-slate-50/50 hover:bg-white"
-                              >
-                                  <div className="flex items-start justify-between mb-2">
-                                      <span className="text-xs font-semibold text-brand-600 bg-brand-50 px-2 py-1 rounded">
-                                          {doc.category}
-                                      </span>
-                                      {doc.pinned && <Pin className="w-3 h-3 text-amber-500 fill-current" />}
-                                  </div>
-                                  <h4 className="font-bold text-slate-800 group-hover:text-brand-700 mb-1">{doc.title}</h4>
-                                  <p className="text-xs text-slate-500 line-clamp-2">
-                                    {doc.summary}
-                                  </p>
-                              </Link>
-                          ))}
+                          {filteredByTag.map(doc => {
+                              const DocIcon = getIconComponent(doc.icon);
+                              return (
+                                <Link 
+                                    key={doc.id}
+                                    to={`/docs/${doc.id}`}
+                                    className="block p-4 rounded-xl border border-slate-200 hover:border-brand-300 hover:shadow-sm transition-all group bg-slate-50/50 hover:bg-white"
+                                >
+                                    <div className="flex items-start justify-between mb-2">
+                                        <div className="flex items-center gap-2">
+                                            {doc.icon && <DocIcon className="w-4 h-4 text-slate-400" />}
+                                            <span className="text-xs font-semibold text-brand-600 bg-brand-50 px-2 py-1 rounded">
+                                                {doc.category}
+                                            </span>
+                                        </div>
+                                        {doc.pinned && <Pin className="w-3 h-3 text-amber-500 fill-current" />}
+                                    </div>
+                                    <h4 className="font-bold text-slate-800 group-hover:text-brand-700 mb-1">{doc.title}</h4>
+                                    <p className="text-xs text-slate-500 line-clamp-2">
+                                        {doc.summary}
+                                    </p>
+                                </Link>
+                              );
+                          })}
                       </div>
                   </div>
               )}
@@ -245,7 +250,7 @@ export const HomePage = () => {
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-2">
               <div className="p-2 bg-amber-100 rounded-lg">
-                <Star className="w-5 h-5 text-amber-600" />
+                <Pin className="w-5 h-5 text-amber-600" />
               </div>
               <h2 className="text-2xl font-bold text-slate-900">Pinned Pages</h2>
             </div>
@@ -253,21 +258,26 @@ export const HomePage = () => {
           </div>
           
           <div className={`space-y-4 ${SCROLL_CONTAINER_CLASS}`}>
-            {pinnedDocs.map(doc => (
-              <Link 
-                key={doc.id} 
-                to={`/docs/${doc.id}`}
-                className="flex items-center justify-between p-4 rounded-xl border border-slate-100 hover:border-amber-200 hover:bg-amber-50/30 transition-all group bg-white shadow-sm"
-              >
-                <div className="flex items-center gap-3">
-                  <Pin className="w-4 h-4 text-amber-500 fill-current" />
-                  <span className="font-semibold text-slate-800 group-hover:text-amber-800">{doc.title}</span>
-                </div>
-                <div className="text-xs font-medium text-slate-400 group-hover:text-amber-600 bg-slate-50 px-2 py-1 rounded group-hover:bg-amber-100/50">
-                  {doc.category}
-                </div>
-              </Link>
-            ))}
+            {pinnedDocs.map(doc => {
+              const PinnedIcon = getIconComponent(doc.icon);
+              return (
+                <Link 
+                    key={doc.id} 
+                    to={`/docs/${doc.id}`}
+                    className="flex items-center justify-between p-4 rounded-xl border border-slate-100 hover:border-amber-200 hover:bg-amber-50/30 transition-all group bg-white shadow-sm"
+                >
+                    <div className="flex items-center gap-3">
+                    <div className="p-1.5 bg-slate-50 rounded-md group-hover:bg-amber-100 text-slate-400 group-hover:text-amber-600 transition-colors">
+                        <PinnedIcon className="w-4 h-4" />
+                    </div>
+                    <span className="font-semibold text-slate-800 group-hover:text-amber-800">{doc.title}</span>
+                    </div>
+                    <div className="text-xs font-medium text-slate-400 group-hover:text-amber-600 bg-slate-50 px-2 py-1 rounded group-hover:bg-amber-100/50">
+                    {doc.category}
+                    </div>
+                </Link>
+              );
+            })}
           </div>
         </div>
 
