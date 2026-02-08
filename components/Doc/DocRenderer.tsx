@@ -3,7 +3,7 @@ import React, { useEffect, useState, useMemo, useRef } from 'react';
 import { useParams, Navigate, useLocation, Link } from 'react-router-dom';
 import { AutoLinkText } from '../../utils/autoLinker';
 import { TableOfContents } from '../Layout/TableOfContents';
-import { Calendar, Hash, ChevronRight, Home, Edit3, Loader2, Tag, Clock, ArrowRight, Link as LinkIcon } from 'lucide-react';
+import { Calendar, Hash, ChevronRight, Home, Edit3, Loader2, Tag, Clock, ArrowRight, Link as LinkIcon, FileText } from 'lucide-react';
 import { DocService } from '../../services/DocService';
 import { useDocs } from '../../contexts/DocContext';
 import { MediaRenderer } from '../Shared/MediaRenderer';
@@ -86,9 +86,9 @@ export const DocRenderer = () => {
         {/* Main Scrollable Content */}
         <div 
             ref={contentRef}
-            className="flex-1 overflow-y-auto custom-scrollbar px-4 sm:px-12 py-8"
+            className="flex-1 overflow-y-auto custom-scrollbar px-6 sm:px-10 lg:px-16 py-8"
         >
-            <article className="mx-auto max-w-4xl xl:mx-0 xl:max-w-3xl 2xl:max-w-4xl">
+            <article className="mx-auto lg:mx-0 w-full">
               <nav className="flex items-center text-sm text-slate-500 dark:text-slate-400 mb-6 gap-2">
                 <Link to="/" className="hover:text-brand-600"><Home className="w-4 h-4" /></Link>
                 {breadcrumbs.map((item, index) => (
@@ -117,36 +117,58 @@ export const DocRenderer = () => {
                 ))}
               </div>
 
-              {/* Backlinks & Related */}
-              <div className="mt-16 pt-12 border-t border-slate-200 dark:border-slate-800 grid grid-cols-1 md:grid-cols-2 gap-12 pb-24">
-                {currentDoc.backlinks?.length > 0 && (
-                  <section>
-                    <h3 className="text-sm font-bold text-slate-400 uppercase tracking-widest mb-6 flex items-center gap-2"><LinkIcon className="w-4 h-4" /> Linked here</h3>
-                    <ul className="space-y-3">
-                      {currentDoc.backlinks.map((bl: any) => (
-                        <li key={bl.id}>
-                          <Link to={`/docs/${bl.id}`} className="block p-3 rounded-lg border border-slate-100 dark:border-slate-800 hover:border-brand-500 hover:bg-brand-50 dark:hover:bg-brand-900/10 transition-all font-medium text-slate-700 dark:text-slate-200">{bl.title}</Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </section>
-                )}
-
-                {currentDoc.related?.length > 0 && (
-                  <section>
-                    <h3 className="text-sm font-bold text-slate-400 uppercase tracking-widest mb-6 flex items-center gap-2"><ArrowRight className="w-4 h-4" /> Related Articles</h3>
-                    <ul className="space-y-3">
-                      {currentDoc.related.map((rel: any) => (
-                        <li key={rel.id}>
-                          <Link to={`/docs/${rel.id}`} className="block p-3 rounded-lg border border-slate-100 dark:border-slate-800 hover:border-brand-500 hover:bg-brand-50 dark:hover:bg-brand-900/10 transition-all">
-                            <span className="block font-bold text-slate-800 dark:text-slate-100">{rel.title}</span>
-                            <span className="text-xs text-slate-500">{rel.category}</span>
+              {/* Streamlined Footer Section */}
+              <div className="mt-16 pt-10 border-t border-slate-200 dark:border-slate-800 pb-24">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10">
+                  {/* Backlinks */}
+                  {currentDoc.backlinks?.length > 0 && (
+                    <section>
+                      <h3 className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-[0.2em] mb-4 flex items-center gap-2">
+                        <LinkIcon className="w-3 h-3" /> Linked here
+                      </h3>
+                      <div className="space-y-1">
+                        {currentDoc.backlinks.map((bl: any) => (
+                          <Link 
+                            key={bl.id} 
+                            to={`/docs/${bl.id}`} 
+                            className="group flex items-center justify-between p-2 -mx-2 rounded-md hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors"
+                          >
+                            <span className="text-sm font-medium text-slate-600 dark:text-slate-400 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors truncate">
+                              {bl.title}
+                            </span>
+                            <ArrowRight className="w-3 h-3 text-slate-300 dark:text-slate-700 opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all" />
                           </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </section>
-                )}
+                        ))}
+                      </div>
+                    </section>
+                  )}
+
+                  {/* Related Articles */}
+                  {currentDoc.related?.length > 0 && (
+                    <section>
+                      <h3 className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-[0.2em] mb-4 flex items-center gap-2">
+                        <FileText className="w-3 h-3" /> Related
+                      </h3>
+                      <div className="space-y-1">
+                        {currentDoc.related.map((rel: any) => (
+                          <Link 
+                            key={rel.id} 
+                            to={`/docs/${rel.id}`} 
+                            className="group flex items-center justify-between p-2 -mx-2 rounded-md hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors"
+                          >
+                            <div className="flex flex-col min-w-0">
+                                <span className="text-sm font-semibold text-slate-800 dark:text-slate-200 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors truncate">
+                                    {rel.title}
+                                </span>
+                                <span className="text-[10px] text-slate-400 uppercase tracking-wider">{rel.category}</span>
+                            </div>
+                            <ArrowRight className="w-3 h-3 text-slate-300 dark:text-slate-700 opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all" />
+                          </Link>
+                        ))}
+                      </div>
+                    </section>
+                  )}
+                </div>
               </div>
             </article>
         </div>
