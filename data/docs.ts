@@ -10,6 +10,7 @@ export const navigationTree: NavItem[] = [
     children: [
       { title: 'Introduction', path: 'introduction' },
       { title: 'Installation', path: 'installation' },
+      { title: 'Markdown Showcase', path: 'markdown-showcase' },
       { title: 'Comprehensive Guide', path: 'comprehensive-guide' },
       { title: 'Hierarchy Demo', path: 'demo-hierarchy' },
     ]
@@ -83,6 +84,18 @@ export const navigationTree: NavItem[] = [
           }
         ]
       },
+      {
+        title: 'Unity Development',
+        path: 'unity-development',
+        icon: 'Gamepad2',
+        color: 'teal',
+        children: [
+          { title: 'Project Organization', path: 'unity-folder-structure' },
+          { title: 'Asset Standards', path: 'unity-project-standards' },
+          { title: 'C# Coding Standards', path: 'unity-coding-standards' },
+          { title: 'Advanced Patterns', path: 'unity-advanced-patterns' },
+        ]
+      },
       { title: 'Backend', path: 'backend-standards' },
       { title: 'API Guidelines', path: 'api-guidelines' },
       { title: 'Security', path: 'security' },
@@ -110,12 +123,57 @@ export const navigationTree: NavItem[] = [
   }
 ];
 
-/**
- * THE MANIFEST (Metadata Registry)
- * In a real app, this is a JSON file generated at build time.
- * It does NOT contain the full body content.
- */
 export const docRegistry: DocMetadata[] = [
+  // --- UNITY ---
+  {
+    id: 'unity-development',
+    title: 'Unity Development',
+    category: 'Standards',
+    summary: 'The master guide for building game experiences at Lumina.',
+    fileName: 'unity/index.md',
+    icon: 'Gamepad2',
+    color: 'teal'
+  },
+  {
+    id: 'unity-folder-structure',
+    title: 'Project Organization',
+    category: 'Unity',
+    summary: 'Standardized folder structures to prevent asset chaos.',
+    fileName: 'unity/folder-structure.md',
+    icon: 'Folder',
+    color: 'teal',
+    tags: ['unity', 'organization', 'workflow']
+  },
+  {
+    id: 'unity-project-standards',
+    title: 'Asset Standards',
+    category: 'Unity',
+    summary: 'Naming conventions, Prefab variants, and scene management protocols.',
+    fileName: 'unity/project-standards.md',
+    icon: 'LayoutGrid',
+    color: 'teal',
+    tags: ['unity', 'assets', 'naming']
+  },
+  {
+    id: 'unity-coding-standards',
+    title: 'C# Coding Standards',
+    category: 'Unity',
+    summary: 'Detailed C# guidelines for Unity, ranging from naming to lifecycle management.',
+    fileName: 'unity/coding-standards.md',
+    icon: 'Code',
+    color: 'teal',
+    tags: ['unity', 'csharp', 'coding']
+  },
+  {
+    id: 'unity-advanced-patterns',
+    title: 'Advanced Patterns',
+    category: 'Unity',
+    summary: 'Performance optimization, ScriptableObject architecture, and lifecycle deep-dives.',
+    fileName: 'unity/advanced-patterns.md',
+    icon: 'Zap',
+    color: 'teal',
+    tags: ['unity', 'performance', 'advanced']
+  },
   // --- ROOTS ---
   {
     id: 'getting-started',
@@ -259,6 +317,16 @@ export const docRegistry: DocMetadata[] = [
     tags: ['setup', 'npm'],
     summary: 'Prerequisites and quick setup guide.',
     fileName: 'getting-started/installation.md'
+  },
+  {
+    id: 'markdown-showcase',
+    title: 'Markdown Showcase',
+    category: 'Getting Started',
+    lastUpdated: '2024-05-22',
+    tags: ['demo', 'markdown', 'formatting'],
+    summary: 'A showcase of supported Markdown features in Lumina.',
+    fileName: 'getting-started/markdown-showcase.md',
+    icon: 'FileCode'
   },
   {
     id: 'comprehensive-guide',

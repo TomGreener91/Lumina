@@ -9,10 +9,18 @@ const registry: DocMetadata[] = JSON.parse(JSON.stringify(docRegistry));
 let searchIndexCache: { id: string, title: string, content: string }[] | null = null;
 
 const parseMarkdown = (raw: string): { frontmatter: any, content: string, sections: DocSection[], toc: DocTocItem[] } => {
-  let content = raw;
+  // Trim leading whitespace to handle cases where files start with blank lines
+  const trimmedRaw = raw.trimStart();
+  let content = trimmedRaw;
   const frontmatter: any = {};
-  const fmMatch = raw.match(/^---\n([\s\S]*?)\n---\n/);
-  if (fmMatch) content = raw.replace(fmMatch[0], '');
+  
+  // More robust regex for frontmatter (handles optional trailing newlines)
+  const fmMatch = trimmedRaw.match(/^---\n([\s\S]*?)\n---(?:\n|$)/);
+  if (fmMatch) {
+    content = trimmedRaw.substring(fmMatch[0].length).trimStart();
+    // Frontmatter extraction logic could be added here if needed, 
+    // but for now we focus on stripping it from the visible content.
+  }
 
   const lines = content.split('\n');
   const sections: DocSection[] = [];
@@ -158,26 +166,21 @@ export const DocService = {
         .slice(0, 8);
   },
 
-  // Fix: Added submitChangeRequest to resolve TypeScript error in DocEditor
   async submitChangeRequest(id: string, content: string, message: string, isPinned?: boolean, icon?: string, color?: string): Promise<void> {
     await delay(1000);
     console.debug(`Change request submitted for ${id}: ${message}`, { isPinned, icon, color });
   },
 
-  // Fix: Added uploadAsset to resolve TypeScript error in DocEditor
   async uploadAsset(file: File): Promise<string> {
     await delay(1500);
-    // Return a mock object URL for the uploaded file in this demo environment
     return URL.createObjectURL(file);
   },
 
-  // Fix: Added createNode to resolve TypeScript error in StructureManagerModal
   async createNode(type: 'file' | 'folder', title: string, parent: string): Promise<void> {
     await delay(800);
     console.debug(`Node created: ${type} "${title}" under parent "${parent}"`);
   },
 
-  // Fix: Added moveNode to resolve TypeScript error in StructureManagerModal
   async moveNode(id: string, target: string): Promise<void> {
     await delay(800);
     console.debug(`Node ${id} moved to ${target}`);

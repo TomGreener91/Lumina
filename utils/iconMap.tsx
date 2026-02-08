@@ -5,6 +5,7 @@ import {
   FileText, Activity, Server, Database, 
   Smartphone, Cloud, Lock, Code,
   Zap, Layout, Box, Globe, Users, GitPullRequest,
+  Gamepad2,
   // Navigation & UI
   Home, Settings, Info, AlertTriangle, AlertCircle, CheckCircle, HelpCircle,
   Search, Menu, Bell, Filter, Grid, List, Link, ExternalLink,
@@ -43,6 +44,7 @@ export const IconMap: Record<string, React.ElementType> = {
   'Globe': Globe,
   'Users': Users,
   'GitPullRequest': GitPullRequest,
+  'Gamepad2': Gamepad2,
 
   // Expanded Collection
   'Home': Home,
