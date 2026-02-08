@@ -10,6 +10,7 @@ export const navigationTree: NavItem[] = [
     children: [
       { title: 'Introduction', path: 'introduction' },
       { title: 'Installation', path: 'installation' },
+      { title: 'Hierarchy Demo', path: 'demo-hierarchy' },
     ]
   },
   {
@@ -257,6 +258,15 @@ export const docRegistry: DocMetadata[] = [
     tags: ['setup', 'npm'],
     summary: 'Prerequisites and quick setup guide.',
     fileName: 'getting-started/installation.md'
+  },
+  {
+    id: 'demo-hierarchy',
+    title: 'Hierarchy Feature Demo',
+    category: 'Getting Started',
+    tags: ['demo', 'features', 'structure'],
+    summary: 'Demonstration of nested H2, H3, and H4 headers and their TOC integration.',
+    fileName: 'getting-started/demo-hierarchy.md',
+    icon: 'List'
   },
   {
     id: 'architecture',
