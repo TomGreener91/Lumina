@@ -1,3 +1,4 @@
+
 import React, { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useDocs } from '../contexts/DocContext';
@@ -46,14 +47,14 @@ export const AutoLinkText = ({ text, currentDocId }: { text: string; currentDocI
           
           // Don't link to the current page
           if (targetId === currentDocId) {
-            return <strong key={index} className="font-semibold text-slate-800">{part}</strong>;
+            return <strong key={index} className="font-semibold text-slate-800 dark:text-white">{part}</strong>;
           }
 
           return (
             <Link
               key={index}
               to={`/docs/${targetId}`}
-              className="text-brand-600 hover:text-brand-800 hover:underline font-medium decoration-brand-300 underline-offset-2 transition-colors duration-200 bg-brand-50 px-0.5 rounded -mx-0.5"
+              className="text-brand-600 dark:text-brand-400 hover:text-brand-800 dark:hover:text-brand-300 hover:underline font-semibold decoration-brand-300/50 dark:decoration-brand-500/50 underline-offset-2 transition-all duration-200 bg-brand-50 dark:bg-brand-500/15 px-1 rounded mx-0.5 border border-transparent dark:border-brand-500/10"
               title={`Go to ${part} documentation`}
             >
               {part}

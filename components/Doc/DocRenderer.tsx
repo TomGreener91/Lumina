@@ -108,7 +108,7 @@ export const DocRenderer = () => {
       if (!line.trim()) return <br key={idx} />;
 
       return (
-        <p key={idx} className="mb-4 leading-relaxed text-slate-600 dark:text-slate-400">
+        <p key={idx} className="mb-4 leading-relaxed text-slate-600 dark:text-slate-300">
           <AutoLinkText text={line} currentDocId={currentDoc.id} />
         </p>
       );
@@ -121,10 +121,10 @@ export const DocRenderer = () => {
       <article className="flex-1 min-w-0">
         
         {/* Breadcrumbs */}
-        <nav aria-label="Breadcrumb" className="flex items-center text-sm text-slate-500 dark:text-slate-500 mb-6 gap-2">
+        <nav aria-label="Breadcrumb" className="flex items-center text-sm text-slate-500 dark:text-slate-400 mb-6 gap-2">
             <Link 
               to="/" 
-              className="flex items-center hover:text-brand-600 dark:hover:text-brand-400 hover:bg-slate-100 dark:hover:bg-slate-800 p-1 -ml-1 rounded transition-colors"
+              className="flex items-center text-slate-400 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-slate-100 dark:hover:bg-slate-800 p-1 -ml-1 rounded transition-colors"
               title="Home"
             >
               <Home className="w-4 h-4" />
@@ -134,7 +134,7 @@ export const DocRenderer = () => {
               <React.Fragment key={item.path}>
                 <ChevronRight className="w-3 h-3 text-slate-300 dark:text-slate-700 flex-shrink-0" />
                 {index === breadcrumbs.length - 1 ? (
-                   <span className="font-medium text-slate-900 dark:text-slate-200 truncate" aria-current="page">
+                   <span className="font-semibold text-slate-900 dark:text-slate-100 truncate" aria-current="page">
                      {item.title}
                    </span>
                 ) : (
@@ -150,46 +150,47 @@ export const DocRenderer = () => {
         </nav>
 
         {/* Page Header */}
-        <header className="mb-10 pb-6 border-b border-slate-100 dark:border-slate-800 relative group/header">
-            <div className="flex flex-wrap items-center gap-3 mb-4">
-                <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-brand-100 dark:bg-brand-900 text-brand-700 dark:text-brand-300 border border-brand-200 dark:border-brand-800">
+        <header className="mb-10 pb-8 border-b border-slate-200 dark:border-slate-800 relative group/header">
+            <div className="flex flex-wrap items-center gap-4 mb-5">
+                <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-brand-50 dark:bg-brand-500/10 text-brand-700 dark:text-brand-400 border border-brand-200 dark:border-brand-500/30">
                     {currentDoc.category}
                 </span>
-                {currentDoc.lastUpdated && (
-                    <span className="flex items-center gap-1 text-xs text-slate-400 dark:text-slate-500 border-l border-slate-200 dark:border-slate-800 pl-3">
-                        <Calendar className="w-3 h-3" />
-                        Updated {currentDoc.lastUpdated}
-                    </span>
-                )}
                 
                 {currentDoc.tags && currentDoc.tags.length > 0 && (
-                    <div className="flex items-center gap-2 border-l border-slate-200 dark:border-slate-800 pl-3">
-                        <Tag className="w-3 h-3 text-slate-400 dark:text-slate-500" />
+                    <div className="flex items-center gap-2">
+                        <Tag className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500" />
                         <div className="flex gap-1.5 flex-wrap">
                             {currentDoc.tags.map(tag => (
-                                <span key={tag} className="text-xs bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 px-2 py-0.5 rounded hover:bg-slate-200 dark:hover:bg-slate-700 cursor-default">
+                                <span key={tag} className="text-[11px] font-medium bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700 hover:border-brand-300 dark:hover:border-brand-500 transition-colors cursor-default">
                                     {tag}
                                 </span>
                             ))}
                         </div>
                     </div>
                 )}
+
+                {currentDoc.lastUpdated && (
+                    <span className="flex items-center gap-1.5 text-xs text-slate-400 dark:text-slate-500 ml-auto">
+                        <Calendar className="w-3.5 h-3.5" />
+                        Updated {currentDoc.lastUpdated}
+                    </span>
+                )}
             </div>
             
-            <div className="flex justify-between items-start">
-                 <h1 className="text-4xl sm:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-4">
+            <div className="flex flex-col sm:flex-row justify-between items-start gap-4 mb-5">
+                 <h1 className="text-4xl sm:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-[1.15]">
                     {currentDoc.title}
                  </h1>
                  <Link 
                     to={`/edit/${currentDoc.id}`}
-                    className="flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-slate-500 dark:text-slate-400 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg hover:border-brand-300 dark:hover:border-brand-500 hover:text-brand-600 dark:hover:text-brand-400 transition-colors shadow-sm"
+                    className="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl hover:border-brand-300 dark:hover:border-brand-500 hover:text-brand-600 dark:hover:text-brand-400 transition-all shadow-sm active:scale-95"
                  >
                     <Edit3 className="w-4 h-4" />
                     Edit Page
                  </Link>
             </div>
-            <p className="text-xl text-slate-500 dark:text-slate-400 leading-relaxed font-light">
-                Overview of {currentDoc.title} and its relation to other components in the system.
+            <p className="text-xl text-slate-600 dark:text-slate-300 leading-relaxed font-light max-w-3xl">
+                {currentDoc.summary || `Overview of ${currentDoc.title} and its relation to other components in the system.`}
             </p>
         </header>
 
@@ -199,15 +200,15 @@ export const DocRenderer = () => {
             <section key={section.id} id={section.id} className="scroll-mt-24 group">
               {(section.id !== 'overview' || section.title !== 'Overview') && (
                   <div className="relative mb-6">
-                     <a href={`#${section.id}`} className="absolute -left-6 top-1.5 opacity-0 group-hover:opacity-100 transition-opacity text-slate-300 dark:text-slate-700 hover:text-brand-500">
+                     <a href={`#${section.id}`} className="absolute -left-7 top-2 opacity-0 group-hover:opacity-100 transition-opacity text-slate-300 dark:text-slate-600 hover:text-brand-500">
                         <Hash className="w-5 h-5" />
                      </a>
-                     <h2 className="text-2xl font-bold text-slate-800 dark:text-white flex items-center gap-2 border-b border-slate-100 dark:border-slate-800 pb-2">
+                     <h2 className="text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2 border-b border-slate-100 dark:border-slate-800 pb-2">
                         {section.title}
                      </h2>
                   </div>
               )}
-              <div className="text-slate-600 dark:text-slate-400 leading-7 text-lg">
+              <div className="text-slate-600 dark:text-slate-300 leading-7 text-lg">
                  {renderContent(section.content)}
               </div>
             </section>
@@ -215,15 +216,18 @@ export const DocRenderer = () => {
         </div>
 
         {/* Page Footer */}
-        <footer className="mt-16 pt-8 border-t border-slate-200 dark:border-slate-800">
-            <div className="flex justify-between items-center">
-                <div className="text-sm text-slate-500 dark:text-slate-600">
-                    Copyright &copy; 2023 Lumina Corp. All rights reserved.
+        <footer className="mt-20 pt-8 border-t border-slate-200 dark:border-slate-800">
+            <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
+                <div className="text-sm text-slate-500 dark:text-slate-500">
+                    Copyright &copy; 2024 Lumina Corp. All rights reserved.
                 </div>
-                <div className="flex gap-4">
-                     <Link to={`/edit/${currentDoc.id}`} className="text-slate-400 dark:text-slate-600 hover:text-brand-600 dark:hover:text-brand-400 transition-colors text-sm">
+                <div className="flex gap-6">
+                     <Link to={`/edit/${currentDoc.id}`} className="text-slate-400 dark:text-slate-500 hover:text-brand-600 dark:hover:text-brand-400 transition-colors text-sm font-medium">
                         Suggest Changes
                     </Link>
+                    <a href="#" className="text-slate-400 dark:text-slate-500 hover:text-brand-600 dark:hover:text-brand-400 transition-colors text-sm font-medium">
+                        Privacy Policy
+                    </a>
                 </div>
             </div>
         </footer>

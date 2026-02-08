@@ -48,18 +48,13 @@ export const TableOfContents = ({ doc }: { doc: DocPage }) => {
   return (
     <div className="hidden xl:block w-64 flex-shrink-0">
       <div className="sticky top-24 pr-4">
-        <h5 className="text-sm font-semibold text-slate-900 mb-4 flex items-center gap-2">
+        <h5 className="text-sm font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
           <span className="w-1 h-4 bg-brand-500 rounded-full"></span>
           On this page
         </h5>
-        <ul className="space-y-1 relative border-l border-slate-200">
+        <ul className="space-y-1 relative border-l border-slate-200 dark:border-slate-800">
           
           {doc.toc.map((item) => {
-             // Skip H1 (usually the page title) in the side nav if desired, 
-             // but if user manually added an H1 in content, it will show up.
-             // Generally filtering out 'overview' or main title duplication is good,
-             // but let's just show everything found for now.
-             
              const isActive = activeId === item.id;
              return (
               <li key={item.id}>
@@ -67,11 +62,11 @@ export const TableOfContents = ({ doc }: { doc: DocPage }) => {
                   href={`#${item.id}`}
                   onClick={(e) => handleClick(e, item.id)}
                   className={`
-                    block py-1.5 text-sm transition-colors duration-200 border-l-2 -ml-[1px]
+                    block py-1.5 text-sm transition-all duration-200 border-l-2 -ml-[1px]
                     ${getIndentClass(item.level)}
                     ${isActive 
-                      ? 'border-brand-500 text-brand-600 font-medium' 
-                      : 'border-transparent text-slate-500 hover:text-slate-800 hover:border-slate-300'}
+                      ? 'border-brand-500 text-brand-600 dark:text-brand-400 font-bold' 
+                      : 'border-transparent text-slate-500 dark:text-slate-500 hover:text-slate-900 dark:hover:text-slate-200 hover:border-slate-300 dark:hover:border-slate-600'}
                   `}
                 >
                   {item.text}
@@ -82,12 +77,12 @@ export const TableOfContents = ({ doc }: { doc: DocPage }) => {
         </ul>
 
         {/* Action Buttons */}
-        <div className="mt-8 pt-6 border-t border-slate-100 space-y-3">
-            <button className="flex items-center gap-2 text-xs font-medium text-slate-500 hover:text-slate-800 transition-colors group">
+        <div className="mt-8 pt-6 border-t border-slate-100 dark:border-slate-800 space-y-3">
+            <button className="flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors group">
                 <Edit className="w-4 h-4 group-hover:text-brand-600 transition-colors" />
                 Edit this page
             </button>
-            <button className="flex items-center gap-2 text-xs font-medium text-slate-500 hover:text-slate-800 transition-colors group">
+            <button className="flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-red-500 transition-colors group">
                 <AlertCircle className="w-4 h-4 group-hover:text-red-500 transition-colors" />
                 Report an issue
             </button>
