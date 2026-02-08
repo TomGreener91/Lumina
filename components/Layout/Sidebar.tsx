@@ -129,8 +129,8 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose, items, title,
 
       <aside 
         className={`
-          fixed lg:sticky top-[64px] left-0 z-30
-          h-[calc(100vh-64px)] w-72 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 
+          fixed lg:static inset-y-0 left-0 z-30
+          h-full w-full bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 
           flex flex-col transition-transform duration-300 ease-in-out
           ${isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
         `}
@@ -168,7 +168,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose, items, title,
           </nav>
         </div>
 
-        <div className="p-4 border-t border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50">
+        <div className="flex-none p-4 border-t border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50">
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-800 flex items-center justify-center text-xs font-bold text-slate-600 dark:text-slate-400">
               JD

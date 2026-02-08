@@ -10,6 +10,7 @@ export const navigationTree: NavItem[] = [
     children: [
       { title: 'Introduction', path: 'introduction' },
       { title: 'Installation', path: 'installation' },
+      { title: 'Comprehensive Guide', path: 'comprehensive-guide' },
       { title: 'Hierarchy Demo', path: 'demo-hierarchy' },
     ]
   },
@@ -258,6 +259,17 @@ export const docRegistry: DocMetadata[] = [
     tags: ['setup', 'npm'],
     summary: 'Prerequisites and quick setup guide.',
     fileName: 'getting-started/installation.md'
+  },
+  {
+    id: 'comprehensive-guide',
+    title: 'The Comprehensive Guide to Lumina',
+    category: 'Getting Started',
+    lastUpdated: '2024-05-20',
+    pinned: true,
+    tags: ['comprehensive', 'guide', 'tutorial', 'advanced', 'architecture'],
+    summary: 'An exhaustive resource covering everything from basic setup to advanced system orchestration and auto-linking strategies.',
+    fileName: 'getting-started/comprehensive-guide.md',
+    icon: 'BookOpen'
   },
   {
     id: 'demo-hierarchy',
