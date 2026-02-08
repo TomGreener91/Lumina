@@ -86,15 +86,15 @@ export const DocRenderer = () => {
         {/* Main Scrollable Content */}
         <div 
             ref={contentRef}
-            className="flex-1 overflow-y-auto custom-scrollbar px-6 sm:px-10 lg:px-16 py-8"
+            className="flex-1 overflow-y-auto custom-scrollbar px-4 sm:px-8 lg:px-12 xl:px-16 py-8"
         >
-            <article className="mx-auto lg:mx-0 w-full">
-              <nav className="flex items-center text-sm text-slate-500 dark:text-slate-400 mb-6 gap-2">
-                <Link to="/" className="hover:text-brand-600"><Home className="w-4 h-4" /></Link>
+            <article className="mx-auto lg:mx-0 w-full max-w-4xl xl:max-w-5xl 2xl:max-w-6xl">
+              <nav className="flex items-center text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-6 gap-2 overflow-x-auto no-scrollbar whitespace-nowrap">
+                <Link to="/" className="hover:text-brand-600 flex-shrink-0"><Home className="w-4 h-4" /></Link>
                 {breadcrumbs.map((item, index) => (
                   <React.Fragment key={item.path}>
-                    <ChevronRight className="w-3 h-3 text-slate-300 dark:text-slate-700" />
-                    <Link to={`/docs/${item.path}`} className={`${index === breadcrumbs.length - 1 ? 'font-semibold text-slate-900 dark:text-slate-100' : 'hover:text-brand-600'}`}>{item.title}</Link>
+                    <ChevronRight className="w-3 h-3 text-slate-300 dark:text-slate-700 flex-shrink-0" />
+                    <Link to={`/docs/${item.path}`} className={`${index === breadcrumbs.length - 1 ? 'font-semibold text-slate-900 dark:text-slate-100' : 'hover:text-brand-600'} flex-shrink-0`}>{item.title}</Link>
                   </React.Fragment>
                 ))}
               </nav>
@@ -104,14 +104,14 @@ export const DocRenderer = () => {
                   <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-brand-50 dark:bg-brand-500/10 text-brand-700 dark:text-brand-400 border border-brand-200 dark:border-brand-500/30">{currentDoc.category}</span>
                   <div className="flex items-center gap-1.5 text-xs text-slate-400 dark:text-slate-500"><Clock className="w-3.5 h-3.5" />{readingTime} min read</div>
                 </div>
-                <h1 className="text-4xl sm:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-5 leading-tight">{currentDoc.title}</h1>
-                <p className="text-xl text-slate-600 dark:text-slate-300 font-light max-w-4xl">{currentDoc.summary}</p>
+                <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-5 leading-tight">{currentDoc.title}</h1>
+                <p className="text-lg sm:text-xl text-slate-600 dark:text-slate-300 font-light max-w-4xl">{currentDoc.summary}</p>
               </header>
 
               <div className="space-y-12">
                 {currentDoc.sections.map((section: any) => (
                   <section key={section.id} id={section.id} className="scroll-mt-8">
-                    <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-6 border-b dark:border-slate-800 pb-2">{section.title}</h2>
+                    <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-6 border-b dark:border-slate-800 pb-2">{section.title}</h2>
                     <div className="text-slate-600 dark:text-slate-300">{renderContent(section.content)}</div>
                   </section>
                 ))}
@@ -173,8 +173,8 @@ export const DocRenderer = () => {
             </article>
         </div>
 
-        {/* Right Sidebar - TOC */}
-        <div className="flex-none h-full border-l border-slate-200 dark:border-slate-800 w-72">
+        {/* Right Sidebar - TOC (Hidden on smaller screens) */}
+        <div className="hidden xl:block flex-none h-full border-l border-slate-200 dark:border-slate-800 w-72">
           <TableOfContents doc={currentDoc} scrollContainer={contentRef} />
         </div>
       </div>

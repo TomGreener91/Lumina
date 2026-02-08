@@ -1,17 +1,19 @@
 
 import React, { useState, useEffect } from 'react';
-import { NavLink, useLocation } from 'react-router-dom';
+import { NavLink, useLocation, Link } from 'react-router-dom';
 import { NavItem } from '../../types';
-import { ChevronDown, ChevronRight, Folder, FolderOpen, Settings2 } from 'lucide-react';
+import { ChevronDown, ChevronRight, Folder, FolderOpen, Settings2, LayoutGrid, ArrowLeftRight } from 'lucide-react';
 import { StructureManagerModal } from '../Doc/StructureManagerModal';
 import { getIconComponent, getColorClass } from '../../utils/iconMap';
+import { navigationTree } from '../../data/docs';
 
 interface TreeNodeProps {
   item: NavItem;
   depth?: number;
+  onItemClick?: () => void;
 }
 
-const TreeNode: React.FC<TreeNodeProps> = ({ item, depth = 0 }) => {
+const TreeNode: React.FC<TreeNodeProps> = ({ item, depth = 0, onItemClick }) => {
   const location = useLocation();
   const isActive = item.path && location.pathname.includes(`/docs/${item.path}`);
   
@@ -61,6 +63,7 @@ const TreeNode: React.FC<TreeNodeProps> = ({ item, depth = 0 }) => {
 
         <NavLink
             to={`/docs/${item.path}`}
+            onClick={() => !hasChildren && onItemClick?.()}
             className={({ isActive }) => `
                flex items-center gap-2 text-sm flex-1 truncate
                ${isActive ? 'text-brand-700 dark:text-brand-400 font-medium' : 'text-slate-600 dark:text-slate-400 group-hover:text-slate-900 dark:group-hover:text-slate-200'}
@@ -89,7 +92,7 @@ const TreeNode: React.FC<TreeNodeProps> = ({ item, depth = 0 }) => {
       {hasChildren && isOpen && (
         <div className="border-l border-slate-100 dark:border-slate-800 ml-[23px] my-0.5">
           {item.children!.map((child, idx) => (
-            <TreeNode key={idx} item={child} depth={depth + 1} />
+            <TreeNode key={idx} item={child} depth={depth + 1} onItemClick={onItemClick} />
           ))}
         </div>
       )}
@@ -107,6 +110,7 @@ interface SidebarProps {
 
 export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose, items, title, rootPath }) => {
   const [isManagerOpen, setIsManagerOpen] = useState(false);
+  const [isSectionSwitcherOpen, setIsSectionSwitcherOpen] = useState(false);
 
   const handleUpdate = () => {
       window.location.reload();
@@ -120,21 +124,63 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose, items, title,
         onUpdate={handleUpdate}
       />
 
-      {isOpen && (
-        <div 
-          className="fixed inset-0 bg-slate-900/50 z-20 lg:hidden backdrop-blur-sm"
-          onClick={onClose}
-        />
-      )}
+      {/* Mobile Overlay */}
+      <div 
+        className={`fixed inset-0 bg-slate-900/50 z-40 lg:hidden backdrop-blur-sm transition-opacity duration-300 ${isOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
+        onClick={onClose}
+      />
 
       <aside 
         className={`
-          fixed lg:static inset-y-0 left-0 z-30
-          h-full w-full bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 
+          fixed lg:static inset-y-0 left-0 z-50
+          h-full w-72 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 
           flex flex-col transition-transform duration-300 ease-in-out
           ${isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
         `}
       >
+        {/* Mobile Section Switcher */}
+        <div className="lg:hidden p-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50/30 dark:bg-slate-950/30">
+            <button 
+                onClick={() => setIsSectionSwitcherOpen(!isSectionSwitcherOpen)}
+                className="w-full flex items-center justify-between p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:border-brand-500 transition-all shadow-sm"
+            >
+                <div className="flex items-center gap-3">
+                    <div className="p-1.5 bg-brand-50 dark:bg-brand-900/30 rounded-md text-brand-600 dark:text-brand-400">
+                        <LayoutGrid className="w-4 h-4" />
+                    </div>
+                    <div className="text-left">
+                        <p className="text-[10px] uppercase tracking-widest text-slate-400 dark:text-slate-500 font-bold">Section</p>
+                        <p className="text-sm font-bold truncate">{title}</p>
+                    </div>
+                </div>
+                <ArrowLeftRight className={`w-4 h-4 text-slate-400 transition-transform ${isSectionSwitcherOpen ? 'rotate-90' : ''}`} />
+            </button>
+
+            {isSectionSwitcherOpen && (
+                <div className="mt-3 py-1 space-y-1 animate-in fade-in slide-in-from-top-2 duration-200">
+                    {navigationTree.map((rootItem) => {
+                        const isActive = rootItem.path === rootPath;
+                        return (
+                            <Link
+                                key={rootItem.path}
+                                to={`/docs/${rootItem.path}`}
+                                onClick={() => setIsSectionSwitcherOpen(false)}
+                                className={`
+                                    w-full flex items-center gap-3 p-2 rounded-md transition-colors
+                                    ${isActive 
+                                        ? 'bg-brand-50 dark:bg-brand-900/20 text-brand-700 dark:text-brand-400 font-semibold' 
+                                        : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'}
+                                `}
+                            >
+                                <div className={`w-1.5 h-1.5 rounded-full ${isActive ? 'bg-brand-500' : 'bg-transparent'}`} />
+                                <span className="text-sm">{rootItem.title}</span>
+                            </Link>
+                        );
+                    })}
+                </div>
+            )}
+        </div>
+
         <div className="flex-1 overflow-y-auto py-6 custom-scrollbar">
           {title && (
              <div className="px-6 mb-4 flex justify-between items-center">
@@ -142,6 +188,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose, items, title,
                   <NavLink 
                     to={`/docs/${rootPath}`}
                     end
+                    onClick={() => onClose()}
                     className={({ isActive }) => `
                       text-xs font-bold uppercase tracking-wider transition-colors block
                       ${isActive ? 'text-brand-700 dark:text-brand-400' : 'text-brand-600 dark:text-brand-500 hover:text-brand-800 dark:hover:text-brand-300'}
@@ -163,7 +210,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose, items, title,
           )}
           <nav className="space-y-0.5">
             {items.map((item, idx) => (
-              <TreeNode key={idx} item={item} />
+              <TreeNode key={idx} item={item} onItemClick={onClose} />
             ))}
           </nav>
         </div>
