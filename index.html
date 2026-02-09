@@ -65,6 +65,11 @@
       /* Hide scrollbar */
       .no-scrollbar::-webkit-scrollbar { display: none; }
       .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+      /* Mermaid dark mode styles */
+      .dark .mermaid svg {
+        filter: invert(0.9) hue-rotate(180deg);
+      }
     </style>
 <script type="importmap">
 {
@@ -73,7 +78,8 @@
     "react": "https://esm.sh/react@^19.2.4",
     "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
     "react-router-dom": "https://esm.sh/react-router-dom@^7.13.0",
-    "lucide-react": "https://esm.sh/lucide-react@^0.563.0"
+    "lucide-react": "https://esm.sh/lucide-react@^0.563.0",
+    "mermaid": "https://esm.sh/mermaid@^11.4.1"
   }
 }
 </script>

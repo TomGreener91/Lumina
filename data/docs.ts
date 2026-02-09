@@ -10,7 +10,16 @@ export const navigationTree: NavItem[] = [
     children: [
       { title: 'Introduction', path: 'introduction' },
       { title: 'Installation', path: 'installation' },
-      { title: 'Markdown Showcase', path: 'markdown-showcase' },
+      { 
+        title: 'Markdown Showcase', 
+        // path removed: purely structural folder
+        children: [
+          { title: 'Overview', path: 'markdown-showcase-overview' },
+          { title: 'Interactive Features', path: 'markdown-showcase-interactive' },
+          { title: 'Technical Reference', path: 'markdown-showcase-technical' },
+          { title: 'Media & Visuals', path: 'markdown-showcase-media' },
+        ]
+      },
       { title: 'Comprehensive Guide', path: 'comprehensive-guide' },
       { title: 'Hierarchy Demo', path: 'demo-hierarchy' },
     ]
@@ -319,14 +328,38 @@ export const docRegistry: DocMetadata[] = [
     fileName: 'getting-started/installation.md'
   },
   {
-    id: 'markdown-showcase',
-    title: 'Markdown Showcase',
-    category: 'Getting Started',
+    id: 'markdown-showcase-overview',
+    title: 'Showcase Overview',
+    category: 'Markdown Showcase',
     lastUpdated: '2024-05-22',
     tags: ['demo', 'markdown', 'formatting'],
     summary: 'A showcase of supported Markdown features in Lumina.',
-    fileName: 'getting-started/markdown-showcase.md',
+    fileName: 'getting-started/markdown-showcase/overview.md',
     icon: 'FileCode'
+  },
+  {
+    id: 'markdown-showcase-interactive',
+    title: 'Interactive Features',
+    category: 'Markdown Showcase',
+    summary: 'Callouts, Tabs, and Mermaid Diagrams.',
+    fileName: 'getting-started/markdown-showcase/interactive.md',
+    icon: 'Zap'
+  },
+  {
+    id: 'markdown-showcase-technical',
+    title: 'Technical Reference',
+    category: 'Markdown Showcase',
+    summary: 'Props Tables and Code Blocks.',
+    fileName: 'getting-started/markdown-showcase/technical.md',
+    icon: 'Code'
+  },
+  {
+    id: 'markdown-showcase-media',
+    title: 'Media & Visuals',
+    category: 'Markdown Showcase',
+    summary: 'Images, Videos, and Figures.',
+    fileName: 'getting-started/markdown-showcase/media.md',
+    icon: 'Image'
   },
   {
     id: 'comprehensive-guide',

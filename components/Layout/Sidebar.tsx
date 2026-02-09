@@ -1,11 +1,13 @@
 
+// Add missing React, useState, and useEffect imports
 import React, { useState, useEffect } from 'react';
 import { NavLink, useLocation, Link } from 'react-router-dom';
-import { NavItem } from '../../types';
+import { NavItem, DocManifestItem } from '../../types';
 import { ChevronDown, ChevronRight, Folder, FolderOpen, Settings2, LayoutGrid, ArrowLeftRight } from 'lucide-react';
 import { StructureManagerModal } from '../Doc/StructureManagerModal';
 import { getIconComponent, getColorClass } from '../../utils/iconMap';
 import { navigationTree } from '../../data/docs';
+import { useDocs } from '../../contexts/DocContext';
 
 interface TreeNodeProps {
   item: NavItem;
@@ -15,10 +17,30 @@ interface TreeNodeProps {
 
 const TreeNode: React.FC<TreeNodeProps> = ({ item, depth = 0, onItemClick }) => {
   const location = useLocation();
-  const isActive = item.path && location.pathname.includes(`/docs/${item.path}`);
+  const { manifest } = useDocs();
+  
+  // Recursive resolver to find the first valid path in a hierarchy
+  const getResolvedPath = (node: NavItem, manifestItems: DocManifestItem[]): string | undefined => {
+    // If the node itself has a path and content, use it.
+    if (node.path && manifestItems.some(m => m.id === node.path)) {
+      return node.path;
+    }
+    // Otherwise, dive into children.
+    if (node.children && node.children.length > 0) {
+      return getResolvedPath(node.children[0], manifestItems);
+    }
+    return node.path;
+  };
+
+  const resolvedPath = getResolvedPath(item, manifest);
+  
+  // STRICTOR HIGHLIGHTING: 
+  // We only want the highlight if the CURRENT URL matches this SPECIFIC item's path.
+  // Folders without a physical .md path will never be "Active" leaf pages.
+  const isActualPageActive = item.path ? location.pathname.endsWith(`/docs/${item.path}`) : false;
   
   const hasActiveChild = (node: NavItem): boolean => {
-    if (location.pathname.includes(`/docs/${node.path}`)) return true;
+    if (node.path && location.pathname.endsWith(`/docs/${node.path}`)) return true;
     if (node.children) return node.children.some(hasActiveChild);
     return false;
   };
@@ -41,7 +63,7 @@ const TreeNode: React.FC<TreeNodeProps> = ({ item, depth = 0, onItemClick }) => 
       <div 
          className={`
            group flex items-center pr-3 py-1.5 transition-colors duration-200 border-l-2
-           ${isActive 
+           ${isActualPageActive 
              ? 'border-brand-500 bg-brand-50/50 dark:bg-brand-900/40' 
              : 'border-transparent hover:border-slate-300 dark:hover:border-slate-700'}
          `}
@@ -61,32 +83,49 @@ const TreeNode: React.FC<TreeNodeProps> = ({ item, depth = 0, onItemClick }) => 
            <span className="w-[22px]" /> 
         )}
 
-        <NavLink
-            to={`/docs/${item.path}`}
-            onClick={() => !hasChildren && onItemClick?.()}
-            className={({ isActive }) => `
-               flex items-center gap-2 text-sm flex-1 truncate
-               ${isActive ? 'text-brand-700 dark:text-brand-400 font-medium' : 'text-slate-600 dark:text-slate-400 group-hover:text-slate-900 dark:group-hover:text-slate-200'}
-            `}
-        >
-             {hasChildren ? (
-                 CustomIcon ? (
-                    <CustomIcon className={`w-4 h-4 ${isActive ? 'text-brand-600' : customTextColor}`} />
+        {resolvedPath ? (
+            <NavLink
+                to={`/docs/${resolvedPath}`}
+                onClick={() => {
+                  if (hasChildren && !isOpen) setIsOpen(true);
+                  if (!hasChildren) onItemClick?.();
+                }}
+                className={() => `
+                   flex items-center gap-2 text-sm flex-1 truncate
+                   ${isActualPageActive ? 'text-brand-700 dark:text-brand-400 font-medium' : 'text-slate-600 dark:text-slate-400 group-hover:text-slate-900 dark:group-hover:text-slate-200'}
+                `}
+            >
+                 {hasChildren ? (
+                     CustomIcon ? (
+                        <CustomIcon className={`w-4 h-4 ${isActualPageActive ? 'text-brand-600' : customTextColor}`} />
+                     ) : (
+                        isOpen 
+                            ? <FolderOpen className={`w-4 h-4 ${isActualPageActive ? 'text-brand-500' : 'text-slate-400 dark:text-slate-600'}`} /> 
+                            : <Folder className={`w-4 h-4 ${isActualPageActive ? 'text-brand-500' : 'text-slate-400 dark:text-slate-600'}`} />
+                     )
                  ) : (
-                    isOpen 
-                        ? <FolderOpen className={`w-4 h-4 ${isActive ? 'text-brand-500' : 'text-slate-400 dark:text-slate-600'}`} /> 
-                        : <Folder className={`w-4 h-4 ${isActive ? 'text-brand-500' : 'text-slate-400 dark:text-slate-600'}`} />
-                 )
-             ) : (
-                 CustomIcon ? (
-                    <CustomIcon className={`w-4 h-4 ${isActive ? 'text-brand-600' : customTextColor} opacity-90`} />
-                 ) : (
-                    <div className={`w-1.5 h-1.5 rounded-full ${isActive ? 'bg-brand-500' : 'bg-slate-300 dark:bg-slate-700 group-hover:bg-slate-400'}`} />
-                 )
-             )}
-             
-             <span className="truncate">{item.title}</span>
-        </NavLink>
+                     CustomIcon ? (
+                        <CustomIcon className={`w-4 h-4 ${isActualPageActive ? 'text-brand-600' : customTextColor} opacity-90`} />
+                     ) : (
+                        <div className={`w-1.5 h-1.5 rounded-full ${isActualPageActive ? 'bg-brand-500' : 'bg-slate-300 dark:bg-slate-700 group-hover:bg-slate-400'}`} />
+                     )
+                 )}
+                 
+                 <span className="truncate">{item.title}</span>
+            </NavLink>
+        ) : (
+            <div
+                onClick={() => setIsOpen(!isOpen)}
+                className="flex items-center gap-2 text-sm flex-1 truncate text-slate-600 dark:text-slate-400 cursor-pointer group-hover:text-slate-900 dark:group-hover:text-slate-200"
+            >
+                {CustomIcon ? (
+                    <CustomIcon className={`w-4 h-4 ${customTextColor}`} />
+                ) : (
+                    isOpen ? <FolderOpen className="w-4 h-4 text-slate-400" /> : <Folder className="w-4 h-4 text-slate-400" />
+                )}
+                <span className="truncate">{item.title}</span>
+            </div>
+        )}
       </div>
 
       {hasChildren && isOpen && (
