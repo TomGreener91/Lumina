@@ -8,7 +8,7 @@ import {
   Calendar, Hash, ChevronRight, Home, Edit3, Loader2, Tag, Clock, ArrowRight, 
   Link as LinkIcon, FileText, Folder, File, ChevronDown, 
   Info, Lightbulb, AlertTriangle, AlertCircle, Sparkles, Box, Terminal, Zap,
-  Settings, Type, HelpCircle, Asterisk
+  Settings, Type, HelpCircle, Asterisk, Maximize2, X
 } from 'lucide-react';
 import { DocService } from '../../services/DocService';
 import { useDocs } from '../../contexts/DocContext';
@@ -95,6 +95,7 @@ const InlineCallout = ({ type, message, children }: { type: string, message: str
 const MermaidDiagram = ({ content }: { content: string }) => {
   const [svg, setSvg] = useState<string>('');
   const [error, setError] = useState<string | null>(null);
+  const [isExpanded, setIsExpanded] = useState(false);
 
   useEffect(() => {
     const render = async () => {
@@ -110,12 +111,53 @@ const MermaidDiagram = ({ content }: { content: string }) => {
     render();
   }, [content]);
 
+  useEffect(() => {
+    if (isExpanded) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => { document.body.style.overflow = ''; };
+  }, [isExpanded]);
+
   if (error) return <div className="my-6 p-4 rounded-xl bg-rose-50 dark:bg-rose-900/10 border border-rose-200 text-rose-600 text-sm flex items-center gap-3"><AlertCircle className="w-5 h-5" />{error}</div>;
 
   return (
-    <div className="my-8 flex justify-center bg-white dark:bg-slate-900/20 p-8 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm overflow-x-auto custom-scrollbar">
-      <div className="mermaid" dangerouslySetInnerHTML={{ __html: svg }} />
-    </div>
+    <>
+      <div 
+        onClick={() => setIsExpanded(true)}
+        className="my-8 relative group cursor-zoom-in bg-white dark:bg-slate-900/20 p-8 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm overflow-x-auto custom-scrollbar transition-all hover:border-brand-500/50 hover:shadow-lg hover:shadow-brand-500/5"
+      >
+        <div className="absolute top-4 right-4 p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-400 opacity-0 group-hover:opacity-100 transition-all transform translate-y-2 group-hover:translate-y-0">
+          <Maximize2 className="w-4 h-4" />
+        </div>
+        <div className="mermaid flex justify-center" dangerouslySetInnerHTML={{ __html: svg }} />
+      </div>
+
+      {isExpanded && (
+        <div 
+          className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-12 bg-slate-950/90 backdrop-blur-md animate-in fade-in duration-300"
+          onClick={() => setIsExpanded(false)}
+        >
+          <button 
+            onClick={() => setIsExpanded(false)}
+            className="absolute top-6 right-6 p-3 rounded-full bg-slate-800/50 text-white hover:bg-slate-700 transition-colors z-[110]"
+          >
+            <X className="w-6 h-6" />
+          </button>
+          
+          <div 
+            className="w-full h-full flex items-center justify-center overflow-auto custom-scrollbar p-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div 
+              className="bg-white rounded-3xl p-8 sm:p-16 shadow-2xl animate-in zoom-in-95 duration-300 max-w-none inline-block"
+              dangerouslySetInnerHTML={{ __html: svg.replace(/max-width:\s*[^;]+;?/g, '') }} 
+            />
+          </div>
+        </div>
+      )}
+    </>
   );
 };
 
