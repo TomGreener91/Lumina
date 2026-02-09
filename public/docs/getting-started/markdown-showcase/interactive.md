@@ -1,3 +1,4 @@
+
 ---
 title: Interactive Features
 id: markdown-showcase-interactive
@@ -53,6 +54,7 @@ const state = ref(0);
 ## Mermaid Diagrams
 Lumina renders Mermaid syntax into sharp, themed SVG diagrams.
 
+### Flowchart
 ```mermaid
 graph TD
   A[User Action] --> B{Valid?}
@@ -61,4 +63,33 @@ graph TD
   C --> E[Sync State]
   E --> F[Update View]
   F --> G[End]
+```
+
+### Sequence Diagram
+Perfect for documenting API calls or multi-actor interactions.
+
+```mermaid
+sequenceDiagram
+    participant Client
+    participant API
+    participant DB
+    Client->>API: GET /v1/user/profile
+    API->>DB: Fetch user metadata
+    DB-->>API: User Data (JSON)
+    API-->>Client: 200 OK (Profile Data)
+```
+
+### Gantt Chart
+Visualizing project timelines and roadmaps directly in docs.
+
+```mermaid
+gantt
+    title Lumina Platform Roadmap
+    dateFormat  YYYY-MM-DD
+    section Core Development
+    Markdown Engine    :a1, 2023-10-01, 30d
+    Auto-Linker        :after a1, 20d
+    section Interactive Features
+    Mermaid Support    :2023-11-15, 15d
+    Tabbed Content     :12d
 ```

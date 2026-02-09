@@ -191,28 +191,28 @@ const Callout = ({ type, children }: { type: string, children: React.ReactNode }
   const Icon = config.icon;
   
   const colorMap: Record<string, string> = {
-    blue: 'bg-blue-50/50 border-blue-200 text-blue-900 dark:bg-blue-900/10 dark:border-blue-500/30 dark:text-blue-200',
-    emerald: 'bg-emerald-50/50 border-emerald-200 text-emerald-900 dark:bg-emerald-900/10 dark:border-emerald-500/30 dark:text-emerald-200',
-    purple: 'bg-purple-50/50 border-purple-200 text-purple-900 dark:bg-purple-900/10 dark:border-purple-500/30 dark:text-purple-200',
-    amber: 'bg-amber-50/50 border-amber-200 text-amber-900 dark:bg-amber-900/10 dark:border-amber-500/30 dark:text-amber-200',
-    rose: 'bg-rose-50/50 border-rose-200 text-rose-900 dark:bg-rose-900/10 dark:border-rose-500/30 dark:text-rose-200',
+    blue: 'bg-blue-50/50 border-blue-400/30 text-slate-900 dark:bg-blue-900/20 dark:border-blue-500/40 dark:text-slate-200',
+    emerald: 'bg-emerald-50/50 border-emerald-400/30 text-slate-900 dark:bg-emerald-900/20 dark:border-emerald-500/40 dark:text-slate-200',
+    purple: 'bg-purple-50/50 border-purple-400/30 text-slate-900 dark:bg-purple-900/20 dark:border-purple-500/40 dark:text-slate-200',
+    amber: 'bg-amber-50/50 border-amber-400/30 text-slate-900 dark:bg-amber-900/20 dark:border-amber-500/40 dark:text-slate-200',
+    rose: 'bg-rose-50/50 border-rose-400/30 text-slate-900 dark:bg-rose-900/20 dark:border-rose-500/40 dark:text-slate-200',
   };
 
-  const iconColorMap: Record<string, string> = {
-    blue: 'text-blue-500',
-    emerald: 'text-emerald-500',
-    purple: 'text-purple-500',
-    amber: 'text-amber-500',
-    rose: 'text-rose-500',
+  const titleColorMap: Record<string, string> = {
+    blue: 'text-blue-600 dark:text-blue-400',
+    emerald: 'text-emerald-600 dark:text-emerald-400',
+    purple: 'text-purple-600 dark:text-purple-400',
+    amber: 'text-amber-600 dark:text-amber-400',
+    rose: 'text-rose-600 dark:text-rose-400',
   };
 
   return (
-    <div className={`my-6 border-l-4 rounded-r-xl p-5 ${colorMap[config.color]}`}>
-      <div className="flex items-center gap-2 mb-2 font-bold uppercase tracking-wider text-xs">
-        <Icon className={`w-4 h-4 ${iconColorMap[config.color]}`} />
+    <div className={`my-8 border-l-4 rounded-r-xl p-6 shadow-sm transition-all duration-300 ${colorMap[config.color]}`}>
+      <div className={`flex items-center gap-2 mb-3 font-bold uppercase tracking-[0.15em] text-xs ${titleColorMap[config.color]}`}>
+        <Icon className="w-4 h-4" />
         {config.title}
       </div>
-      <div className="text-sm sm:text-base opacity-90 leading-relaxed callout-content">
+      <div className="text-sm sm:text-base leading-relaxed opacity-90 callout-content">
         {children}
       </div>
     </div>
