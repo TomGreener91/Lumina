@@ -23,7 +23,8 @@ mermaid.initialize({
   fontFamily: 'Inter',
 });
 
-const InlineCallout = ({ type, message, children }: { type: string, message: string, children: React.ReactNode }) => {
+// Fixed: Update to React.FC to allow 'key' prop when used in lists
+const InlineCallout: React.FC<{ type: string, message: string, children: React.ReactNode }> = ({ type, message, children }) => {
   const [isVisible, setIsVisible] = useState(false);
   const timeoutRef = useRef<number | null>(null);
 
@@ -92,7 +93,8 @@ const InlineCallout = ({ type, message, children }: { type: string, message: str
   );
 };
 
-const MermaidDiagram = ({ content }: { content: string }) => {
+// Fixed: Update to React.FC to allow 'key' prop when used in lists
+const MermaidDiagram: React.FC<{ content: string }> = ({ content }) => {
   const [svg, setSvg] = useState<string>('');
   const [error, setError] = useState<string | null>(null);
   const [isExpanded, setIsExpanded] = useState(false);
@@ -161,7 +163,8 @@ const MermaidDiagram = ({ content }: { content: string }) => {
   );
 };
 
-const PropsTable = ({ content }: { content: string }) => {
+// Fixed: Update to React.FC to allow 'key' prop when used in lists
+const PropsTable: React.FC<{ content: string }> = ({ content }) => {
   const props = useMemo(() => {
     try { return JSON.parse(content); } catch (e) { return []; }
   }, [content]);
@@ -220,7 +223,8 @@ const PropsTable = ({ content }: { content: string }) => {
   );
 };
 
-const Callout = ({ type, children }: { type: string, children: React.ReactNode }) => {
+// Fixed: Update to React.FC to allow 'key' prop when used in lists
+const Callout: React.FC<{ type: string, children: React.ReactNode }> = ({ type, children }) => {
   const configs: Record<string, { icon: any, color: string, title: string }> = {
     'NOTE': { icon: Info, color: 'blue', title: 'Note' },
     'TIP': { icon: Lightbulb, color: 'emerald', title: 'Tip' },
@@ -261,7 +265,8 @@ const Callout = ({ type, children }: { type: string, children: React.ReactNode }
   );
 };
 
-const TabContainer = ({ content, parseContent }: { content: string, parseContent: (c: string) => React.ReactNode }) => {
+// Fixed: Update to React.FC to allow 'key' prop when used in lists
+const TabContainer: React.FC<{ content: string, parseContent: (c: string) => React.ReactNode }> = ({ content, parseContent }) => {
   const [activeTab, setActiveTab] = useState(0);
   const tabs = useMemo(() => {
     const lines = content.split('\n');
@@ -296,7 +301,8 @@ const TabContainer = ({ content, parseContent }: { content: string, parseContent
   );
 };
 
-const FolderStructure = ({ content }: { content: string }) => {
+// Fixed: Update to React.FC to allow 'key' prop when used in lists
+const FolderStructure: React.FC<{ content: string }> = ({ content }) => {
   const lines = content.split('\n').filter(l => l.trim().length > 0);
   return (
     <div className="my-6 p-6 rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 font-mono text-sm">

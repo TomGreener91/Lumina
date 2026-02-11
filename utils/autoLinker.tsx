@@ -8,7 +8,8 @@ function escapeRegExp(string: string) {
   return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
-export const AutoLinkText = ({ text, currentDocId }: { text: string; currentDocId: string }) => {
+// Fixed: Update to React.FC to allow 'key' prop when rendered as part of a list
+export const AutoLinkText: React.FC<{ text: string; currentDocId: string }> = ({ text, currentDocId }) => {
   const { manifest } = useDocs();
   
   // Memoize the Regex Pattern generation so we don't recalculate on every render
