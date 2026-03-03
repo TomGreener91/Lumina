@@ -1013,6 +1013,7 @@ export const docRegistry: DocMetadata[] = [
   },
   {
     "id": "software",
+    "title": "software",
     "category": "Root",
     "fileName": "software/index.md",
     "summary": "The primary tools and software stack utilized across Lumina teams.",
@@ -1021,6 +1022,7 @@ export const docRegistry: DocMetadata[] = [
   },
   {
     "id": "360-viewer",
+    "title": "360-viewer",
     "category": "Root",
     "fileName": "standards/360-viewer/index.md",
     "tags": [
@@ -1276,6 +1278,7 @@ export const docRegistry: DocMetadata[] = [
   },
   {
     "id": "unity",
+    "title": "unity",
     "category": "Root",
     "fileName": "unity/index.md",
     "summary": "The master guide for building game experiences at Lumina."

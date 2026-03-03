@@ -100,7 +100,7 @@ export const DocService = {
         }
 
         const backlinks = searchIndexCache!
-            .filter(item => item.id !== id && item.content.toLowerCase().includes(id.toLowerCase()))
+            .filter(item => item.id !== id && item.content && item.content.toLowerCase().includes(id.toLowerCase()))
             .map(item => ({ id: item.id, title: item.title }));
 
         // Calculate Related (simple: same category or tag overlap)
@@ -129,19 +129,19 @@ export const DocService = {
     // Combine registry and index for full search
     registry.forEach(doc => {
         let score = 0;
-        const title = doc.title.toLowerCase();
+        const title = doc.title ? doc.title.toLowerCase() : '';
         
         if (title === q) score += 100;
         else if (title.startsWith(q)) score += 80;
         else if (title.includes(q)) score += 50;
 
-        if (doc.tags?.some(t => t.toLowerCase() === q)) score += 70;
-        else if (doc.tags?.some(t => t.toLowerCase().includes(q))) score += 30;
+        if (doc.tags?.some(t => t && t.toLowerCase() === q)) score += 70;
+        else if (doc.tags?.some(t => t && t.toLowerCase().includes(q))) score += 30;
 
         const contentItem = searchIndexCache?.find(i => i.id === doc.id);
         let snippet = doc.summary;
 
-        if (contentItem) {
+        if (contentItem && contentItem.content) {
             const contentLower = contentItem.content.toLowerCase();
             if (contentLower.includes(q)) {
                 score += 20;

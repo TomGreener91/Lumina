@@ -1,18 +1,8 @@
 
-/**
- * DOCUMENTATION REGISTRY GENERATOR
- * 
- * This script is intended to be run during the build process (CI/CD).
- * It scans the public/docs directory, parses YAML frontmatter,
- * and generates the `src/data/docs.ts` file automatically.
- * 
- * Usage: node scripts/generate-registry.js
- */
-
 import fs from 'fs';
 import path from 'path';
-import matter from 'gray-matter';
 import { fileURLToPath } from 'url';
+import matter from 'gray-matter';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -22,19 +12,30 @@ const OUTPUT_FILE = path.join(__dirname, '../data/docs.ts');
 const SEARCH_INDEX_FILE = path.join(__dirname, '../public/search-index.json');
 
 function scanDirectory(dir, parentPath = '') {
+    if (!fs.existsSync(dir)) {
+        console.warn(`Directory not found: ${dir}`);
+        return { nav: [], reg: [], searchIndex: [] };
+    }
+
     const items = fs.readdirSync(dir, { withFileTypes: true });
     let navItems = [];
     let registryItems = [];
-    let searchIndex = [];
+    let searchIndexItems = [];
+
+    // Sort items: directories first, then files
+    items.sort((a, b) => {
+        if (a.isDirectory() && !b.isDirectory()) return -1;
+        if (!a.isDirectory() && b.isDirectory()) return 1;
+        return a.name.localeCompare(b.name);
+    });
 
     for (const item of items) {
         const fullPath = path.join(dir, item.name);
+        const relativePath = path.join(parentPath, item.name);
         
         if (item.isDirectory()) {
             // Recursive scan
-            const { nav, reg, search } = scanDirectory(fullPath, path.join(parentPath, item.name));
-            registryItems.push(...reg);
-            searchIndex.push(...search);
+            const { nav, reg, searchIndex } = scanDirectory(fullPath, relativePath);
             
             // Check for index.md to get folder metadata
             const indexPath = path.join(fullPath, 'index.md');
@@ -46,32 +47,38 @@ function scanDirectory(dir, parentPath = '') {
                 folderMeta = { ...folderMeta, ...data };
                 
                 const id = data.id || item.name;
-                // Add index page to registry
-                registryItems.push({
-                    id: id,
-                    title: data.title,
-                    category: 'Root',
-                    fileName: path.join(parentPath, item.name, 'index.md'),
-                    ...data
-                });
-                
-                searchIndex.push({
-                    id: id,
-                    title: data.title || id,
-                    content: content.replace(/#+\s/g, '').replace(/\n/g, ' ').trim().substring(0, 1000)
-                });
+
+                // Add index page to registry if it has an ID
+                if (data.id || data.title) {
+                    registryItems.push({
+                        id: id,
+                        title: data.title || item.name,
+                        category: 'Root',
+                        fileName: path.join(relativePath, 'index.md'),
+                        ...data
+                    });
+
+                    searchIndexItems.push({
+                        id: id,
+                        title: data.title || item.name,
+                        content: content.trim().substring(0, 10000) // Limit content size
+                    });
+                }
             }
+
+            registryItems.push(...reg);
+            searchIndexItems.push(...searchIndex);
 
             navItems.push({
                 title: folderMeta.title,
-                path: item.name,
+                path: folderMeta.id || item.name,
                 icon: folderMeta.icon,
                 color: folderMeta.color,
                 children: nav
             });
 
         } else if (item.name.endsWith('.md') && item.name !== 'index.md') {
-            const fileContent = fs.readFileSync(fullPath, 'utf-8');
+            const fileContent = fs.readFileSync(fullPath, 'utf-8').trim();
             const { data, content } = matter(fileContent);
             
             const id = data.id || item.name.replace('.md', '');
@@ -79,31 +86,31 @@ function scanDirectory(dir, parentPath = '') {
             registryItems.push({
                 id: id,
                 title: data.title || id,
-                category: 'Doc',
-                fileName: path.join(parentPath, item.name),
+                category: data.category || (parentPath.split(path.sep).pop() || 'Doc'),
+                fileName: relativePath,
                 ...data
+            });
+
+            searchIndexItems.push({
+                id: id,
+                title: data.title || id,
+                content: content.trim().substring(0, 10000)
             });
 
             navItems.push({
                 title: data.title || id,
                 path: id,
                 icon: data.icon,
-                color: data.color // Captured color for leaf nodes
-            });
-            
-            searchIndex.push({
-                id: id,
-                title: data.title || id,
-                content: content.replace(/#+\s/g, '').replace(/\n/g, ' ').trim().substring(0, 1000)
+                color: data.color
             });
         }
     }
-    return { nav: navItems, reg: registryItems, search: searchIndex };
+    return { nav: navItems, reg: registryItems, searchIndex: searchIndexItems };
 }
 
 // Execute
-console.log('Scanning documentation...');
-const { nav, reg, search } = scanDirectory(DOCS_DIR);
+console.log('Scanning documentation in:', DOCS_DIR);
+const { nav, reg, searchIndex } = scanDirectory(DOCS_DIR);
 
 const fileContent = `
 import { DocMetadata, NavItem } from '../types';
@@ -113,8 +120,16 @@ export const navigationTree: NavItem[] = ${JSON.stringify(nav, null, 2)};
 export const docRegistry: DocMetadata[] = ${JSON.stringify(reg, null, 2)};
 `;
 
-fs.writeFileSync(OUTPUT_FILE, fileContent);
-console.log(`Registry generated at ${OUTPUT_FILE}`);
+// Ensure directory exists
+const outputDir = path.dirname(OUTPUT_FILE);
+if (!fs.existsSync(outputDir)) {
+    fs.mkdirSync(outputDir, { recursive: true });
+}
 
-fs.writeFileSync(SEARCH_INDEX_FILE, JSON.stringify(search, null, 2));
-console.log(`Search index generated at ${SEARCH_INDEX_FILE}`);
+fs.writeFileSync(OUTPUT_FILE, fileContent);
+console.log(`Registry generated successfully with ${reg.length} documents.`);
+
+// Write search index
+fs.writeFileSync(SEARCH_INDEX_FILE, JSON.stringify(searchIndex, null, 2));
+console.log(`Search index generated successfully with ${searchIndex.length} entries.`);
+console.log(`Output files: ${OUTPUT_FILE}, ${SEARCH_INDEX_FILE}`);

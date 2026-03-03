@@ -19,6 +19,7 @@ export const AutoLinkText: React.FC<{ text: string; currentDocId: string }> = ({
       if (!manifest || manifest.length === 0) return { pattern: null, termMap: map };
 
       manifest.forEach(doc => {
+        if (!doc.title) return;
         map.set(doc.title.toLowerCase(), doc.id);
         // Also map cleaned titles (removing 'Standards', 'Guidelines') for better matching
         if (doc.id !== doc.title.toLowerCase()) {

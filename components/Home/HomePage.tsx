@@ -39,7 +39,7 @@ export const HomePage = () => {
   const displayedTags = useMemo(() => {
       let tags = allTags;
       if (tagSearch.trim()) {
-          tags = tags.filter(t => t.toLowerCase().includes(tagSearch.toLowerCase()));
+          tags = tags.filter(t => t && t.toLowerCase().includes(tagSearch.toLowerCase()));
       }
       if (!tagSearch.trim() && !showAllTags) {
           return tags.slice(0, 10);
