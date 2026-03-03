@@ -1,3 +1,16 @@
+---
+tags:
+  - guide
+  - help
+  - navigation
+pinned: true
+lastUpdated: '2024-05-24'
+summary: >-
+  A quick guide on how to navigate and utilize the Lumina documentation
+  platform.
+icon: HelpCircle
+color: blue
+---
 
 ---
 title: How to Use

@@ -1,3 +1,13 @@
+---
+tags:
+  - creative
+  - adobe
+  - tools
+lastUpdated: '2024-05-18'
+summary: 'Setup and configuration for After Effects, Premiere, and Photoshop.'
+icon: Image
+color: rose
+---
 
 ---
 title: Adobe Creative Cloud

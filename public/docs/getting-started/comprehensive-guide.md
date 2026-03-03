@@ -2,10 +2,15 @@
 title: The Comprehensive Guide to Lumina
 id: comprehensive-guide
 category: Getting Started
-summary: An exhaustive resource covering everything from basic setup to advanced system orchestration and auto-linking strategies.
+summary: >-
+  An exhaustive resource covering everything from basic setup to advanced system
+  orchestration.
 pinned: true
-lastUpdated: 2024-05-20
-tags: [comprehensive, guide, tutorial, advanced, architecture]
+lastUpdated: '2024-05-20'
+tags:
+  - comprehensive
+  - guide
+  - tutorial
 ---
 
 ## 1. Introduction to Orchestration

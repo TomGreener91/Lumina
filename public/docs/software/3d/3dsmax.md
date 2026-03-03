@@ -1,3 +1,13 @@
+---
+tags:
+  - 3d
+  - modeling
+  - autodesk
+lastUpdated: '2024-05-05'
+summary: Standards for architectural visualization and high-poly modeling.
+icon: Box
+color: blue
+---
 
 ---
 title: 3DS Max

@@ -2,10 +2,13 @@
 title: Design System
 id: design-system
 category: Standards
-summary: Our unified visual design language and component library.
-icon: Layout
+summary: 'Our unified visual design language, component library, and reusable templates.'
+icon: Puzzle
 color: rose
-tags: [design, ui, ux]
+tags:
+  - design
+  - ui
+  - ux
 ---
 ## Overview
 The Lumina Design System is a collection of reusable components, guided by clear standards, that can be assembled together to build any number of applications.

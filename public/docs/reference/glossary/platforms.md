@@ -1,3 +1,10 @@
+---
+tags:
+  - platforms
+  - glossary
+lastUpdated: '2024-03-12'
+summary: Definitions for site types.
+---
 
 ---
 title: Platforms & Components

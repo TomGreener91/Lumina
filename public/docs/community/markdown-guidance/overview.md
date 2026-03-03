@@ -2,9 +2,13 @@
 title: Showcase Overview
 id: markdown-showcase-overview
 category: Markdown Showcase
-summary: Detailed demonstration of standard GFM formatting and Lumina's interconnectivity features.
+summary: A guide to writing effective documentation.
 icon: FileCode
 color: blue
+tags:
+  - markdown
+  - guide
+lastUpdated: '2023-12-15'
 ---
 
 Welcome to the Lumina Markdown Showcase. This document demonstrates our engine's ability to handle standard GFM (GitHub Flavored Markdown) alongside our specialized technical extensions.

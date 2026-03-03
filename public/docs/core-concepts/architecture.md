@@ -2,11 +2,13 @@
 title: Architecture
 id: architecture
 category: Core Concepts
-summary: System overview, microservices, and modular design.
+summary: 'System overview, microservices, and modular design.'
 pinned: true
-lastUpdated: 2023-12-10
+lastUpdated: '2023-12-10'
 icon: Server
-tags: [architecture, backend, system-design]
+tags:
+  - architecture
+  - backend
 ---
 ## System Overview
 The system follows a microservices Architecture. It relies heavily on strict Data Flow patterns to ensure consistency.

@@ -2,8 +2,12 @@
 title: Technical Reference
 id: markdown-showcase-technical
 category: Markdown Showcase
-summary: Props Tables and Code Blocks.
+summary: Building Props Tables and specialized Code Blocks.
 icon: Code
+tags:
+  - markdown
+  - technical
+lastUpdated: '2023-12-17'
 ---
 
 ## Interactive Props Table

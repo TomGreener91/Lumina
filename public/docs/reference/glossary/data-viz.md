@@ -1,3 +1,10 @@
+---
+tags:
+  - data
+  - viz
+lastUpdated: '2024-03-15'
+summary: Terminology for data sets.
+---
 
 ---
 title: Data & Visualization

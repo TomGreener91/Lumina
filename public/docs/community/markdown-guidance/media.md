@@ -2,8 +2,12 @@
 title: Media & Visuals
 id: markdown-showcase-media
 category: Markdown Showcase
-summary: Images, Videos, and Figure handling.
+summary: 'Standards for images, videos, and figures.'
 icon: Image
+tags:
+  - markdown
+  - media
+lastUpdated: '2023-12-18'
 ---
 
 ## Images

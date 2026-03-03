@@ -2,9 +2,13 @@
 title: Asset Standards
 id: unity-project-standards
 category: Unity
-summary: Naming conventions, Prefab variants, and scene management protocols.
+summary: 'Naming conventions, Prefab variants, and scene management protocols.'
 icon: LayoutGrid
 color: teal
+tags:
+  - unity
+  - assets
+lastUpdated: '2024-04-12'
 ---
 
 ## Asset Naming Conventions

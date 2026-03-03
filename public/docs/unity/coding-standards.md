@@ -1,3 +1,10 @@
+---
+tags:
+  - unity
+  - code
+lastUpdated: '2024-04-15'
+summary: Detailed C# guidelines for Unity.
+---
 
 ---
 title: C# Coding Standards

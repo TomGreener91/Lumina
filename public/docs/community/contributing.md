@@ -2,10 +2,13 @@
 title: Contributing
 id: contributing
 category: Community
-summary: Guidelines for managing, adding, and organizing documentation within Lumina.
+summary: 'How to manage, add, and organize documentation within Lumina.'
 icon: GitPullRequest
 color: cyan
-tags: [contribution, management, structure, workflow]
+tags:
+  - contribution
+  - workflow
+lastUpdated: '2023-12-20'
 ---
 
 ## Overview

@@ -1,3 +1,13 @@
+---
+tags:
+  - design
+  - visual
+  - team
+lastUpdated: '2024-05-22'
+summary: 'Introduction to the Visual Design team, members, and creative direction.'
+icon: Layout
+color: blue
+---
 
 ---
 title: Visual Design

@@ -1,3 +1,14 @@
+---
+tags:
+  - unity
+  - gamedev
+  - engines
+pinned: true
+lastUpdated: '2024-05-10'
+summary: Version management via Unity Hub and project licensing.
+icon: Gamepad2
+color: teal
+---
 
 ---
 title: Unity

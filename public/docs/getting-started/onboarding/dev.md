@@ -1,3 +1,13 @@
+---
+tags:
+  - dev
+  - engineering
+  - code
+lastUpdated: '2024-05-23'
+summary: 'Overview of the engineering team, current tech stack, and coding philosophy.'
+icon: Code
+color: emerald
+---
 
 ---
 title: Development

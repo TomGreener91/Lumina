@@ -3,8 +3,10 @@ title: Installation
 id: installation
 category: Getting Started
 summary: Prerequisites and quick setup guide.
-lastUpdated: 2023-11-01
-tags: [setup, npm]
+lastUpdated: '2023-11-01'
+tags:
+  - setup
+  - npm
 ---
 ## Prerequisites
 Before starting, ensure you have Node.js installed. You will also need a basic understanding of Architecture concepts.

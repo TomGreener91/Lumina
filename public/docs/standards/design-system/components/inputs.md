@@ -2,10 +2,13 @@
 title: Inputs & Forms
 id: inputs
 category: Components
-summary: Text inputs, checkboxes, and validation states.
+summary: 'Text inputs, checkboxes, and validation states.'
 icon: Terminal
 color: blue
-tags: [ui, components, forms]
+tags:
+  - ui
+  - forms
+lastUpdated: '2023-11-14'
 ---
 ## Text Fields
 Text fields allow users to enter text into a UI. They typically appear in forms and dialogs.

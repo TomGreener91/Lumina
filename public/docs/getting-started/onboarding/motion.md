@@ -1,3 +1,13 @@
+---
+tags:
+  - motion
+  - animation
+  - video
+lastUpdated: '2024-05-21'
+summary: Our motion principles and the team behind cinematic storytelling.
+icon: Zap
+color: purple
+---
 
 ---
 title: Motion & Animation

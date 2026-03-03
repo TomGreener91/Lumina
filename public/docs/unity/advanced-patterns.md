@@ -1,3 +1,10 @@
+---
+tags:
+  - unity
+  - advanced
+lastUpdated: '2024-04-20'
+summary: Performance optimization and ScriptableObject architecture.
+---
 
 ---
 title: Advanced Patterns

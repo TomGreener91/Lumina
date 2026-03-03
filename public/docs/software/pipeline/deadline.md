@@ -1,3 +1,13 @@
+---
+tags:
+  - render
+  - pipeline
+  - deadline
+lastUpdated: '2024-04-28'
+summary: Render farm management and job submission guidelines.
+icon: Timer
+color: emerald
+---
 
 ---
 title: Deadline

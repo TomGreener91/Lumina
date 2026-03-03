@@ -1,25 +1,352 @@
-
 [
-  {"id":"getting-started","title":"Getting Started","content":"This section guides you through the initial setup and philosophy of Lumina. We recommend reading the Introduction first. Contents: Introduction, Installation"},
-  {"id":"introduction","title":"Introduction","content":"Welcome to Lumina. Lumina is a next-generation documentation platform designed to make technical knowledge accessible. Philosophy: We believe that documentation should be living. When you read about Data Flow, you should be able to instantly jump to the definition of API Guidelines."},
-  {"id":"installation","title":"Installation","content":"Prerequisites: Before starting, ensure you have Node.js installed. Quick Setup: Run npm install @lumina/core to get started."},
-  {"id":"comprehensive-guide","title":"The Comprehensive Guide to Lumina","content":"Comprehensive resource on Orchestration, Architecture Deep Dive, Service Mesh, Control Plane, Interconnectivity, Auto-linking, Deployment Workflows, CI/CD, Terraform, Security, Governance, OAuth2, JWT. Detailed guide testing dark mode and Focus Mode."},
-  {"id":"core-concepts","title":"Core Concepts","content":"Deep Dive: Understand the underlying Architecture and patterns that power the system."},
-  {"id":"architecture","title":"Architecture","content":"System Overview: The system follows a microservices Architecture. It relies heavily on strict Data Flow patterns. Modules: Key modules include the Auth Service, Payment Gateway."},
-  {"id":"data-flow","title":"Data Flow","content":"Unidirectional Flow: We strictly enforce unidirectional Data Flow. This is similar to how React handles state."},
-  {"id":"standards","title":"Engineering Standards","content":"Code Standards: Strict guidelines for Frontend and Backend development to ensure maintainability."},
-  {"id":"frontend","title":"Frontend Standards","content":"UI Engineering: Our frontend stack is agnostic but opinionated. Whether you use Vue.js or React, we have specific guidelines."},
-  {"id":"vue-js","title":"Vue.js Standards","content":"Component Structure: In Vue.js, use single-file components. State Management: Use Pinia for global state."},
-  {"id":"react-standards","title":"React Standards","content":"Hooks Usage: Custom hooks should be used to abstract logic. React components should remain presentational."},
-  {"id":"backend-standards","title":"Backend Standards","content":"C# & .NET: We use .NET 8 for all new services. Ensure dependency injection is used throughout the architecture."},
-  {"id":"api-guidelines","title":"API Guidelines","content":"RESTful Practices: All endpoints must return JSON. Error codes should follow standard HTTP status codes."},
-  {"id":"reference","title":"Reference","content":"About: Glossary and other reference materials."},
-  {"id":"glossary","title":"Glossary","content":"Key Terms: Architecture, Data Flow, Frontend, Backend definitions."},
-  {"id":"deployment","title":"Deployment Strategies","content":"CI/CD: Automated pipelines."},
-  {"id":"security","title":"Security Protocols","content":"Auth: OAuth2 and JWT standards."},
-  {"id":"testing","title":"Testing Frameworks","content":"Unit Tests: Jest and Vitest guidelines."},
-  {"id":"mobile","title":"Mobile Development","content":"React Native: Building for iOS and Android."},
-  {"id":"database","title":"Database Schema","content":"SQL Standards: Naming conventions for tables."},
-  {"id":"cloud","title":"Cloud Infrastructure","content":"AWS: Terraform modules."},
-  {"id":"analytics","title":"Analytics Integration","content":"Tracking: Event schema definition."}
+  {
+    "id": "contributing",
+    "title": "Contributing",
+    "content": "Overview Lumina is designed to be a living knowledge base. Contributions are not limited to code; maintaining an accurate, well-organized hierarchy of documentation is just as vital. This guide covers how to manage the content structure.  1. Adding a New Page  Manual Creation (File-Based) 1. **Create the File**: Add a new `.md` file in the appropriate directory under `public/docs/`. 2. **Add Frontmatter**: Every page must start with a YAML block (see [Frontmatter Guide](#frontmatter-reference) below). 3. **Register the Doc**: Open `src/data/docs.ts` and add an entry to the `docRegistry` array. This ensures the search engine and auto-linker can find your page. 4. **Update Navigation**: Add the page's `id` to the `navigationTree` in `src/data/docs.ts` to make it appear in the sidebar.  Using the Structure Manager For a more visual approach, use the **Structure Manager** tool within the app: 1. Click the **Settings/Gear icon** at the top of the sidebar. 2. Select **\"Create New\"**. 3. Choo"
+  },
+  {
+    "id": "interactive",
+    "title": "interactive",
+    "content": "--- title: Interactive Features id: markdown-showcase-interactive category: Markdown Showcase summary: Callouts, Tabs, and Mermaid Diagrams. icon: Zap ---  Block Callouts (Admonitions) Use block callouts for highlighting important information. We support five distinct types.  > [!NOTE] > This is a standard note. It's perfect for neutral, supplementary information.  > [!TIP] > This is a tip! Use it to suggest better workflows or shortcuts.  > [!IMPORTANT] > This indicates critical information that users must not miss.  > [!WARNING] > Use warnings to inform users of potential pitfalls or \"gotchas\".  > [!CAUTION] > Use caution for actions that might result in data loss or system failure.  Inline Callouts (Tooltips) Hover over the underlined text to see supplementary information without interrupting the reading flow.  - Check the [deployment strategy]{!IMPORTANT: Always use blue-green deployments for production to ensure zero downtime} before proceeding. - The [state management]{!TIP: We r"
+  },
+  {
+    "id": "markdown-showcase-media",
+    "title": "Media & Visuals",
+    "content": "Images Lumina handles standard Markdown images with automatic figure wrapping and alt-text captions.  ![A scenic mountain view](https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=1200)  Videos Lumina supports video embedding with standard controls. Simply point to a direct video link.  ![Lumina Platform Demo](https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4)  Figure Handling Note how both images and videos are wrapped in a `figure` tag with a caption pulled from the alt-text. On hover, a type badge appears in the top right corner."
+  },
+  {
+    "id": "markdown-showcase-overview",
+    "title": "Showcase Overview",
+    "content": "Welcome to the Lumina Markdown Showcase. This document demonstrates our engine's ability to handle standard GFM (GitHub Flavored Markdown) alongside our specialized technical extensions.  1. Typography Documentation relies on visual hierarchy and emphasis to guide the reader through complex technical specifications.  Text Emphasis - **Bold Text**: Use `**text**` to create strong emphasis. - *Italic Text*: Use `*text*` or `_text_` for subtle emphasis or terms. - **_Combined Emphasis_**: Nested styles like `**_text_**` are fully supported. - ~~Strikethrough~~: Use `~~text~~` to indicate deprecated or removed content.  Inline Code Use backticks to denote `const variables = \"inline\";` or shell commands like `npm install`. This provides a clear visual distinction from standard prose.   2. Lists & Hierarchy Structured data is essential for step-by-step guides and feature breakdowns.  Unordered Lists - **Main Category**   - Sub-category for deep nesting     - Tertiary levels for extreme detai"
+  },
+  {
+    "id": "markdown-showcase-technical",
+    "title": "Technical Reference",
+    "content": "Interactive Props Table Lumina provides a structured way to document components or API parameters. Hover over the types to see their unique color coding.  ```props [   {      \"name\": \"id\",      \"type\": \"string\",      \"required\": true,      \"description\": \"Unique identifier for the element.\"    },   {      \"name\": \"count\",      \"type\": \"number\",      \"default\": 0,      \"description\": \"The number of items to display.\"    },   {      \"name\": \"isVisible\",      \"type\": \"boolean\",      \"default\": true,      \"description\": \"Whether the component is rendered to the DOM.\"    },   {      \"name\": \"config\",      \"type\": \"object\",      \"description\": \"A nested configuration object for advanced settings.\"    },   {      \"name\": \"items\",      \"type\": \"array\",      \"description\": \"A list of strings to be rendered as children.\"    },   {      \"name\": \"onClick\",      \"type\": \"function\",      \"description\": \"Callback triggered when the user interacts with the component.\"    } ] ```  Advanced Code Blocks "
+  },
+  {
+    "id": "community",
+    "title": "Community",
+    "content": "Welcome to the Lumina community section. This area contains everything you need to help grow our knowledge base.  You can find detailed instructions on how to [add or move documentation](/docs/contributing) in our contributing guide, or explore our [Markdown guidance](/docs/markdown-guidance-overview) for technical formatting standards."
+  },
+  {
+    "id": "analytics",
+    "title": "Analytics Integration",
+    "content": "Tracking Event schema definition."
+  },
+  {
+    "id": "architecture",
+    "title": "Architecture",
+    "content": "System Overview The system follows a microservices Architecture. It relies heavily on strict Data Flow patterns to ensure consistency.  Modules Key modules include the Auth Service, the Payment Gateway, and the Notification Engine. All modules adhere to our API Guidelines."
+  },
+  {
+    "id": "cloud",
+    "title": "Cloud Infrastructure",
+    "content": "AWS Terraform modules."
+  },
+  {
+    "id": "data-flow",
+    "title": "Data Flow",
+    "content": "Unidirectional Flow We strictly enforce unidirectional Data Flow. This is similar to how React handles state, preventing race conditions."
+  },
+  {
+    "id": "database",
+    "title": "Database Schema",
+    "content": "SQL Standards Naming conventions for tables."
+  },
+  {
+    "id": "deployment",
+    "title": "Deployment Strategies",
+    "content": "CI/CD Automated pipelines."
+  },
+  {
+    "id": "core-concepts",
+    "title": "Core Concepts",
+    "content": "Deep Dive Understand the underlying Architecture and patterns that power the system."
+  },
+  {
+    "id": "comprehensive-guide",
+    "title": "The Comprehensive Guide to Lumina",
+    "content": "1. Introduction to Orchestration Welcome to the most detailed guide in the Lumina ecosystem. This document is designed to test every facet of our rendering engine, from the high-contrast typography in dark mode to the granular tracking of the Table of Contents.  In this section, we explore how documentation is no longer a static asset but a dynamic data structure. When we talk about **Architecture**, we aren't just discussing servers; we are discussing the flow of information across the **Frontend** and **Backend**.  1.1 The Core Philosophy Our philosophy is built on three pillars: Interconnectivity, Discoverability, and Performance. By using an **Auto-Linker**, we remove the manual burden of cross-referencing.  1.2 Prerequisites for Advanced Users Before diving into the complex **Deployment** strategies discussed in Section 4, ensure you have a firm grasp on the **Installation** basics.  2. Architecture Deep Dive The Lumina engine relies on a modular architecture that separates concer"
+  },
+  {
+    "id": "demo-hierarchy",
+    "title": "Hierarchy Feature Demo",
+    "content": "Global Configuration This section (H2) represents a high-level topic. In the Lumina renderer, H2 headers create distinct, navigable sections with their own anchor links.  Environment Variables This subsection (H3) dives deeper into the configuration. It is rendered within the \"Global Configuration\" block but appears indented in the Table of Contents on the right.  .env.local Specific details about local overrides (H4). These headers are useful for listing specific parameters or deep-dive details without breaking the flow of the main section.  .env.production Specific details about production builds (H4). Note how the Table of Contents tracks your scroll position even for these smaller headers.  API Keys Another H3 subsection. It helps visually separate distinct topics within the same parent section.  Module Configuration A second H2 header to demonstrate the separation of major sections.  Authentication Module The authentication module handles user sessions.  JWT Tokens Details about t"
+  },
+  {
+    "id": "how-to-use",
+    "title": "how-to-use",
+    "content": "--- title: How to Use id: how-to-use category: Getting Started summary: A quick guide on how to navigate and utilize the Lumina documentation platform. icon: HelpCircle color: blue ---  Navigation & Discovery Lumina is designed for speed and interconnectivity. Here is how you can find what you need quickly.  Global Search Press `Cmd + K` (Mac) or `Ctrl + K` (Windows) at any time to open the global search modal. You can search for page titles, specific sections, or tags.  Intelligent Sidebar The sidebar on the left reflects the project hierarchy. - **Root Sections**: Use the top navigation bar to switch between major areas like *Software* or *Standards*. - **Sub-folders**: Click the chevron icons to expand or collapse nested documentation.  Reading Features Documentation in Lumina is more than just static text.  The Auto-Linker Lumina automatically identifies key technical terms. If you see a term that looks like a button (e.g., **Architecture** or **Data Flow**), clicking it will take "
+  },
+  {
+    "id": "installation",
+    "title": "Installation",
+    "content": "Prerequisites Before starting, ensure you have Node.js installed. You will also need a basic understanding of Architecture concepts.  Quick Setup Run `npm install @lumina/core` to get started. This will pull in all necessary dependencies for the Frontend and Backend."
+  },
+  {
+    "id": "introduction",
+    "title": "Introduction",
+    "content": "Welcome to Lumina Lumina is a next-generation documentation platform designed to make technical knowledge accessible. Unlike traditional static site generators, Lumina features an intelligent Auto-Linker that connects concepts automatically.  Philosophy We believe that documentation should be living. When you read about Data Flow, you should be able to instantly jump to the definition of API Guidelines without manual linking."
+  },
+  {
+    "id": "dev",
+    "title": "dev",
+    "content": "--- title: Development id: team-dev category: Onboarding summary: Overview of the engineering team, current tech stack, and coding philosophy. icon: Code color: emerald ---  Team Overview The Development team builds the core infrastructure and interactive experiences. We value clean code, unidirectional data flow, and high-performance rendering.  Members - **John Developer** — Senior Engineer - **Li Wei** — Fullstack Developer - **Raj Patel** — Unity Developer  Key Guidance - **Web Standards**: Review our [Vue.js Standards](/docs/vue-js) and [React Standards](/docs/react-standards). - **Unity Engineering**: See the [CCoding Standards](/docs/unity-coding-standards). - **API Implementation**: Follow the [API Guidelines](/docs/api-guidelines)."
+  },
+  {
+    "id": "motion",
+    "title": "motion",
+    "content": "--- title: Motion & Animation id: team-motion category: Onboarding summary: Our motion principles and the team behind cinematic storytelling. icon: Zap color: purple ---  Team Overview The Motion team brings static designs to life. We focus on cinematic storytelling, interface micro-interactions, and high-fidelity 3D animations.  Members - **James Vance** — Motion Lead - **Elena Rodriguez** — 3D Generalist - **Toby Miller** — Animator  Key Guidance - **Software**: We primarily use [Adobe Creative Cloud](/docs/software-adobe) (After Effects) and [Unity](/docs/software-unity). - **Unity Animation**: Refer to our [Advanced Patterns](/docs/unity-advanced-patterns) for optimization techniques."
+  },
+  {
+    "id": "ux",
+    "title": "ux",
+    "content": "--- title: User Experience id: team-ux category: Onboarding summary: The UX team structure, research methods, and wireframing standards. icon: Users color: cyan ---  Team Overview The UX team ensures that our products are usable, accessible, and delightful. We conduct research, build prototypes, and define the user journey from discovery to completion.  Members - **Sasha Ivanov** — UX Lead - **Chloe Baker** — UX Researcher - **Daniel Kim** — Interaction Designer  Key Guidance - **Process**: Our workflow is documented in the [Project Lifecycle](/docs/glossary-lifecycle). - **Prototyping**: We primarily use [Figma](/docs/software-figma) for wireframing and interactive mocks."
+  },
+  {
+    "id": "vis",
+    "title": "vis",
+    "content": "--- title: Visual Design id: team-vis category: Onboarding summary: Introduction to the Visual Design team, members, and creative direction. icon: Layout color: blue ---  Team Overview The Visual Design team at Lumina is responsible for the aesthetic identity and brand consistency across all digital and physical touchpoints. We transform complex concepts into intuitive visual narratives.  Members - **Alex Rivers** — Creative Director - **Sarah Chen** — Lead UI Designer - **Morgan Smith** — Senior Visual Designer  Key Guidance - **Design System**: Explore our [Principles](/docs/principles) and [UI Components](/docs/components). - **Asset Standards**: Follow the [Naming Conventions](/docs/unity-project-standards) for production files."
+  },
+  {
+    "id": "dev",
+    "title": "dev",
+    "content": "--- title: Development id: team-dev category: Getting Started summary: Overview of the engineering team, current tech stack, and coding philosophy. icon: Code color: emerald ---  Team Overview The Development team builds the core infrastructure and interactive experiences. We value clean code, unidirectional data flow, and high-performance rendering.  Members - **John Developer** — Senior Engineer - **Li Wei** — Fullstack Developer - **Raj Patel** — Unity Developer  Key Guidance - **Web Standards**: Review our [Vue.js Standards](/docs/vue-js) and [React Standards](/docs/react-standards). - **Unity Engineering**: See the [CCoding Standards](/docs/unity-coding-standards). - **API Implementation**: Follow the [API Guidelines](/docs/api-guidelines)."
+  },
+  {
+    "id": "motion",
+    "title": "motion",
+    "content": "--- title: Motion & Animation id: team-motion category: Getting Started summary: Our motion principles and the team behind cinematic storytelling. icon: Zap color: purple ---  Team Overview The Motion team brings static designs to life. We focus on cinematic storytelling, interface micro-interactions, and high-fidelity 3D animations.  Members - **James Vance** — Motion Lead - **Elena Rodriguez** — 3D Generalist - **Toby Miller** — Animator  Key Guidance - **Software**: We primarily use [Adobe Creative Cloud](/docs/software-adobe) (After Effects) and [Unity](/docs/software-unity). - **Unity Animation**: Refer to our [Advanced Patterns](/docs/unity-advanced-patterns) for optimization techniques."
+  },
+  {
+    "id": "ux",
+    "title": "ux",
+    "content": "--- title: User Experience id: team-ux category: Getting Started summary: The UX team structure, research methods, and wireframing standards. icon: Users color: cyan ---  Team Overview The UX team ensures that our products are usable, accessible, and delightful. We conduct research, build prototypes, and define the user journey from discovery to completion.  Members - **Sasha Ivanov** — UX Lead - **Chloe Baker** — UX Researcher - **Daniel Kim** — Interaction Designer  Key Guidance - **Process**: Our workflow is documented in the [Project Lifecycle](/docs/glossary-lifecycle). - **Prototyping**: We primarily use [Figma](/docs/software-figma) for wireframing and interactive mocks."
+  },
+  {
+    "id": "vis",
+    "title": "vis",
+    "content": "--- title: Visual Design id: team-vis category: Getting Started summary: Introduction to the Visual Design team, members, and creative direction. icon: Layout color: blue ---  Team Overview The Visual Design team at Lumina is responsible for the aesthetic identity and brand consistency across all digital and physical touchpoints. We transform complex concepts into intuitive visual narratives.  Members - **Alex Rivers** — Creative Director - **Sarah Chen** — Lead UI Designer - **Morgan Smith** — Senior Visual Designer  Key Guidance - **Design System**: Explore our [Principles](/docs/principles) and [UI Components](/docs/components). - **Asset Standards**: Follow the [Naming Conventions](/docs/unity-project-standards) for production files."
+  },
+  {
+    "id": "getting-started",
+    "title": "Getting Started",
+    "content": "This section guides you through the initial setup and philosophy of Lumina. We recommend reading the Introduction first.  Contents - Introduction - Installation"
+  },
+  {
+    "id": "data-viz",
+    "title": "data-viz",
+    "content": "--- title: Data & Visualization id: glossary-data-viz category: Glossary summary: Terminology for data sets and rendering technologies. icon: Database color: purple ---  Modern digital experiences rely on how data is fetched and how pixels are drawn on the screen.  Data Set Types  Live Data Data is fetched as often as the source refreshes. The viewer automatically updates this information without user interaction.  Semi-Live Data Data is fetched upon accessing the viewer. The viewer may allow manual refreshes, but this requires the user to trigger the update.  Static / Historical Data Information is fed into the viewer during production and never refreshed from the source. To update this, the viewer needs to be re-issued with a new data package.  Non-Numerical Data Data represented in complex formats such as 3D models, technical drawings, or video assets rather than standard strings or numbers.  Rendering Technologies  Real Time Frames are rendered on demand as the application is runni"
+  },
+  {
+    "id": "lifecycle",
+    "title": "lifecycle",
+    "content": "--- title: Project Lifecycle id: glossary-lifecycle category: Glossary summary: Understanding QA phases and the delivery pipeline. icon: Activity color: emerald ---  Effective project delivery relies on distinct phases of verification. This guide outlines how products move from initial prototyping to final client delivery.  Quality Assurance (QA) Phases  1. Pre Alpha or Prototyping (Developer) Testing a particular function within the application. For example, testing that a CMS is hooked up correctly and information is being passed through.  - **State**: Likely to have lots of bugs. - **UI**: Minimal or non-existent. - **Audience**: Internal developers.  2. Alpha (Developer/UX) — 75-90% Complete Internal testing to check the application flow. This serves as a functional test where behaviors can be validated. - **State**: Mostly complete functionality. - **UI**: Work in Progress (WIP) but representative of the final look and feel. - **Audience**: Another developer and a UX designer.  3."
+  },
+  {
+    "id": "platforms",
+    "title": "platforms",
+    "content": "--- title: Platforms & Components id: glossary-platforms category: Glossary summary: Definitions for site types, CMS, and web components. icon: Layout color: blue ---  This section defines the types of platforms we build and the atomic components used to assemble them.  Site & Platform Types  Holding Page A single-page website informing the user of an upcoming website or event. Content does not scroll or develop further past a single page view.  One-Pager A single-page website typically consisting of around 5 distinct components. It does not include additional sub-pages or navigation tabs.  SharePoint Site A website built using the SharePoint infrastructure as its CMS and hosting platform. These sites are made up of multiple components and sections. Cost and development time are dependent on the number of unique designs required.  Microsite A small website designed to deliver specific information, often working as a supplement to a primary website. These consist of multiple pages and s"
+  },
+  {
+    "id": "terminology",
+    "title": "terminology",
+    "content": "--- title: General Terminology id: glossary-terminology category: Glossary summary: Standard industry terms and definitions. icon: Info color: slate ---  Overview This section contains standard industry terminology used across the Lumina ecosystem.   *New terms are added regularly as our processes evolve.*"
+  },
+  {
+    "id": "glossary",
+    "title": "Glossary",
+    "content": "Key Terms **Architecture**: The fundamental structure of the system. **Data Flow**: The movement of information between modules. **Frontend**: The client-side application (Vue.js or React). **Backend**: Server-side logic and databases."
+  },
+  {
+    "id": "reference",
+    "title": "Reference",
+    "content": "About Glossary and other reference materials."
+  },
+  {
+    "id": "3dsmax",
+    "title": "3dsmax",
+    "content": "--- title: 3DS Max id: software-3dsmax category: 3D Creation summary: Standards for architectural visualization and high-poly modeling. icon: Box color: blue ---  Installation Licenses are managed through the Autodesk Portal. Install via the **Autodesk Desktop App**.  Workflow - **Unit Scale**: Use Metric (Centimeters) for all Lumina projects.  Relevant Standards - **Modeling**: Follow the [Asset Standards](/docs/unity-project-standards) for scale and pivot points."
+  },
+  {
+    "id": "blender",
+    "title": "blender",
+    "content": "--- title: Blender id: software-blender category: 3D Creation summary: Open-source 3D pipeline for assets and quick prototyping. icon: Zap color: amber ---  Installation Download the latest LTS version from [blender.org](https://www.blender.org/download/lts/).  Relevant Standards - **Exporting**: Use `.fbx` or `.glb` formats for Unity/Unreal integration."
+  },
+  {
+    "id": "3dsmax",
+    "title": "3dsmax",
+    "content": "--- title: 3DS Max id: software-3dsmax category: Software summary: Standards for architectural visualization and high-poly modeling. icon: Box color: blue ---  Installation Licenses are managed through the Autodesk Portal. Install via the **Autodesk Desktop App**.  Workflow - **Unit Scale**: Use Metric (Centimeters) for all Lumina projects. - **Render Engine**: V-Ray or Arnold depending on the project pipeline.  Relevant Standards - **Modeling**: Follow the [Asset Standards](/docs/unity-project-standards) for scale and pivot point placement."
+  },
+  {
+    "id": "adobe",
+    "title": "adobe",
+    "content": "--- title: Adobe Creative Cloud id: software-adobe category: Software summary: Setup and configuration for After Effects, Premiere, and Photoshop. icon: Image color: rose ---  Installation All Lumina employees are entitled to a Creative Cloud Enterprise license. Install the **Creative Cloud Desktop App** to manage your software.  Preferred Versions To ensure project compatibility, we standardize on the latest **Long-Term Support (LTS)** versions. - **Photoshop**: v25.0+ - **After Effects**: v24.0+ (Ensure \"Multi-Frame Rendering\" is enabled)  Relevant Standards - **Motion Guidelines**: See the [Motion Team](/docs/team-motion) page. - **Asset Export**: Follow the [Asset Standards](/docs/unity-project-standards) for file naming."
+  },
+  {
+    "id": "blender",
+    "title": "blender",
+    "content": "--- title: Blender id: software-blender category: Software summary: Open-source 3D pipeline for assets and quick prototyping. icon: Zap color: amber ---  Installation Download the latest LTS version from [blender.org](https://www.blender.org/download/lts/).  Configuration - **Keymap**: Use the \"Industry Compatible\" keymap if transitioning from Maya/Max. - **Add-ons**: We recommend using `Node Wrangler` and `LoopTools`.  Relevant Standards - **Exporting**: Use `.fbx` or `.glb` formats for Unity/Unreal integration."
+  },
+  {
+    "id": "adobe",
+    "title": "adobe",
+    "content": "--- title: Adobe Creative Cloud id: software-adobe category: Design & Creative summary: Setup and configuration for After Effects, Premiere, and Photoshop. icon: Image color: rose ---  Installation All Lumina employees are entitled to a Creative Cloud Enterprise license. Install the **Creative Cloud Desktop App** to manage your software.  Preferred Versions To ensure project compatibility, we standardize on the latest **Long-Term Support (LTS)** versions. - **Photoshop**: v25.0+ - **After Effects**: v24.0+  Relevant Standards - **Motion Guidelines**: See the [Motion Team](/docs/team-motion) page. - **Asset Export**: Follow the [Asset Standards](/docs/unity-project-standards) for file naming."
+  },
+  {
+    "id": "figma",
+    "title": "figma",
+    "content": "--- title: Figma id: software-figma category: Design & Creative summary: Access protocols, library synchronization, and handoff workflows. icon: Grid color: purple ---  Access Request access to the Lumina organization via the IT portal. You will be added to specific team projects (Vis, UX, or Dev).  Handoff Workflow 1. **Design System**: Always use components from the [Lumina UI Library](https://figma.com/...) 2. **Dev Mode**: Developers should use \"Dev Mode\" to inspect properties and export assets.  Relevant Standards - **Design System**: Refer to the [UI Components](/docs/components) reference."
+  },
+  {
+    "id": "deadline",
+    "title": "deadline",
+    "content": "--- title: Deadline id: software-deadline category: Software summary: Render farm management and job submission guidelines. icon: Timer color: emerald ---  Setup Install the **Deadline Client** on your workstation. Ensure the `Deadline Repository` path is correctly configured in the monitor settings.  Submission 1. **After Effects**: Use the Deadline submitter script within AE. 2. **3D Renders**: Use the integrated submitters for 3DS Max or Blender.  Relevant Standards - **Motion Guidance**: See the [Motion Team](/docs/team-motion) for priorities."
+  },
+  {
+    "id": "unity",
+    "title": "unity",
+    "content": "--- title: Unity id: software-unity category: Game Engines summary: Version management via Unity Hub and project licensing. icon: Gamepad2 color: teal ---  Version Management Use **Unity Hub** to manage installations. We strictly use **Unity 2022.3 LTS** for production projects.  Initial Setup 1. **Editor Version**: 2022.3.x LTS 2. **Render Pipeline**: Universal Render Pipeline (URP)  Relevant Standards - **Unity Master Guide**: [Unity Development](/docs/unity-development) - **CStandards**: [CCoding Standards](/docs/unity-coding-standards)"
+  },
+  {
+    "id": "unreal",
+    "title": "unreal",
+    "content": "--- title: Unreal Engine id: software-unreal category: Game Engines summary: High-end real-time rendering and C++ development standards. icon: Rocket color: slate ---  Installation Use the **Epic Games Launcher** to install Unreal Engine. We standardize on **UE 5.3+** for new projects.  Project Setup - **Source Control**: Use Perforce (P4) or Git LFS.  Relevant Standards - **C++ Standards**: Follow the Unreal Engine [Coding Standard](https://docs.unrealengine.com/5.3/en-US/epic-cplusplus-coding-standard-for-unreal-engine/)."
+  },
+  {
+    "id": "figma",
+    "title": "figma",
+    "content": "--- title: Figma id: software-figma category: Software summary: Access protocols, library synchronization, and handoff workflows. icon: Grid color: purple ---  Access Request access to the Lumina organization via the IT portal. You will be added to specific team projects (Vis, UX, or Dev).  Handoff Workflow 1. **Design System**: Always use components from the [Lumina UI Library](https://figma.com/...) 2. **Dev Mode**: Developers should use \"Dev Mode\" to inspect properties and export assets.  Relevant Standards - **Design System**: Refer to the [UI Components](/docs/components) reference. - **UX Methods**: See our [User Experience](/docs/team-ux) overview."
+  },
+  {
+    "id": "deadline",
+    "title": "deadline",
+    "content": "--- title: Deadline id: software-deadline category: Pipeline & Dev summary: Render farm management and job submission guidelines. icon: Timer color: emerald ---  Setup Install the **Deadline Client** on your workstation. Ensure the `Deadline Repository` path is correctly configured.  Submission 1. **After Effects**: Use the Deadline submitter script. 2. **3D Renders**: Use integrated submitters for 3DS Max or Blender."
+  },
+  {
+    "id": "vscode",
+    "title": "vscode",
+    "content": "--- title: VS Code id: software-vscode category: Pipeline & Dev summary: Recommended extensions and workspace settings for Lumina projects. icon: FileCode color: blue ---  Extension Pack We recommend: - **ESLint**: For JS/TS linting. - **Prettier**: For formatting. - **CDev Kit**: For Unity.  Relevant Standards - **Frontend Guide**: [Frontend Standards](/docs/frontend) - **Backend Guide**: [Backend Standards](/docs/backend-standards)"
+  },
+  {
+    "id": "unity",
+    "title": "unity",
+    "content": "--- title: Unity id: software-unity category: Software summary: Version management via Unity Hub and project licensing. icon: Gamepad2 color: teal ---  Version Management Use **Unity Hub** to manage installations. We strictly use **Unity 2022.3 LTS** for production projects unless otherwise specified.  Initial Setup 1. **Editor Version**: 2022.3.x LTS 2. **Render Pipeline**: Universal Render Pipeline (URP) 3. **Packages**: Ensure `Unity Transport` and `Input System` are installed.  Relevant Standards - **Unity Master Guide**: [Unity Development](/docs/unity-development) - **CStandards**: [CCoding Standards](/docs/unity-coding-standards)"
+  },
+  {
+    "id": "unreal",
+    "title": "unreal",
+    "content": "--- title: Unreal Engine id: software-unreal category: Software summary: High-end real-time rendering and C++ development standards. icon: Rocket color: slate ---  Installation Use the **Epic Games Launcher** to install Unreal Engine. We standardize on **UE 5.3+** for new projects.  Project Setup - **Source Control**: Use Perforce (P4) or Git LFS. - **Plugins**: Ensure the `Modeling Tools Editor Mode` and `Enhanced Input` plugins are active.  Relevant Standards - **C++ Standards**: Follow the Unreal Engine [Coding Standard](https://docs.unrealengine.com/5.3/en-US/epic-cplusplus-coding-standard-for-unreal-engine/). - **Naming Conventions**: See the [Allar Style Guide](https://github.com/Allar/ue5-style-guide)."
+  },
+  {
+    "id": "vscode",
+    "title": "vscode",
+    "content": "--- title: VS Code id: software-vscode category: Software summary: Recommended extensions and workspace settings for Lumina projects. icon: FileCode color: blue ---  Extension Pack We recommend installing the following extensions for a consistent development experience: - **ESLint**: For JavaScript/TypeScript linting. - **Prettier**: For automated code formatting. - **CDev Kit**: Essential for Unity development.  Settings Enable \"Format on Save\" in your user settings: ```json {   \"editor.formatOnSave\": true,   \"editor.defaultFormatter\": \"esbenp.prettier-vscode\" } ```  Relevant Standards - **Frontend Guide**: [Frontend Standards](/docs/frontend) - **Backend Guide**: [Backend Standards](/docs/backend-standards)"
+  },
+  {
+    "id": "software",
+    "title": "software",
+    "content": "--- title: Software id: software category: Root summary: The primary tools and software stack utilized across Lumina teams. icon: Cpu color: indigo ---  Tools of the Trade Lumina utilizes a curated stack of software to ensure seamless collaboration and high-quality output.   Creative Suite - **[Adobe Creative Cloud](/docs/software-adobe)**: Our standard for 2D, Video, and Motion. - **[Figma](/docs/software-figma)**: Central hub for UI/UX and design handoff.  Engineering & Interactive - **[Unity](/docs/software-unity)**: The engine for our 3D and interactive experiences. - **[VS Code](/docs/software-vscode)**: The recommended editor for all web and script development."
+  },
+  {
+    "id": "360-viewer",
+    "title": "360-viewer",
+    "content": "--- title: 360 Viewer id: 360-viewer category: Frameworks summary: Implementation and standards for our 360 interactive viewing framework. icon: Globe color: cyan ---  Overview The Lumina 360 Viewer is a specialized framework designed for rendering high-resolution panoramic environments with interactive hotspots. It is built on top of our **Real Time** rendering technology, supporting both WebGL and mobile platforms.  Key Features  1. High-Resolution Panoramas Supports equirectangular textures up to 8K resolution. For performance optimization on web platforms, we utilize tile-based loading strategies.  2. Interactive Hotspots Hotspots can be placed anywhere in the 3D sphere to trigger: - **Navigation**: Jumping to another panoramic scene. - **Information**: Displaying localized [Tooltips]{!TIP: Use localized hotspots to prevent visual clutter} or modals. - **Media**: Playing audio or launching video overlays.  3. Smooth Orchestration Transitions between nodes are handled via a speciali"
+  },
+  {
+    "id": "api-guidelines",
+    "title": "API Guidelines",
+    "content": "RESTful Practices All endpoints must return JSON. Error codes should follow standard HTTP status codes. See the Backend section for implementation details."
+  },
+  {
+    "id": "backend-standards",
+    "title": "Backend Standards",
+    "content": "C& .NET We use .NET 8 for all new services. Ensure dependency injection is used throughout the Architecture."
+  },
+  {
+    "id": "buttons",
+    "title": "Buttons",
+    "content": "Overview Buttons allow users to take actions, and make choices, with a single tap.  Variants - **Primary**: Use for the main action in a section. - **Secondary**: Use for alternative actions. - **Ghost**: Use for less prominent actions, often in toolbars.  Code Example ```tsx <Button variant=\"primary\" onClick={handleClick}>   Save Changes </Button> ```"
+  },
+  {
+    "id": "inputs",
+    "title": "Inputs & Forms",
+    "content": "Text Fields Text fields allow users to enter text into a UI. They typically appear in forms and dialogs.  Validation Inputs should provide real-time validation feedback. - **Success**: Green border. - **Error**: Red border with helper text.  Accessibility Always include a `<label>` for every input."
+  },
+  {
+    "id": "components",
+    "title": "UI Components",
+    "content": "Component Library This library serves as a reference for all available UI components. Each component page details its props, usage variations, and accessibility notes.  Usage Import components from `@lumina/ui`. ```tsx import { Button, Input } from '@lumina/ui'; ```"
+  },
+  {
+    "id": "principles",
+    "title": "Design Principles",
+    "content": "1. Clarity Content should be clear and concise. Use simple language and avoid jargon where possible.  2. Efficiency Streamline workflows. The interface should help users achieve their goals with minimal friction.  3. Consistency Similar things should look and behave similarly. Follow the patterns defined in the Components section."
+  },
+  {
+    "id": "design-system",
+    "title": "Design System",
+    "content": "Overview The Lumina Design System is a collection of reusable components, guided by clear standards, that can be assembled together to build any number of applications.  Goals 1. **Consistency**: Create a uniform experience across all products. 2. **Efficiency**: Reduce development time by reusing components. 3. **Accessibility**: Ensure all users can use our products."
+  },
+  {
+    "id": "react-standards",
+    "title": "React Standards",
+    "content": "Hooks Usage Custom hooks should be used to abstract logic. React components should remain presentational."
+  },
+  {
+    "id": "vue-js",
+    "title": "Vue.js Standards",
+    "content": "Component Structure In Vue.js, use single-file components. Ensure you follow the Naming Conventions outlined in the Frontend section.  State Management Use Pinia for global state. Avoid prop drilling where possible. Refer to Data Flow for best practices."
+  },
+  {
+    "id": "frontend",
+    "title": "Frontend Standards",
+    "content": "UI Engineering Our frontend stack is agnostic but opinionated. Whether you use Vue.js or React, we have specific guidelines."
+  },
+  {
+    "id": "mobile",
+    "title": "Mobile Development",
+    "content": "React Native Building for iOS and Android with React Native."
+  },
+  {
+    "id": "security",
+    "title": "Security Protocols",
+    "content": "Auth OAuth2 and JWT standards."
+  },
+  {
+    "id": "testing",
+    "title": "Testing Frameworks",
+    "content": "Unit Tests Jest and Vitest guidelines."
+  },
+  {
+    "id": "standards",
+    "title": "Engineering Standards",
+    "content": "Code Standards Strict guidelines for Frontend and Backend development to ensure maintainability."
+  },
+  {
+    "id": "advanced-patterns",
+    "title": "advanced-patterns",
+    "content": "--- title: Advanced Patterns id: unity-advanced-patterns category: Unity summary: Performance optimization, ScriptableObject architecture, and lifecycle deep-dives. icon: Zap color: teal ---  ScriptableObject-Driven Architecture We utilize ScriptableObjects (SOs) to decouple data from logic. This follows the **Data Flow** concepts discussed in our Core documentation.  Benefits - **Persistent Data**: Changes made to SOs in play mode persist after exiting. - **Reduced Dependencies**: Components talk to a shared \"GameEvent\" SO rather than finding each other via `FindObjectOfType`.  Optimization (The Golden Rules) To maintain a steady 60 FPS, adhere to these technical standards:  1. Draw Call Reduction - Use **GPU Instancing** for repetitive environmental objects. - Always use the **Sprite Packer** (for 2D) or **Texture Atlases** (for 3D).  2. Memory Management - **Object Pooling**: For projectiles, particles, or enemies that spawn frequently, use a Pool pattern instead of `Instantiate` / "
+  },
+  {
+    "id": "coding-standards",
+    "title": "coding-standards",
+    "content": "--- title: CCoding Standards id: unity-coding-standards category: Unity summary: Detailed Cguidelines for Unity, ranging from naming to lifecycle management. icon: Code color: teal ---  CNaming Conventions We follow the standard Microsoft Cguidelines with specific Unity extensions.  General Rules - **PascalCase**: Classes, Methods, Public variables, and Properties. - **camelCase**: Local variables and Method arguments. - **_camelCase**: Private or Protected fields (e.g., `private int _health;`).  Member Access & Modifiers Visibility should be as restrictive as possible. - **Serialized Private**: Use `[SerializeField] private` instead of `public` for inspector access. - **Explicit Visibility**: Always define `private`, `public`, etc. (don't rely on defaults).  Unity Lifecycle Best Practices Improper use of lifecycle methods can lead to performance degradation.  1. Update vs FixedUpdate - **Update**: For input handling and general frame-based logic. - **FixedUpdate**: For all physics cal"
+  },
+  {
+    "id": "folder-structure",
+    "title": "folder-structure",
+    "content": "--- title: Project Organization id: unity-folder-structure category: Unity summary: Standardized folder structures to prevent asset chaos. icon: Folder color: teal ---  Top-Level Root Structure Unity projects at Lumina must separate internal code from external plugins to avoid namespace collisions and ease version control management.  ```folder MyUnityProject/   Assets/     _Project/     Plugins/     Web3/   Packages/   ProjectSettings/   UserSettings/ ```  The /Assets/ Directory All project assets must reside within a flat root structure inside `Assets/`: - **_Project/**: All internal game-specific assets (The underscore keeps it at the top). - **Plugins/**: Third-party assets from the Asset Store or external vendors. - **Web3/**: (Optional) SDKs related to decentralized infrastructure.  Internal /_Project/ Structure Inside the `_Project/` folder, use the following categorical folders. This structure ensures that every team member knows exactly where to look for specific asset types. "
+  },
+  {
+    "id": "unity-project-standards",
+    "title": "Asset Standards",
+    "content": "Asset Naming Conventions Consistency in naming allows for automated batching scripts and easier searching. Use **PascalCase** for all names, with a designated prefix.  Prefix Registry | Category | Prefix | Example | | :--- | :--- | :--- | | **Prefab** | `PFB_` | `PFB_PlayerCharacter` | | **Material** | `MAT_` | `MAT_GlowBlue` | | **Texture** | `TEX_` | `TEX_Rock_Albedo` | | **Audio** | `SND_` | `SND_Explosion_Near` | | **Animation** | `ANI_` | `ANI_Walk_Loop` | | **Shader** | `SHD_` | `SHD_Water_Toon` |  Prefab Workflow Never edit root prefabs directly if they are meant to be reused with modifications. - **Prefab Variants**: Use variants for different types of the same base object (e.g., `PFB_Enemy_Fast` inherited from `PFB_Enemy_Base`). - **Unpack Prefabs**: Unpacking is strictly prohibited unless specifically approved. It breaks the link to source changes.  Scene Management Levels must be broken down into additive scenes to support collaborative editing: 1. **Scene_Main**: Contains t"
+  },
+  {
+    "id": "unity",
+    "title": "unity",
+    "content": "--- title: Unity Development id: unity-development category: Standards summary: The master guide for building game experiences at Lumina. icon: Gamepad2 color: teal --- Overview The Lumina Unity standards are designed to ensure that our game projects remain maintainable, performant, and collaborative across remote teams.  Navigation - **Project Organization**: Folder structures and Git setup. - **Asset Standards**: Naming and Prefab best practices. - **Coding Standards**: Crules for Unity. - **Advanced Patterns**: Architecture and optimization."
+  }
 ]

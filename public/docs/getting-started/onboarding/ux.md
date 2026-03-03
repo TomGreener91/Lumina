@@ -1,3 +1,13 @@
+---
+tags:
+  - ux
+  - research
+  - prototyping
+lastUpdated: '2024-05-20'
+summary: 'The UX team structure, research methods, and wireframing standards.'
+icon: Users
+color: cyan
+---
 
 ---
 title: User Experience

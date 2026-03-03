@@ -1,3 +1,13 @@
+---
+tags:
+  - editor
+  - code
+  - vscode
+lastUpdated: '2024-04-25'
+summary: Recommended extensions and workspace settings for Lumina projects.
+icon: FileCode
+color: blue
+---
 
 ---
 title: VS Code

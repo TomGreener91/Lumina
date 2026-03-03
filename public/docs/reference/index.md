@@ -5,7 +5,8 @@ category: Root
 summary: Glossary and reference materials.
 icon: BookOpen
 color: amber
-tags: [reference]
+tags:
+  - reference
 ---
 ## About
 Glossary and other reference materials.

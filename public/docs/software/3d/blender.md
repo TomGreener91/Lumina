@@ -1,3 +1,13 @@
+---
+tags:
+  - 3d
+  - modeling
+  - open-source
+lastUpdated: '2024-05-02'
+summary: Open-source 3D pipeline for assets and quick prototyping.
+icon: Zap
+color: amber
+---
 
 ---
 title: Blender

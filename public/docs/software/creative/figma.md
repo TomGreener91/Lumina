@@ -1,3 +1,14 @@
+---
+tags:
+  - design
+  - figma
+  - ui
+pinned: true
+lastUpdated: '2024-05-15'
+summary: 'Access protocols, library synchronization, and handoff workflows.'
+icon: Grid
+color: purple
+---
 
 ---
 title: Figma

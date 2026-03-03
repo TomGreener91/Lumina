@@ -1,3 +1,13 @@
+---
+tags:
+  - unreal
+  - gamedev
+  - graphics
+lastUpdated: '2024-05-08'
+summary: High-end real-time rendering and C++ development standards.
+icon: Rocket
+color: slate
+---
 
 ---
 title: Unreal Engine

@@ -1,3 +1,10 @@
+---
+tags:
+  - qa
+  - lifecycle
+lastUpdated: '2024-03-10'
+summary: Understanding QA phases.
+---
 
 ---
 title: Project Lifecycle

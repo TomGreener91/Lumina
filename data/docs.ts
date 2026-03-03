@@ -3,608 +3,1281 @@ import { DocMetadata, NavItem } from '../types';
 
 export const navigationTree: NavItem[] = [
   {
-    title: 'Getting Started',
-    path: 'getting-started',
-    icon: 'Terminal',
-    color: 'blue',
-    children: [
-      { title: 'How to Use', path: 'how-to-use' },
+    "title": "Community",
+    "path": "community",
+    "icon": "Globe",
+    "color": "cyan",
+    "children": [
       {
-        title: 'Onboarding',
-        icon: 'UserPlus',
-        color: 'blue',
-        children: [
-          { title: 'Visual Design', path: 'team-vis' },
-          { title: 'Motion & Animation', path: 'team-motion' },
-          { title: 'Development', path: 'team-dev' },
-          { title: 'User Experience', path: 'team-ux' },
-        ]
-      },
-      { title: 'Introduction', path: 'introduction' },
-      { title: 'Installation', path: 'installation' },
-      { title: 'Comprehensive Guide', path: 'comprehensive-guide' },
-    ]
-  },
-  {
-    title: 'Software',
-    path: 'software',
-    icon: 'Cpu',
-    color: 'indigo',
-    children: [
-      {
-        title: 'Design & Creative',
-        icon: 'Palette',
-        color: 'rose',
-        children: [
-          { title: 'Adobe Creative Cloud', path: 'software-adobe' },
-          { title: 'Figma', path: 'software-figma' },
-        ]
+        "title": "Contributing",
+        "path": "contributing",
+        "icon": "GitPullRequest",
+        "color": "cyan"
       },
       {
-        title: 'Game Engines',
-        icon: 'Gamepad2',
-        color: 'teal',
-        children: [
-          { title: 'Unity', path: 'software-unity' },
-          { title: 'Unreal Engine', path: 'software-unreal' },
-        ]
-      },
-      {
-        title: '3D Creation',
-        icon: 'Box',
-        color: 'blue',
-        children: [
-          { title: '3DS Max', path: 'software-3dsmax' },
-          { title: 'Blender', path: 'software-blender' },
-        ]
-      },
-      {
-        title: 'Pipeline & Dev',
-        icon: 'Wrench',
-        color: 'emerald',
-        children: [
-          { title: 'Deadline', path: 'software-deadline' },
-          { title: 'VS Code', path: 'software-vscode' },
-        ]
-      }
-    ]
-  },
-  {
-    title: 'Core Concepts',
-    path: 'core-concepts',
-    icon: 'Layers',
-    color: 'purple',
-    children: [
-      { title: 'Architecture', path: 'architecture' },
-      { title: 'Data Flow', path: 'data-flow' },
-      { title: 'Deployment', path: 'deployment' },
-      { title: 'Database', path: 'database' },
-      { title: 'Cloud Infra', path: 'cloud' },
-      { title: 'Analytics', path: 'analytics' },
-    ]
-  },
-  {
-    title: 'Standards',
-    path: 'standards',
-    icon: 'ShieldCheck',
-    color: 'emerald',
-    children: [
-      { 
-        title: 'Frontend',
-        path: 'frontend',
-        icon: 'Code',
-        color: 'blue',
-        children: [
-          { title: 'Vue.js', path: 'vue-js', icon: 'Zap', color: 'emerald' },
-          { title: 'React', path: 'react-standards' }
-        ]
-      },
-      {
-        title: 'Unity Development',
-        path: 'unity-development',
-        icon: 'Gamepad2',
-        color: 'teal',
-        children: [
-          { title: 'Project Organization', path: 'unity-folder-structure' },
-          { title: 'Asset Standards', path: 'unity-project-standards' },
-          { title: 'C# Coding Standards', path: 'unity-coding-standards' },
-          { title: 'Advanced Patterns', path: 'unity-advanced-patterns' },
-        ]
-      },
-      { title: 'Backend', path: 'backend-standards' },
-      { title: 'API Guidelines', path: 'api-guidelines' },
-      { title: 'Security', path: 'security' },
-      { title: 'Testing', path: 'testing' },
-      { title: 'Mobile', path: 'mobile' },
-    ]
-  },
-  {
-    title: 'Frameworks and Templates',
-    path: 'frameworks-templates',
-    icon: 'Puzzle',
-    color: 'rose',
-    children: [
-      {
-        title: 'Design System',
-        path: 'design-system',
-        icon: 'Layout',
-        color: 'rose',
-        children: [
-          { title: 'Principles', path: 'principles', icon: 'BookOpen', color: 'rose' },
+        "title": "markdown-guidance",
+        "path": "markdown-guidance",
+        "icon": "Folder",
+        "children": [
           {
-            title: 'Components',
-            path: 'components',
-            icon: 'Box',
-            color: 'indigo',
-            children: [
-              { title: 'Buttons', path: 'buttons', icon: 'Zap', color: 'amber' },
-              { title: 'Inputs', path: 'inputs', icon: 'Terminal', color: 'blue' }
-            ]
+            "title": "interactive",
+            "path": "interactive"
+          },
+          {
+            "title": "Media & Visuals",
+            "path": "markdown-showcase-media",
+            "icon": "Image"
+          },
+          {
+            "title": "Showcase Overview",
+            "path": "markdown-showcase-overview",
+            "icon": "FileCode",
+            "color": "blue"
+          },
+          {
+            "title": "Technical Reference",
+            "path": "markdown-showcase-technical",
+            "icon": "Code"
           }
         ]
       }
     ]
   },
   {
-    title: 'Community',
-    path: 'community',
-    icon: 'Globe',
-    color: 'cyan',
-    children: [
-      { title: 'Contributing', path: 'contributing', icon: 'GitPullRequest', color: 'cyan' },
-      { 
-        title: 'Markdown Guidance', 
-        children: [
-          { title: 'Overview', path: 'markdown-guidance-overview' },
-          { title: 'Interactive Features', path: 'markdown-guidance-interactive' },
-          { title: 'Technical Reference', path: 'markdown-guidance-technical' },
-          { title: 'Media & Visuals', path: 'markdown-guidance-media' },
-        ]
+    "title": "Core Concepts",
+    "path": "core-concepts",
+    "icon": "Layers",
+    "color": "purple",
+    "children": [
+      {
+        "title": "Analytics Integration",
+        "path": "analytics",
+        "icon": "Activity"
       },
+      {
+        "title": "Architecture",
+        "path": "architecture",
+        "icon": "Server"
+      },
+      {
+        "title": "Cloud Infrastructure",
+        "path": "cloud",
+        "icon": "Cloud"
+      },
+      {
+        "title": "Data Flow",
+        "path": "data-flow",
+        "icon": "Activity"
+      },
+      {
+        "title": "Database Schema",
+        "path": "database",
+        "icon": "Database"
+      },
+      {
+        "title": "Deployment Strategies",
+        "path": "deployment",
+        "icon": "Box"
+      }
     ]
   },
   {
-    title: 'Reference',
-    path: 'reference',
-    icon: 'BookOpen',
-    color: 'amber',
-    children: [
-      { 
-        title: 'Glossary', 
-        children: [
-          { title: 'Project Lifecycle', path: 'glossary-lifecycle' },
-          { title: 'Platforms & Components', path: 'glossary-platforms' },
-          { title: 'Data & Visualization', path: 'glossary-data-viz' },
-          { title: 'General Terms', path: 'glossary-terminology' },
+    "title": "Getting Started",
+    "path": "getting-started",
+    "icon": "Terminal",
+    "color": "blue",
+    "children": [
+      {
+        "title": "The Comprehensive Guide to Lumina",
+        "path": "comprehensive-guide"
+      },
+      {
+        "title": "Hierarchy Feature Demo",
+        "path": "demo-hierarchy",
+        "icon": "List"
+      },
+      {
+        "title": "how-to-use",
+        "path": "how-to-use",
+        "icon": "HelpCircle",
+        "color": "blue"
+      },
+      {
+        "title": "Installation",
+        "path": "installation"
+      },
+      {
+        "title": "Introduction",
+        "path": "introduction"
+      },
+      {
+        "title": "onboarding",
+        "path": "onboarding",
+        "icon": "Folder",
+        "children": [
+          {
+            "title": "dev",
+            "path": "dev",
+            "icon": "Code",
+            "color": "emerald"
+          },
+          {
+            "title": "motion",
+            "path": "motion",
+            "icon": "Zap",
+            "color": "purple"
+          },
+          {
+            "title": "ux",
+            "path": "ux",
+            "icon": "Users",
+            "color": "cyan"
+          },
+          {
+            "title": "vis",
+            "path": "vis",
+            "icon": "Layout",
+            "color": "blue"
+          }
         ]
       },
+      {
+        "title": "teams",
+        "path": "teams",
+        "icon": "Folder",
+        "children": [
+          {
+            "title": "dev",
+            "path": "dev"
+          },
+          {
+            "title": "motion",
+            "path": "motion"
+          },
+          {
+            "title": "ux",
+            "path": "ux"
+          },
+          {
+            "title": "vis",
+            "path": "vis"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Reference",
+    "path": "reference",
+    "icon": "BookOpen",
+    "color": "amber",
+    "children": [
+      {
+        "title": "glossary",
+        "path": "glossary",
+        "icon": "Folder",
+        "children": [
+          {
+            "title": "data-viz",
+            "path": "data-viz"
+          },
+          {
+            "title": "lifecycle",
+            "path": "lifecycle"
+          },
+          {
+            "title": "platforms",
+            "path": "platforms"
+          },
+          {
+            "title": "terminology",
+            "path": "terminology"
+          }
+        ]
+      },
+      {
+        "title": "Glossary",
+        "path": "glossary"
+      }
+    ]
+  },
+  {
+    "title": "software",
+    "path": "software",
+    "icon": "Cpu",
+    "color": "indigo",
+    "children": [
+      {
+        "title": "3d",
+        "path": "3d",
+        "icon": "Folder",
+        "children": [
+          {
+            "title": "3dsmax",
+            "path": "3dsmax",
+            "icon": "Box",
+            "color": "blue"
+          },
+          {
+            "title": "blender",
+            "path": "blender",
+            "icon": "Zap",
+            "color": "amber"
+          }
+        ]
+      },
+      {
+        "title": "3dsmax",
+        "path": "3dsmax"
+      },
+      {
+        "title": "adobe",
+        "path": "adobe"
+      },
+      {
+        "title": "blender",
+        "path": "blender"
+      },
+      {
+        "title": "creative",
+        "path": "creative",
+        "icon": "Folder",
+        "children": [
+          {
+            "title": "adobe",
+            "path": "adobe",
+            "icon": "Image",
+            "color": "rose"
+          },
+          {
+            "title": "figma",
+            "path": "figma",
+            "icon": "Grid",
+            "color": "purple"
+          }
+        ]
+      },
+      {
+        "title": "deadline",
+        "path": "deadline"
+      },
+      {
+        "title": "engines",
+        "path": "engines",
+        "icon": "Folder",
+        "children": [
+          {
+            "title": "unity",
+            "path": "unity",
+            "icon": "Gamepad2",
+            "color": "teal"
+          },
+          {
+            "title": "unreal",
+            "path": "unreal",
+            "icon": "Rocket",
+            "color": "slate"
+          }
+        ]
+      },
+      {
+        "title": "figma",
+        "path": "figma"
+      },
+      {
+        "title": "pipeline",
+        "path": "pipeline",
+        "icon": "Folder",
+        "children": [
+          {
+            "title": "deadline",
+            "path": "deadline",
+            "icon": "Timer",
+            "color": "emerald"
+          },
+          {
+            "title": "vscode",
+            "path": "vscode",
+            "icon": "FileCode",
+            "color": "blue"
+          }
+        ]
+      },
+      {
+        "title": "unity",
+        "path": "unity"
+      },
+      {
+        "title": "unreal",
+        "path": "unreal"
+      },
+      {
+        "title": "vscode",
+        "path": "vscode"
+      }
+    ]
+  },
+  {
+    "title": "Engineering Standards",
+    "path": "standards",
+    "icon": "ShieldCheck",
+    "color": "emerald",
+    "children": [
+      {
+        "title": "360-viewer",
+        "path": "360-viewer",
+        "icon": "Globe",
+        "color": "cyan",
+        "children": []
+      },
+      {
+        "title": "API Guidelines",
+        "path": "api-guidelines",
+        "icon": "Cloud"
+      },
+      {
+        "title": "Backend Standards",
+        "path": "backend-standards",
+        "icon": "Code"
+      },
+      {
+        "title": "Design System",
+        "path": "design-system",
+        "icon": "Puzzle",
+        "color": "rose",
+        "children": [
+          {
+            "title": "UI Components",
+            "path": "components",
+            "icon": "Box",
+            "color": "indigo",
+            "children": [
+              {
+                "title": "Buttons",
+                "path": "buttons",
+                "icon": "Zap",
+                "color": "amber"
+              },
+              {
+                "title": "Inputs & Forms",
+                "path": "inputs",
+                "icon": "Terminal",
+                "color": "blue"
+              }
+            ]
+          },
+          {
+            "title": "Design Principles",
+            "path": "principles",
+            "icon": "BookOpen",
+            "color": "rose"
+          }
+        ]
+      },
+      {
+        "title": "Frontend Standards",
+        "path": "frontend",
+        "icon": "Layout",
+        "color": "indigo",
+        "children": [
+          {
+            "title": "React Standards",
+            "path": "react-standards"
+          },
+          {
+            "title": "Vue.js Standards",
+            "path": "vue-js"
+          }
+        ]
+      },
+      {
+        "title": "Mobile Development",
+        "path": "mobile",
+        "icon": "Smartphone"
+      },
+      {
+        "title": "Security Protocols",
+        "path": "security",
+        "icon": "Lock"
+      },
+      {
+        "title": "Testing Frameworks",
+        "path": "testing",
+        "icon": "Zap"
+      }
+    ]
+  },
+  {
+    "title": "unity",
+    "path": "unity",
+    "icon": "Folder",
+    "children": [
+      {
+        "title": "advanced-patterns",
+        "path": "advanced-patterns"
+      },
+      {
+        "title": "coding-standards",
+        "path": "coding-standards"
+      },
+      {
+        "title": "folder-structure",
+        "path": "folder-structure"
+      },
+      {
+        "title": "Asset Standards",
+        "path": "unity-project-standards",
+        "icon": "LayoutGrid",
+        "color": "teal"
+      }
     ]
   }
 ];
 
 export const docRegistry: DocMetadata[] = [
-  // --- ROOT PAGES ---
   {
-    id: 'community',
-    title: 'Community',
-    category: 'Root',
-    summary: 'Resources for contributors and documentation guidance.',
-    fileName: 'community/index.md',
-    icon: 'Globe',
-    color: 'cyan'
+    "id": "contributing",
+    "title": "Contributing",
+    "category": "Community",
+    "fileName": "community/contributing.md",
+    "summary": "How to manage, add, and organize documentation within Lumina.",
+    "icon": "GitPullRequest",
+    "color": "cyan",
+    "tags": [
+      "contribution",
+      "workflow"
+    ],
+    "lastUpdated": "2023-12-20"
   },
   {
-    id: 'software',
-    title: 'Software',
-    category: 'Root',
-    summary: 'The primary tools and software stack utilized across Lumina teams.',
-    fileName: 'software/index.md',
-    icon: 'Cpu',
-    color: 'indigo'
-  },
-  // --- GETTING STARTED LEAVES ---
-  {
-    id: 'how-to-use',
-    title: 'How to Use',
-    category: 'Getting Started',
-    summary: 'A quick guide on how to navigate and utilize the Lumina documentation platform.',
-    fileName: 'getting-started/how-to-use.md',
-    icon: 'HelpCircle',
-    color: 'blue'
-  },
-  // --- ONBOARDING PAGES ---
-  {
-    id: 'team-vis',
-    title: 'Visual Design',
-    category: 'Onboarding',
-    summary: 'Introduction to the Visual Design team, members, and creative direction.',
-    fileName: 'getting-started/onboarding/vis.md',
-    icon: 'Layout',
-    color: 'blue'
+    "id": "interactive",
+    "title": "interactive",
+    "category": "Doc",
+    "fileName": "community/markdown-guidance/interactive.md",
+    "tags": [
+      "markdown",
+      "interactive"
+    ],
+    "lastUpdated": "2023-12-16",
+    "summary": "Using Callouts, Tabs, and Mermaid Diagrams."
   },
   {
-    id: 'team-motion',
-    title: 'Motion & Animation',
-    category: 'Onboarding',
-    summary: 'Our motion principles and the team behind cinematic storytelling.',
-    fileName: 'getting-started/onboarding/motion.md',
-    icon: 'Zap',
-    color: 'purple'
+    "id": "markdown-showcase-media",
+    "title": "Media & Visuals",
+    "category": "Markdown Showcase",
+    "fileName": "community/markdown-guidance/media.md",
+    "summary": "Standards for images, videos, and figures.",
+    "icon": "Image",
+    "tags": [
+      "markdown",
+      "media"
+    ],
+    "lastUpdated": "2023-12-18"
   },
   {
-    id: 'team-dev',
-    title: 'Development',
-    category: 'Onboarding',
-    summary: 'Overview of the engineering team, current tech stack, and coding philosophy.',
-    fileName: 'getting-started/onboarding/dev.md',
-    icon: 'Code',
-    color: 'emerald'
+    "id": "markdown-showcase-overview",
+    "title": "Showcase Overview",
+    "category": "Markdown Showcase",
+    "fileName": "community/markdown-guidance/overview.md",
+    "summary": "A guide to writing effective documentation.",
+    "icon": "FileCode",
+    "color": "blue",
+    "tags": [
+      "markdown",
+      "guide"
+    ],
+    "lastUpdated": "2023-12-15"
   },
   {
-    id: 'team-ux',
-    title: 'User Experience',
-    category: 'Onboarding',
-    summary: 'The UX team structure, research methods, and wireframing standards.',
-    fileName: 'getting-started/onboarding/ux.md',
-    icon: 'Users',
-    color: 'cyan'
-  },
-  // --- SOFTWARE PAGES ---
-  {
-    id: 'software-adobe',
-    title: 'Adobe Creative Cloud',
-    category: 'Design & Creative',
-    summary: 'Setup and configuration for After Effects, Premiere, and Photoshop.',
-    fileName: 'software/creative/adobe.md',
-    icon: 'Image',
-    color: 'rose'
+    "id": "markdown-showcase-technical",
+    "title": "Technical Reference",
+    "category": "Markdown Showcase",
+    "fileName": "community/markdown-guidance/technical.md",
+    "summary": "Building Props Tables and specialized Code Blocks.",
+    "icon": "Code",
+    "tags": [
+      "markdown",
+      "technical"
+    ],
+    "lastUpdated": "2023-12-17"
   },
   {
-    id: 'software-figma',
-    title: 'Figma',
-    category: 'Design & Creative',
-    summary: 'Access protocols, library synchronization, and handoff workflows.',
-    fileName: 'software/creative/figma.md',
-    icon: 'Grid',
-    color: 'purple'
+    "id": "community",
+    "title": "Community",
+    "category": "Root",
+    "fileName": "community/index.md",
+    "summary": "Resources for contributors and documentation guidance.",
+    "icon": "Globe",
+    "color": "cyan"
   },
   {
-    id: 'software-unity',
-    title: 'Unity',
-    category: 'Game Engines',
-    summary: 'Version management via Unity Hub and project licensing.',
-    fileName: 'software/engines/unity.md',
-    icon: 'Gamepad2',
-    color: 'teal'
+    "id": "analytics",
+    "title": "Analytics Integration",
+    "category": "Core Concepts",
+    "fileName": "core-concepts/analytics.md",
+    "summary": "Event schema definitions and tracking.",
+    "pinned": true,
+    "lastUpdated": "2023-11-22",
+    "icon": "Activity",
+    "tags": [
+      "analytics",
+      "data"
+    ]
   },
   {
-    id: 'software-unreal',
-    title: 'Unreal Engine',
-    category: 'Game Engines',
-    summary: 'High-end real-time rendering and C++ development standards.',
-    fileName: 'software/engines/unreal.md',
-    icon: 'Rocket',
-    color: 'slate'
+    "id": "architecture",
+    "title": "Architecture",
+    "category": "Core Concepts",
+    "fileName": "core-concepts/architecture.md",
+    "summary": "System overview, microservices, and modular design.",
+    "pinned": true,
+    "lastUpdated": "2023-12-10",
+    "icon": "Server",
+    "tags": [
+      "architecture",
+      "backend"
+    ]
   },
   {
-    id: 'software-3dsmax',
-    title: '3DS Max',
-    category: '3D Creation',
-    summary: 'Standards for architectural visualization and high-poly modeling.',
-    fileName: 'software/3d/3dsmax.md',
-    icon: 'Box',
-    color: 'blue'
+    "id": "cloud",
+    "title": "Cloud Infrastructure",
+    "category": "Core Concepts",
+    "fileName": "core-concepts/cloud.md",
+    "summary": "AWS infrastructure and Terraform modules.",
+    "lastUpdated": "2023-11-25",
+    "icon": "Cloud",
+    "tags": [
+      "devops",
+      "cloud"
+    ]
   },
   {
-    id: 'software-blender',
-    title: 'Blender',
-    category: '3D Creation',
-    summary: 'Open-source 3D pipeline for assets and quick prototyping.',
-    fileName: 'software/3d/blender.md',
-    icon: 'Zap',
-    color: 'amber'
+    "id": "data-flow",
+    "title": "Data Flow",
+    "category": "Core Concepts",
+    "fileName": "core-concepts/data-flow.md",
+    "summary": "Understanding unidirectional data flow conventions.",
+    "lastUpdated": "2023-11-15",
+    "icon": "Activity",
+    "tags": [
+      "architecture",
+      "state-management"
+    ]
   },
   {
-    id: 'software-deadline',
-    title: 'Deadline',
-    category: 'Pipeline & Dev',
-    summary: 'Render farm management and job submission guidelines.',
-    fileName: 'software/pipeline/deadline.md',
-    icon: 'Timer',
-    color: 'emerald'
+    "id": "database",
+    "title": "Database Schema",
+    "category": "Core Concepts",
+    "fileName": "core-concepts/database.md",
+    "summary": "SQL naming conventions and schema design.",
+    "lastUpdated": "2023-11-28",
+    "icon": "Database",
+    "tags": [
+      "backend",
+      "database"
+    ]
   },
   {
-    id: 'software-vscode',
-    title: 'VS Code',
-    category: 'Pipeline & Dev',
-    summary: 'Recommended extensions and workspace settings for Lumina projects.',
-    fileName: 'software/pipeline/vscode.md',
-    icon: 'FileCode',
-    color: 'blue'
-  },
-  // --- EXISTING REGISTRY ENTRIES ---
-  {
-    id: 'frameworks-templates',
-    title: 'Frameworks and Templates',
-    category: 'Root',
-    summary: 'Our unified visual design language, component library, and reusable templates.',
-    fileName: 'standards/design-system/index.md',
-    icon: 'Puzzle',
-    color: 'rose'
+    "id": "deployment",
+    "title": "Deployment Strategies",
+    "category": "Core Concepts",
+    "fileName": "core-concepts/deployment.md",
+    "summary": "CI/CD pipelines and automation strategies.",
+    "pinned": true,
+    "lastUpdated": "2023-12-12",
+    "icon": "Box",
+    "tags": [
+      "devops",
+      "cicd"
+    ]
   },
   {
-    id: 'getting-started',
-    title: 'Getting Started',
-    category: 'Root',
-    summary: 'Initial setup and philosophy of Lumina.',
-    fileName: 'getting-started/index.md',
-    icon: 'Terminal',
-    color: 'blue'
+    "id": "core-concepts",
+    "title": "Core Concepts",
+    "category": "Root",
+    "fileName": "core-concepts/index.md",
+    "summary": "Deep dive into architecture and patterns.",
+    "icon": "Layers",
+    "color": "purple",
+    "tags": [
+      "theory",
+      "architecture"
+    ]
   },
   {
-    id: 'introduction',
-    title: 'Introduction',
-    category: 'Getting Started',
-    fileName: 'getting-started/introduction.md',
-    summary: 'Welcome to Lumina, the next-generation documentation platform.'
+    "id": "comprehensive-guide",
+    "title": "The Comprehensive Guide to Lumina",
+    "category": "Getting Started",
+    "fileName": "getting-started/comprehensive-guide.md",
+    "summary": "An exhaustive resource covering everything from basic setup to advanced system orchestration.",
+    "pinned": true,
+    "lastUpdated": "2024-05-20",
+    "tags": [
+      "comprehensive",
+      "guide",
+      "tutorial"
+    ]
   },
   {
-    id: 'installation',
-    title: 'Installation',
-    category: 'Getting Started',
-    fileName: 'getting-started/installation.md',
-    summary: 'Prerequisites and quick setup guide.'
+    "id": "demo-hierarchy",
+    "title": "Hierarchy Feature Demo",
+    "category": "Getting Started",
+    "fileName": "getting-started/demo-hierarchy.md",
+    "summary": "Demonstration of nested H2, H3, and H4 headers and their TOC integration.",
+    "icon": "List",
+    "tags": [
+      "demo",
+      "features",
+      "structure"
+    ]
   },
   {
-    id: 'comprehensive-guide',
-    title: 'The Comprehensive Guide to Lumina',
-    category: 'Getting Started',
-    fileName: 'getting-started/comprehensive-guide.md',
-    summary: 'An exhaustive resource covering everything from basic setup to advanced system orchestration.'
+    "id": "how-to-use",
+    "title": "how-to-use",
+    "category": "Doc",
+    "fileName": "getting-started/how-to-use.md",
+    "tags": [
+      "guide",
+      "help",
+      "navigation"
+    ],
+    "pinned": true,
+    "lastUpdated": "2024-05-24",
+    "summary": "A quick guide on how to navigate and utilize the Lumina documentation platform.",
+    "icon": "HelpCircle",
+    "color": "blue"
   },
   {
-    id: 'architecture',
-    title: 'Architecture',
-    category: 'Core Concepts',
-    fileName: 'core-concepts/architecture.md',
-    summary: 'System overview, microservices, and modular design.'
+    "id": "installation",
+    "title": "Installation",
+    "category": "Getting Started",
+    "fileName": "getting-started/installation.md",
+    "summary": "Prerequisites and quick setup guide.",
+    "lastUpdated": "2023-11-01",
+    "tags": [
+      "setup",
+      "npm"
+    ]
   },
   {
-    id: 'data-flow',
-    title: 'Data Flow',
-    category: 'Core Concepts',
-    fileName: 'core-concepts/data-flow.md',
-    summary: 'Understanding unidirectional data flow conventions.'
+    "id": "introduction",
+    "title": "Introduction",
+    "category": "Getting Started",
+    "fileName": "getting-started/introduction.md",
+    "summary": "Welcome to Lumina, the next-generation documentation platform.",
+    "pinned": true,
+    "lastUpdated": "2023-10-25",
+    "tags": [
+      "onboarding",
+      "philosophy"
+    ]
   },
   {
-    id: 'deployment',
-    title: 'Deployment Strategies',
-    category: 'Core Concepts',
-    fileName: 'core-concepts/deployment.md',
-    summary: 'CI/CD pipelines and automation strategies.'
+    "id": "dev",
+    "title": "dev",
+    "category": "Doc",
+    "fileName": "getting-started/onboarding/dev.md",
+    "tags": [
+      "dev",
+      "engineering",
+      "code"
+    ],
+    "lastUpdated": "2024-05-23",
+    "summary": "Overview of the engineering team, current tech stack, and coding philosophy.",
+    "icon": "Code",
+    "color": "emerald"
   },
   {
-    id: 'database',
-    title: 'Database Schema',
-    category: 'Core Concepts',
-    fileName: 'core-concepts/database.md',
-    summary: 'SQL naming conventions and schema design.'
+    "id": "motion",
+    "title": "motion",
+    "category": "Doc",
+    "fileName": "getting-started/onboarding/motion.md",
+    "tags": [
+      "motion",
+      "animation",
+      "video"
+    ],
+    "lastUpdated": "2024-05-21",
+    "summary": "Our motion principles and the team behind cinematic storytelling.",
+    "icon": "Zap",
+    "color": "purple"
   },
   {
-    id: 'cloud',
-    title: 'Cloud Infrastructure',
-    category: 'Core Concepts',
-    fileName: 'core-concepts/cloud.md',
-    summary: 'AWS infrastructure and Terraform modules.'
+    "id": "ux",
+    "title": "ux",
+    "category": "Doc",
+    "fileName": "getting-started/onboarding/ux.md",
+    "tags": [
+      "ux",
+      "research",
+      "prototyping"
+    ],
+    "lastUpdated": "2024-05-20",
+    "summary": "The UX team structure, research methods, and wireframing standards.",
+    "icon": "Users",
+    "color": "cyan"
   },
   {
-    id: 'analytics',
-    title: 'Analytics Integration',
-    category: 'Core Concepts',
-    fileName: 'core-concepts/analytics.md',
-    summary: 'Event schema definitions and tracking.'
+    "id": "vis",
+    "title": "vis",
+    "category": "Doc",
+    "fileName": "getting-started/onboarding/vis.md",
+    "tags": [
+      "design",
+      "visual",
+      "team"
+    ],
+    "lastUpdated": "2024-05-22",
+    "summary": "Introduction to the Visual Design team, members, and creative direction.",
+    "icon": "Layout",
+    "color": "blue"
   },
   {
-    id: 'core-concepts',
-    title: 'Core Concepts',
-    category: 'Root',
-    fileName: 'core-concepts/index.md',
-    summary: 'Deep dive into architecture and patterns.'
+    "id": "dev",
+    "title": "dev",
+    "category": "Doc",
+    "fileName": "getting-started/teams/dev.md"
   },
   {
-    id: 'standards',
-    title: 'Engineering Standards',
-    category: 'Root',
-    fileName: 'standards/index.md',
-    summary: 'Strict guidelines for Frontend and Backend development.'
+    "id": "motion",
+    "title": "motion",
+    "category": "Doc",
+    "fileName": "getting-started/teams/motion.md"
   },
   {
-    id: 'frontend',
-    title: 'Frontend Standards',
-    category: 'Standards',
-    fileName: 'standards/frontend/index.md',
-    summary: 'UI Engineering standards and stack definitions.'
+    "id": "ux",
+    "title": "ux",
+    "category": "Doc",
+    "fileName": "getting-started/teams/ux.md"
   },
   {
-    id: 'vue-js',
-    title: 'Vue.js Standards',
-    category: 'Standards',
-    fileName: 'standards/frontend/vue-js.md',
-    summary: 'Component structure and state management for Vue.'
+    "id": "vis",
+    "title": "vis",
+    "category": "Doc",
+    "fileName": "getting-started/teams/vis.md"
   },
   {
-    id: 'react-standards',
-    title: 'React Standards',
-    category: 'Standards',
-    fileName: 'standards/frontend/react-standards.md',
-    summary: 'Hooks usage and component patterns for React.'
+    "id": "getting-started",
+    "title": "Getting Started",
+    "category": "Root",
+    "fileName": "getting-started/index.md",
+    "summary": "Initial setup and philosophy of Lumina.",
+    "icon": "Terminal",
+    "color": "blue",
+    "tags": [
+      "guide",
+      "onboarding"
+    ]
   },
   {
-    id: 'unity-development',
-    title: 'Unity Development',
-    category: 'Standards',
-    fileName: 'unity/index.md',
-    summary: 'The master guide for building game experiences at Lumina.'
+    "id": "data-viz",
+    "title": "data-viz",
+    "category": "Doc",
+    "fileName": "reference/glossary/data-viz.md",
+    "tags": [
+      "data",
+      "viz"
+    ],
+    "lastUpdated": "2024-03-15",
+    "summary": "Terminology for data sets."
   },
   {
-    id: 'unity-folder-structure',
-    title: 'Project Organization',
-    category: 'Unity',
-    fileName: 'unity/folder-structure.md',
-    summary: 'Standardized folder structures to prevent asset chaos.'
+    "id": "lifecycle",
+    "title": "lifecycle",
+    "category": "Doc",
+    "fileName": "reference/glossary/lifecycle.md",
+    "tags": [
+      "qa",
+      "lifecycle"
+    ],
+    "lastUpdated": "2024-03-10",
+    "summary": "Understanding QA phases."
   },
   {
-    id: 'unity-project-standards',
-    title: 'Asset Standards',
-    category: 'Unity',
-    fileName: 'unity/project-standards.md',
-    summary: 'Naming conventions, Prefab variants, and scene management protocols.'
+    "id": "platforms",
+    "title": "platforms",
+    "category": "Doc",
+    "fileName": "reference/glossary/platforms.md",
+    "tags": [
+      "platforms",
+      "glossary"
+    ],
+    "lastUpdated": "2024-03-12",
+    "summary": "Definitions for site types."
   },
   {
-    id: 'unity-coding-standards',
-    title: 'C# Coding Standards',
-    category: 'Unity',
-    fileName: 'unity/coding-standards.md',
-    summary: 'Detailed C# guidelines for Unity.'
+    "id": "terminology",
+    "title": "terminology",
+    "category": "Doc",
+    "fileName": "reference/glossary/terminology.md",
+    "tags": [
+      "terms",
+      "glossary"
+    ],
+    "lastUpdated": "2024-03-18",
+    "summary": "Standard industry definitions."
   },
   {
-    id: 'unity-advanced-patterns',
-    title: 'Advanced Patterns',
-    category: 'Unity',
-    fileName: 'unity/advanced-patterns.md',
-    summary: 'Performance optimization and ScriptableObject architecture.'
+    "id": "glossary",
+    "title": "Glossary",
+    "category": "Reference",
+    "fileName": "reference/glossary.md",
+    "summary": "Key terms and definitions used in the system.",
+    "lastUpdated": "2023-09-15T00:00:00.000Z",
+    "tags": [
+      "reference",
+      "definitions"
+    ]
   },
   {
-    id: 'backend-standards',
-    title: 'Backend Standards',
-    category: 'Standards',
-    fileName: 'standards/backend-standards.md',
-    summary: 'C# & .NET 8 service requirements.'
+    "id": "reference",
+    "title": "Reference",
+    "category": "Root",
+    "fileName": "reference/index.md",
+    "summary": "Glossary and reference materials.",
+    "icon": "BookOpen",
+    "color": "amber",
+    "tags": [
+      "reference"
+    ]
   },
   {
-    id: 'api-guidelines',
-    title: 'API Guidelines',
-    category: 'Standards',
-    fileName: 'standards/api-guidelines.md',
-    summary: 'RESTful practices, error codes, and JSON standards.'
+    "id": "3dsmax",
+    "title": "3dsmax",
+    "category": "Doc",
+    "fileName": "software/3d/3dsmax.md",
+    "tags": [
+      "3d",
+      "modeling",
+      "autodesk"
+    ],
+    "lastUpdated": "2024-05-05",
+    "summary": "Standards for architectural visualization and high-poly modeling.",
+    "icon": "Box",
+    "color": "blue"
   },
   {
-    id: 'security',
-    title: 'Security Protocols',
-    category: 'Standards',
-    fileName: 'standards/security.md',
-    summary: 'OAuth2, JWT, and general security standards.'
+    "id": "blender",
+    "title": "blender",
+    "category": "Doc",
+    "fileName": "software/3d/blender.md",
+    "tags": [
+      "3d",
+      "modeling",
+      "open-source"
+    ],
+    "lastUpdated": "2024-05-02",
+    "summary": "Open-source 3D pipeline for assets and quick prototyping.",
+    "icon": "Zap",
+    "color": "amber"
   },
   {
-    id: 'testing',
-    title: 'Testing Frameworks',
-    category: 'Standards',
-    fileName: 'standards/testing.md',
-    summary: 'Unit testing guidelines using Jest and Vitest.'
+    "id": "3dsmax",
+    "title": "3dsmax",
+    "category": "Doc",
+    "fileName": "software/3dsmax.md"
   },
   {
-    id: 'mobile',
-    title: 'Mobile Development',
-    category: 'Standards',
-    fileName: 'standards/mobile.md',
-    summary: 'Building for iOS and Android with React Native.'
+    "id": "adobe",
+    "title": "adobe",
+    "category": "Doc",
+    "fileName": "software/adobe.md"
   },
   {
-    id: 'principles',
-    title: 'Design Principles',
-    category: 'Design System',
-    fileName: 'standards/design-system/principles.md',
-    summary: 'Core principles: Clarity, Efficiency, and Consistency.'
+    "id": "blender",
+    "title": "blender",
+    "category": "Doc",
+    "fileName": "software/blender.md"
   },
   {
-    id: 'components',
-    title: 'UI Components',
-    category: 'Design System',
-    fileName: 'standards/design-system/components/index.md',
-    summary: 'Reusable React and Vue components.'
+    "id": "adobe",
+    "title": "adobe",
+    "category": "Doc",
+    "fileName": "software/creative/adobe.md",
+    "tags": [
+      "creative",
+      "adobe",
+      "tools"
+    ],
+    "lastUpdated": "2024-05-18",
+    "summary": "Setup and configuration for After Effects, Premiere, and Photoshop.",
+    "icon": "Image",
+    "color": "rose"
   },
   {
-    id: 'buttons',
-    title: 'Buttons',
-    category: 'Components',
-    fileName: 'standards/design-system/components/buttons.md',
-    summary: 'Primary, Secondary, and Ghost button styles.'
+    "id": "figma",
+    "title": "figma",
+    "category": "Doc",
+    "fileName": "software/creative/figma.md",
+    "tags": [
+      "design",
+      "figma",
+      "ui"
+    ],
+    "pinned": true,
+    "lastUpdated": "2024-05-15",
+    "summary": "Access protocols, library synchronization, and handoff workflows.",
+    "icon": "Grid",
+    "color": "purple"
   },
   {
-    id: 'inputs',
-    title: 'Inputs & Forms',
-    category: 'Components',
-    fileName: 'standards/design-system/components/inputs.md',
-    summary: 'Text inputs, checkboxes, and validation states.'
+    "id": "deadline",
+    "title": "deadline",
+    "category": "Doc",
+    "fileName": "software/deadline.md"
   },
   {
-    id: 'contributing',
-    title: 'Contributing',
-    category: 'Community',
-    fileName: 'community/contributing.md',
-    summary: 'How to manage, add, and organize documentation within Lumina.'
+    "id": "unity",
+    "title": "unity",
+    "category": "Doc",
+    "fileName": "software/engines/unity.md",
+    "tags": [
+      "unity",
+      "gamedev",
+      "engines"
+    ],
+    "pinned": true,
+    "lastUpdated": "2024-05-10",
+    "summary": "Version management via Unity Hub and project licensing.",
+    "icon": "Gamepad2",
+    "color": "teal"
   },
   {
-    id: 'markdown-guidance-overview',
-    title: 'Markdown Guidance Overview',
-    category: 'Markdown Guidance',
-    fileName: 'community/markdown-guidance/overview.md',
-    summary: 'A guide to writing effective documentation.'
+    "id": "unreal",
+    "title": "unreal",
+    "category": "Doc",
+    "fileName": "software/engines/unreal.md",
+    "tags": [
+      "unreal",
+      "gamedev",
+      "graphics"
+    ],
+    "lastUpdated": "2024-05-08",
+    "summary": "High-end real-time rendering and C++ development standards.",
+    "icon": "Rocket",
+    "color": "slate"
   },
   {
-    id: 'markdown-guidance-interactive',
-    title: 'Interactive Features',
-    category: 'Markdown Guidance',
-    fileName: 'community/markdown-guidance/interactive.md',
-    summary: 'Using Callouts, Tabs, and Mermaid Diagrams.'
+    "id": "figma",
+    "title": "figma",
+    "category": "Doc",
+    "fileName": "software/figma.md"
   },
   {
-    id: 'markdown-guidance-technical',
-    title: 'Technical Reference',
-    category: 'Markdown Guidance',
-    fileName: 'community/markdown-guidance/technical.md',
-    summary: 'Building Props Tables and specialized Code Blocks.'
+    "id": "deadline",
+    "title": "deadline",
+    "category": "Doc",
+    "fileName": "software/pipeline/deadline.md",
+    "tags": [
+      "render",
+      "pipeline",
+      "deadline"
+    ],
+    "lastUpdated": "2024-04-28",
+    "summary": "Render farm management and job submission guidelines.",
+    "icon": "Timer",
+    "color": "emerald"
   },
   {
-    id: 'markdown-guidance-media',
-    title: 'Media & Visuals',
-    category: 'Markdown Guidance',
-    fileName: 'community/markdown-guidance/media.md',
-    summary: 'Standards for images, videos, and figures.'
+    "id": "vscode",
+    "title": "vscode",
+    "category": "Doc",
+    "fileName": "software/pipeline/vscode.md",
+    "tags": [
+      "editor",
+      "code",
+      "vscode"
+    ],
+    "lastUpdated": "2024-04-25",
+    "summary": "Recommended extensions and workspace settings for Lumina projects.",
+    "icon": "FileCode",
+    "color": "blue"
   },
   {
-    id: 'reference',
-    title: 'Reference',
-    category: 'Root',
-    fileName: 'reference/index.md',
-    summary: 'Glossary and reference materials.'
+    "id": "unity",
+    "title": "unity",
+    "category": "Doc",
+    "fileName": "software/unity.md"
   },
   {
-    id: 'glossary-lifecycle',
-    title: 'Project Lifecycle',
-    category: 'Glossary',
-    fileName: 'reference/glossary/lifecycle.md',
-    summary: 'Understanding QA phases.'
+    "id": "unreal",
+    "title": "unreal",
+    "category": "Doc",
+    "fileName": "software/unreal.md"
   },
   {
-    id: 'glossary-platforms',
-    title: 'Platforms & Components',
-    category: 'Glossary',
-    fileName: 'reference/glossary/platforms.md',
-    summary: 'Definitions for site types.'
+    "id": "vscode",
+    "title": "vscode",
+    "category": "Doc",
+    "fileName": "software/vscode.md"
   },
   {
-    id: 'glossary-data-viz',
-    title: 'Data & Visualization',
-    category: 'Glossary',
-    fileName: 'reference/glossary/data-viz.md',
-    summary: 'Terminology for data sets.'
+    "id": "software",
+    "category": "Root",
+    "fileName": "software/index.md",
+    "summary": "The primary tools and software stack utilized across Lumina teams.",
+    "icon": "Cpu",
+    "color": "indigo"
   },
   {
-    id: 'glossary-terminology',
-    title: 'General Terms',
-    category: 'Glossary',
-    fileName: 'reference/glossary/terminology.md',
-    summary: 'Standard industry definitions.'
+    "id": "360-viewer",
+    "category": "Root",
+    "fileName": "standards/360-viewer/index.md",
+    "tags": [
+      "framework",
+      "360",
+      "interactive"
+    ],
+    "pinned": true,
+    "lastUpdated": "2024-05-23",
+    "summary": "Implementation and standards for our 360 interactive viewing framework.",
+    "icon": "Globe",
+    "color": "cyan"
+  },
+  {
+    "id": "api-guidelines",
+    "title": "API Guidelines",
+    "category": "Standards",
+    "fileName": "standards/api-guidelines.md",
+    "summary": "RESTful practices, error codes, and JSON standards.",
+    "pinned": true,
+    "lastUpdated": "2023-11-20",
+    "icon": "Cloud",
+    "tags": [
+      "backend",
+      "api"
+    ]
+  },
+  {
+    "id": "backend-standards",
+    "title": "Backend Standards",
+    "category": "Standards",
+    "fileName": "standards/backend-standards.md",
+    "summary": "C# & .NET 8 service requirements.",
+    "lastUpdated": "2023-10-30",
+    "icon": "Code",
+    "tags": [
+      "backend",
+      "csharp"
+    ]
+  },
+  {
+    "id": "buttons",
+    "title": "Buttons",
+    "category": "Components",
+    "fileName": "standards/design-system/components/buttons.md",
+    "summary": "Primary, Secondary, and Ghost button styles.",
+    "icon": "Zap",
+    "color": "amber",
+    "tags": [
+      "ui",
+      "interactive"
+    ],
+    "lastUpdated": "2023-11-12"
+  },
+  {
+    "id": "inputs",
+    "title": "Inputs & Forms",
+    "category": "Components",
+    "fileName": "standards/design-system/components/inputs.md",
+    "summary": "Text inputs, checkboxes, and validation states.",
+    "icon": "Terminal",
+    "color": "blue",
+    "tags": [
+      "ui",
+      "forms"
+    ],
+    "lastUpdated": "2023-11-14"
+  },
+  {
+    "id": "components",
+    "title": "UI Components",
+    "category": "Design System",
+    "fileName": "standards/design-system/components/index.md",
+    "summary": "Reusable React and Vue components.",
+    "icon": "Box",
+    "color": "indigo",
+    "tags": [
+      "ui",
+      "library"
+    ],
+    "lastUpdated": "2023-11-10"
+  },
+  {
+    "id": "principles",
+    "title": "Design Principles",
+    "category": "Design System",
+    "fileName": "standards/design-system/principles.md",
+    "summary": "Core principles: Clarity, Efficiency, and Consistency.",
+    "icon": "BookOpen",
+    "color": "rose",
+    "tags": [
+      "design",
+      "philosophy"
+    ],
+    "lastUpdated": "2023-11-05"
+  },
+  {
+    "id": "design-system",
+    "title": "Design System",
+    "category": "Standards",
+    "fileName": "standards/design-system/index.md",
+    "summary": "Our unified visual design language, component library, and reusable templates.",
+    "icon": "Puzzle",
+    "color": "rose",
+    "tags": [
+      "design",
+      "ui",
+      "ux"
+    ]
+  },
+  {
+    "id": "react-standards",
+    "title": "React Standards",
+    "category": "Standards",
+    "fileName": "standards/frontend/react-standards.md",
+    "summary": "Hooks usage and component patterns for React.",
+    "lastUpdated": "2023-12-08",
+    "tags": [
+      "frontend",
+      "react"
+    ]
+  },
+  {
+    "id": "vue-js",
+    "title": "Vue.js Standards",
+    "category": "Standards",
+    "fileName": "standards/frontend/vue-js.md",
+    "summary": "Component structure and state management for Vue.",
+    "pinned": true,
+    "lastUpdated": "2023-12-05",
+    "tags": [
+      "frontend",
+      "vue"
+    ]
+  },
+  {
+    "id": "frontend",
+    "title": "Frontend Standards",
+    "category": "Standards",
+    "fileName": "standards/frontend/index.md",
+    "summary": "UI Engineering standards and stack definitions.",
+    "icon": "Layout",
+    "color": "indigo",
+    "tags": [
+      "frontend",
+      "ui",
+      "guidelines"
+    ]
+  },
+  {
+    "id": "mobile",
+    "title": "Mobile Development",
+    "category": "Standards",
+    "fileName": "standards/mobile.md",
+    "summary": "Building for iOS and Android with React Native.",
+    "lastUpdated": "2023-12-01",
+    "icon": "Smartphone",
+    "tags": [
+      "mobile",
+      "react-native"
+    ]
+  },
+  {
+    "id": "security",
+    "title": "Security Protocols",
+    "category": "Standards",
+    "fileName": "standards/security.md",
+    "summary": "OAuth2, JWT, and general security standards.",
+    "pinned": true,
+    "lastUpdated": "2023-12-11",
+    "icon": "Lock",
+    "tags": [
+      "security",
+      "auth"
+    ]
+  },
+  {
+    "id": "testing",
+    "title": "Testing Frameworks",
+    "category": "Standards",
+    "fileName": "standards/testing.md",
+    "summary": "Unit testing guidelines using Jest and Vitest.",
+    "pinned": true,
+    "lastUpdated": "2023-12-09",
+    "icon": "Zap",
+    "tags": [
+      "qa",
+      "testing"
+    ]
+  },
+  {
+    "id": "standards",
+    "title": "Engineering Standards",
+    "category": "Root",
+    "fileName": "standards/index.md",
+    "summary": "Strict guidelines for Frontend and Backend development.",
+    "icon": "ShieldCheck",
+    "color": "emerald",
+    "tags": [
+      "guidelines",
+      "best-practices"
+    ]
+  },
+  {
+    "id": "advanced-patterns",
+    "title": "advanced-patterns",
+    "category": "Doc",
+    "fileName": "unity/advanced-patterns.md",
+    "tags": [
+      "unity",
+      "advanced"
+    ],
+    "lastUpdated": "2024-04-20",
+    "summary": "Performance optimization and ScriptableObject architecture."
+  },
+  {
+    "id": "coding-standards",
+    "title": "coding-standards",
+    "category": "Doc",
+    "fileName": "unity/coding-standards.md",
+    "tags": [
+      "unity",
+      "code"
+    ],
+    "lastUpdated": "2024-04-15",
+    "summary": "Detailed C# guidelines for Unity."
+  },
+  {
+    "id": "folder-structure",
+    "title": "folder-structure",
+    "category": "Doc",
+    "fileName": "unity/folder-structure.md",
+    "tags": [
+      "unity",
+      "organization"
+    ],
+    "lastUpdated": "2024-04-10",
+    "summary": "Standardized folder structures to prevent asset chaos."
+  },
+  {
+    "id": "unity-project-standards",
+    "title": "Asset Standards",
+    "category": "Unity",
+    "fileName": "unity/project-standards.md",
+    "summary": "Naming conventions, Prefab variants, and scene management protocols.",
+    "icon": "LayoutGrid",
+    "color": "teal",
+    "tags": [
+      "unity",
+      "assets"
+    ],
+    "lastUpdated": "2024-04-12"
+  },
+  {
+    "id": "unity",
+    "category": "Root",
+    "fileName": "unity/index.md",
+    "summary": "The master guide for building game experiences at Lumina."
   }
 ];

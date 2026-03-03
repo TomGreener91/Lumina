@@ -1,3 +1,10 @@
+---
+tags:
+  - unity
+  - organization
+lastUpdated: '2024-04-10'
+summary: Standardized folder structures to prevent asset chaos.
+---
 
 ---
 title: Project Organization
