@@ -9,7 +9,7 @@ const __dirname = path.dirname(__filename);
 
 const DOCS_DIR = path.join(__dirname, '../public/docs');
 const OUTPUT_FILE = path.join(__dirname, '../data/docs.ts');
-const SEARCH_INDEX_FILE = path.join(__dirname, '../public/search-index.json');
+const SEARCH_INDEX_FILE = path.join(__dirname, '../data/search-index.ts');
 
 function scanDirectory(dir, parentPath = '') {
     if (!fs.existsSync(dir)) {
@@ -130,6 +130,7 @@ fs.writeFileSync(OUTPUT_FILE, fileContent);
 console.log(`Registry generated successfully with ${reg.length} documents.`);
 
 // Write search index
-fs.writeFileSync(SEARCH_INDEX_FILE, JSON.stringify(searchIndex, null, 2));
+const searchIndexContent = `export const searchIndex = ${JSON.stringify(searchIndex, null, 2)};`;
+fs.writeFileSync(SEARCH_INDEX_FILE, searchIndexContent);
 console.log(`Search index generated successfully with ${searchIndex.length} entries.`);
 console.log(`Output files: ${OUTPUT_FILE}, ${SEARCH_INDEX_FILE}`);

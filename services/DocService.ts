@@ -1,12 +1,12 @@
 
 import { docRegistry, navigationTree as initialTree } from '../data/docs';
+import { searchIndex } from '../data/search-index';
 import { DocPage, DocManifestItem, SearchResult, PullRequest, NavItem, DocMetadata, DocSection, DocTocItem } from '../types';
 
 const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
 let currentTree: NavItem[] = JSON.parse(JSON.stringify(initialTree));
 const registry: DocMetadata[] = JSON.parse(JSON.stringify(docRegistry));
-let searchIndexCache: { id: string, title: string, content: string }[] | null = null;
 
 const parseMarkdown = (raw: string): { frontmatter: any, content: string, sections: DocSection[], toc: DocTocItem[] } => {
   // Trim leading whitespace to handle cases where files start with blank lines
@@ -93,14 +93,9 @@ export const DocService = {
         const rawText = await response.text();
         const { content, sections, toc } = parseMarkdown(rawText);
 
-        // Calculate Backlinks using the index cache
-        if (!searchIndexCache) {
-            const res = await fetch('/search-index.json');
-            searchIndexCache = await res.json();
-        }
-
-        const backlinks = searchIndexCache!
-            .filter(item => item.id !== id && item.content && item.content.toLowerCase().includes(id.toLowerCase()))
+        // Calculate Backlinks using the imported index
+        const backlinks = searchIndex
+            .filter(item => item.id !== id && item.content.toLowerCase().includes(id.toLowerCase()))
             .map(item => ({ id: item.id, title: item.title }));
 
         // Calculate Related (simple: same category or tag overlap)
@@ -116,12 +111,6 @@ export const DocService = {
 
   async searchDocs(query: string): Promise<SearchResult[]> {
     if (!query.trim()) return [];
-    if (!searchIndexCache) {
-        try {
-            const res = await fetch('/search-index.json');
-            searchIndexCache = res.ok ? await res.json() : [];
-        } catch { searchIndexCache = []; }
-    }
 
     const q = query.toLowerCase();
     const scoredResults: { result: SearchResult, score: number }[] = [];
@@ -129,19 +118,19 @@ export const DocService = {
     // Combine registry and index for full search
     registry.forEach(doc => {
         let score = 0;
-        const title = doc.title ? doc.title.toLowerCase() : '';
+        const title = doc.title.toLowerCase();
         
         if (title === q) score += 100;
         else if (title.startsWith(q)) score += 80;
         else if (title.includes(q)) score += 50;
 
-        if (doc.tags?.some(t => t && t.toLowerCase() === q)) score += 70;
-        else if (doc.tags?.some(t => t && t.toLowerCase().includes(q))) score += 30;
+        if (doc.tags?.some(t => t.toLowerCase() === q)) score += 70;
+        else if (doc.tags?.some(t => t.toLowerCase().includes(q))) score += 30;
 
-        const contentItem = searchIndexCache?.find(i => i.id === doc.id);
+        const contentItem = searchIndex.find(i => i.id === doc.id);
         let snippet = doc.summary;
 
-        if (contentItem && contentItem.content) {
+        if (contentItem) {
             const contentLower = contentItem.content.toLowerCase();
             if (contentLower.includes(q)) {
                 score += 20;

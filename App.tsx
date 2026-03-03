@@ -5,6 +5,7 @@ import { MainLayout } from './components/Layout/MainLayout';
 import { DocRenderer } from './components/Doc/DocRenderer';
 import { HomePage } from './components/Home/HomePage';
 import { DocEditor } from './components/Doc/DocEditor';
+import { TagSearchPage } from './components/Search/TagSearchPage';
 
 const App = () => {
   return (
@@ -15,6 +16,8 @@ const App = () => {
           <Route path="/" element={<MainLayout />}>
             <Route index element={<HomePage />} />
             <Route path="docs/:docId" element={<DocRenderer />} />
+            <Route path="tags" element={<TagSearchPage />} />
+            <Route path="tags/:tag" element={<TagSearchPage />} />
           </Route>
           
           {/* Editor Layout (Full Screen) */}

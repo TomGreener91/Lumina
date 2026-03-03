@@ -1,11 +1,12 @@
 
 import React, { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { navigationTree, docRegistry } from '../../data/docs';
 import { ArrowRight, Clock, Pin, Hash, X, Search, ChevronDown, ChevronUp, Tag, FileText } from 'lucide-react';
 import { getIconComponent, getColorClass } from '../../utils/iconMap';
 
 export const HomePage = () => {
+  const navigate = useNavigate();
   const [activeTag, setActiveTag] = useState<string | null>(null);
   const [tagSearch, setTagSearch] = useState('');
   const [showAllTags, setShowAllTags] = useState(false);
@@ -39,17 +40,21 @@ export const HomePage = () => {
   const displayedTags = useMemo(() => {
       let tags = allTags;
       if (tagSearch.trim()) {
-          tags = tags.filter(t => t && t.toLowerCase().includes(tagSearch.toLowerCase()));
+          tags = tags.filter(t => t.toLowerCase().includes(tagSearch.toLowerCase()));
       }
       if (!tagSearch.trim() && !showAllTags) {
-          return tags.slice(0, 10);
+          const topTags = tags.slice(0, 10);
+          if (activeTag && !topTags.includes(activeTag)) {
+              return [...topTags, activeTag];
+          }
+          return topTags;
       }
       return tags;
-  }, [allTags, tagSearch, showAllTags]);
+  }, [allTags, tagSearch, showAllTags, activeTag]);
 
   const filteredByTag = useMemo(() => {
-      if (!activeTag) return [];
-      return docRegistry.filter(doc => doc.tags?.includes(activeTag));
+    if (!activeTag) return [];
+    return docRegistry.filter(doc => doc.tags?.includes(activeTag));
   }, [activeTag]);
 
   const SCROLL_CONTAINER_CLASS = "max-h-[425px] overflow-y-auto custom-scrollbar pr-2 scroll-smooth";
@@ -110,15 +115,24 @@ export const HomePage = () => {
                     <div className="text-sm text-slate-500 dark:text-slate-400">
                         Select a topic to filter documentation.
                     </div>
-                    <div className="relative w-full sm:max-w-xs">
-                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 dark:text-slate-500" />
-                        <input 
-                            type="text" 
-                            placeholder="Find a topic..." 
-                            value={tagSearch}
-                            onChange={(e) => setTagSearch(e.target.value)}
-                            className="w-full pl-9 pr-4 py-2 text-sm bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all placeholder:text-slate-400 dark:placeholder:text-slate-500"
-                        />
+                    <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:max-w-md">
+                        <div className="relative flex-1">
+                            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 dark:text-slate-500" />
+                            <input 
+                                type="text" 
+                                placeholder="Find a topic..." 
+                                value={tagSearch}
+                                onChange={(e) => setTagSearch(e.target.value)}
+                                className="w-full pl-9 pr-4 py-2 text-sm bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all placeholder:text-slate-400 dark:placeholder:text-slate-500"
+                            />
+                        </div>
+                        <Link 
+                            to="/tags"
+                            className="flex items-center justify-center gap-2 px-4 py-2 text-sm font-semibold text-brand-600 dark:text-brand-400 bg-brand-50 dark:bg-brand-900/30 border border-brand-100 dark:border-brand-800 rounded-lg hover:bg-brand-100 dark:hover:bg-brand-900/50 transition-colors whitespace-nowrap"
+                        >
+                            <Tag className="w-4 h-4" />
+                            Full Topic Browser
+                        </Link>
                     </div>
                 </div>
 
@@ -165,14 +179,24 @@ export const HomePage = () => {
                 {/* Results */}
                 {activeTag && (
                     <div className="mt-8 pt-8 border-t border-slate-100 dark:border-slate-800 animate-in fade-in slide-in-from-top-2 duration-300">
-                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4 pb-2">
-                            <h3 className="text-lg font-semibold text-slate-800 dark:text-white flex items-center gap-2">
-                               <Tag className="w-4 h-4 text-brand-500" />
-                               Pages tagged with <span className="text-brand-600 dark:text-brand-400">"{activeTag}"</span>
-                            </h3>
-                            <button onClick={() => setActiveTag(null)} className="text-sm text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 flex items-center gap-1 bg-slate-50 dark:bg-slate-800 px-2 py-1 rounded w-fit">
-                                Clear filter <X className="w-3 h-3" />
-                            </button>
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-2">
+                            <div className="flex flex-col gap-1">
+                                <h3 className="text-lg font-semibold text-slate-800 dark:text-white flex items-center gap-2">
+                                   <Tag className="w-4 h-4 text-brand-500" />
+                                   Pages tagged with <span className="text-brand-600 dark:text-brand-400">"{activeTag}"</span>
+                                </h3>
+                                <p className="text-xs text-slate-500 dark:text-slate-400">
+                                    Showing {filteredByTag.length} results.
+                                </p>
+                            </div>
+                            <div className="flex items-center gap-2">
+                                <button 
+                                    onClick={() => setActiveTag(null)} 
+                                    className="text-xs text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 flex items-center gap-1 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 rounded-lg transition-colors border border-slate-100 dark:border-slate-700"
+                                >
+                                    Clear <X className="w-3 h-3" />
+                                </button>
+                            </div>
                         </div>
                         
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
