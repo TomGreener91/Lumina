@@ -7,17 +7,10 @@ lastUpdated: '2024-05-08'
 summary: High-end real-time rendering and C++ development standards.
 icon: Rocket
 color: slate
----
-
----
 title: Unreal Engine
 id: software-unreal
 category: Game Engines
-summary: High-end real-time rendering and C++ development standards.
-icon: Rocket
-color: slate
 ---
-
 ## Installation
 Use the **Epic Games Launcher** to install Unreal Engine. We standardize on **UE 5.3+** for new projects.
 

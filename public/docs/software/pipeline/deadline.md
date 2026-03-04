@@ -7,17 +7,10 @@ lastUpdated: '2024-04-28'
 summary: Render farm management and job submission guidelines.
 icon: Timer
 color: emerald
----
-
----
 title: Deadline
 id: software-deadline
 category: Pipeline & Dev
-summary: Render farm management and job submission guidelines.
-icon: Timer
-color: emerald
 ---
-
 ## Setup
 Install the **Deadline Client** on your workstation. Ensure the `Deadline Repository` path is correctly configured.
 

@@ -4,17 +4,12 @@ tags:
   - organization
 lastUpdated: '2024-04-10'
 summary: Standardized folder structures to prevent asset chaos.
----
-
----
 title: Project Organization
 id: unity-folder-structure
 category: Unity
-summary: Standardized folder structures to prevent asset chaos.
 icon: Folder
 color: teal
 ---
-
 ## Top-Level Root Structure
 Unity projects at Lumina must separate internal code from external plugins to avoid namespace collisions and ease version control management.
 

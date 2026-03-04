@@ -7,17 +7,10 @@ lastUpdated: '2024-05-05'
 summary: Standards for architectural visualization and high-poly modeling.
 icon: Box
 color: blue
----
-
----
 title: 3DS Max
 id: software-3dsmax
 category: 3D Creation
-summary: Standards for architectural visualization and high-poly modeling.
-icon: Box
-color: blue
 ---
-
 ## Installation
 Licenses are managed through the Autodesk Portal. Install via the **Autodesk Desktop App**.
 

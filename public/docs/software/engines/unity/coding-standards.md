@@ -3,18 +3,13 @@ tags:
   - unity
   - code
 lastUpdated: '2024-04-15'
-summary: Detailed C# guidelines for Unity.
----
-
----
+summary: 'Detailed C# guidelines for Unity, ranging from naming to lifecycle management.'
 title: C# Coding Standards
 id: unity-coding-standards
 category: Unity
-summary: Detailed C# guidelines for Unity, ranging from naming to lifecycle management.
 icon: Code
 color: teal
 ---
-
 ## C# Naming Conventions
 We follow the standard Microsoft C# guidelines with specific Unity extensions.
 

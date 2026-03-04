@@ -1,12 +1,8 @@
 ---
 summary: The master guide for building game experiences at Lumina.
----
-
----
 title: Unity Development
 id: unity-development
 category: Standards
-summary: The master guide for building game experiences at Lumina.
 icon: Gamepad2
 color: teal
 ---

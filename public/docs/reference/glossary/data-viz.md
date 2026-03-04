@@ -3,18 +3,13 @@ tags:
   - data
   - viz
 lastUpdated: '2024-03-15'
-summary: Terminology for data sets.
----
-
----
+summary: Terminology for data sets and rendering technologies.
 title: Data & Visualization
 id: glossary-data-viz
 category: Glossary
-summary: Terminology for data sets and rendering technologies.
 icon: Database
 color: purple
 ---
-
 Modern digital experiences rely on how data is fetched and how pixels are drawn on the screen.
 
 ## Data Set Types

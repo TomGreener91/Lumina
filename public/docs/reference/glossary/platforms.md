@@ -3,18 +3,13 @@ tags:
   - platforms
   - glossary
 lastUpdated: '2024-03-12'
-summary: Definitions for site types.
----
-
----
+summary: 'Definitions for site types, CMS, and web components.'
 title: Platforms & Components
 id: glossary-platforms
 category: Glossary
-summary: Definitions for site types, CMS, and web components.
 icon: Layout
 color: blue
 ---
-
 This section defines the types of platforms we build and the atomic components used to assemble them.
 
 ## Site & Platform Types

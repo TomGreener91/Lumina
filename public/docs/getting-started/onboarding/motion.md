@@ -7,17 +7,10 @@ lastUpdated: '2024-05-21'
 summary: Our motion principles and the team behind cinematic storytelling.
 icon: Zap
 color: purple
----
-
----
 title: Motion & Animation
 id: team-motion
 category: Onboarding
-summary: Our motion principles and the team behind cinematic storytelling.
-icon: Zap
-color: purple
 ---
-
 ## Team Overview
 The Motion team brings static designs to life. We focus on cinematic storytelling, interface micro-interactions, and high-fidelity 3D animations.
 

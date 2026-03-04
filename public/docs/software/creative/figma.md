@@ -8,17 +8,10 @@ lastUpdated: '2024-05-15'
 summary: 'Access protocols, library synchronization, and handoff workflows.'
 icon: Grid
 color: purple
----
-
----
 title: Figma
 id: software-figma
 category: Design & Creative
-summary: Access protocols, library synchronization, and handoff workflows.
-icon: Grid
-color: purple
 ---
-
 ## Access
 Request access to the Lumina organization via the IT portal. You will be added to specific team projects (Vis, UX, or Dev).
 

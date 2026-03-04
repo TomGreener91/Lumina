@@ -8,17 +8,10 @@ lastUpdated: '2024-05-23'
 summary: Implementation and standards for our 360 interactive viewing framework.
 icon: Globe
 color: cyan
----
-
----
 title: 360 Viewer
 id: 360-viewer
 category: Frameworks
-summary: Implementation and standards for our 360 interactive viewing framework.
-icon: Globe
-color: cyan
 ---
-
 ## Overview
 The Lumina 360 Viewer is a specialized framework designed for rendering high-resolution panoramic environments with interactive hotspots. It is built on top of our **Real Time** rendering technology, supporting both WebGL and mobile platforms.
 

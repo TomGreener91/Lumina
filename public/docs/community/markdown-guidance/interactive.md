@@ -3,17 +3,12 @@ tags:
   - markdown
   - interactive
 lastUpdated: '2023-12-16'
-summary: 'Using Callouts, Tabs, and Mermaid Diagrams.'
----
-
----
+summary: 'Callouts, Tabs, and Mermaid Diagrams.'
 title: Interactive Features
 id: markdown-showcase-interactive
 category: Markdown Showcase
-summary: Callouts, Tabs, and Mermaid Diagrams.
 icon: Zap
 ---
-
 ## Block Callouts (Admonitions)
 Use block callouts for highlighting important information. We support five distinct types.
 

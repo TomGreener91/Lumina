@@ -2,17 +2,10 @@
 summary: The primary tools and software stack utilized across Lumina teams.
 icon: Cpu
 color: indigo
----
-
----
 title: Software
 id: software
 category: Root
-summary: The primary tools and software stack utilized across Lumina teams.
-icon: Cpu
-color: indigo
 ---
-
 ## Tools of the Trade
 Lumina utilizes a curated stack of software to ensure seamless collaboration and high-quality output. 
 

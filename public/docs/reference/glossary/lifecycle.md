@@ -3,18 +3,13 @@ tags:
   - qa
   - lifecycle
 lastUpdated: '2024-03-10'
-summary: Understanding QA phases.
----
-
----
+summary: Understanding QA phases and the delivery pipeline.
 title: Project Lifecycle
 id: glossary-lifecycle
 category: Glossary
-summary: Understanding QA phases and the delivery pipeline.
 icon: Activity
 color: emerald
 ---
-
 Effective project delivery relies on distinct phases of verification. This guide outlines how products move from initial prototyping to final client delivery.
 
 ## Quality Assurance (QA) Phases

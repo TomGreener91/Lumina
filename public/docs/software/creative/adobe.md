@@ -7,17 +7,10 @@ lastUpdated: '2024-05-18'
 summary: 'Setup and configuration for After Effects, Premiere, and Photoshop.'
 icon: Image
 color: rose
----
-
----
 title: Adobe Creative Cloud
 id: software-adobe
 category: Design & Creative
-summary: Setup and configuration for After Effects, Premiere, and Photoshop.
-icon: Image
-color: rose
 ---
-
 ## Installation
 All Lumina employees are entitled to a Creative Cloud Enterprise license. Install the **Creative Cloud Desktop App** to manage your software.
 

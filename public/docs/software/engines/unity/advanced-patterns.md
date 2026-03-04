@@ -3,18 +3,15 @@ tags:
   - unity
   - advanced
 lastUpdated: '2024-04-20'
-summary: Performance optimization and ScriptableObject architecture.
----
-
----
+summary: >-
+  Performance optimization, ScriptableObject architecture, and lifecycle
+  deep-dives.
 title: Advanced Patterns
 id: unity-advanced-patterns
 category: Unity
-summary: Performance optimization, ScriptableObject architecture, and lifecycle deep-dives.
 icon: Zap
 color: teal
 ---
-
 ## ScriptableObject-Driven Architecture
 We utilize ScriptableObjects (SOs) to decouple data from logic. This follows the **Data Flow** concepts discussed in our Core documentation.
 
