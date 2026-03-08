@@ -120,37 +120,6 @@ export const navigationTree: NavItem[] = [
         ]
       },
       {
-        "title": "teams",
-        "path": "teams",
-        "icon": "Folder",
-        "children": [
-          {
-            "title": "Development",
-            "path": "team-dev",
-            "icon": "Code",
-            "color": "emerald"
-          },
-          {
-            "title": "Motion & Animation",
-            "path": "team-motion",
-            "icon": "Zap",
-            "color": "purple"
-          },
-          {
-            "title": "User Experience",
-            "path": "team-ux",
-            "icon": "Users",
-            "color": "cyan"
-          },
-          {
-            "title": "Visual Design",
-            "path": "team-vis",
-            "icon": "Layout",
-            "color": "blue"
-          }
-        ]
-      },
-      {
         "title": "The Comprehensive Guide to Lumina",
         "path": "comprehensive-guide"
       },
@@ -182,7 +151,7 @@ export const navigationTree: NavItem[] = [
     "color": "amber",
     "children": [
       {
-        "title": "glossary",
+        "title": "Glossary",
         "path": "glossary",
         "icon": "Folder",
         "children": [
@@ -211,10 +180,6 @@ export const navigationTree: NavItem[] = [
             "color": "slate"
           }
         ]
-      },
-      {
-        "title": "Glossary",
-        "path": "glossary"
       }
     ]
   },
@@ -325,12 +290,6 @@ export const navigationTree: NavItem[] = [
             "color": "blue"
           }
         ]
-      },
-      {
-        "title": "unity",
-        "path": "unity",
-        "icon": "Folder",
-        "children": []
       }
     ]
   },
@@ -670,42 +629,6 @@ export const docRegistry: DocMetadata[] = [
     "color": "blue"
   },
   {
-    "id": "team-dev",
-    "title": "Development",
-    "category": "Getting Started",
-    "fileName": "getting-started/teams/dev.md",
-    "summary": "Overview of the engineering team, current tech stack, and coding philosophy.",
-    "icon": "Code",
-    "color": "emerald"
-  },
-  {
-    "id": "team-motion",
-    "title": "Motion & Animation",
-    "category": "Getting Started",
-    "fileName": "getting-started/teams/motion.md",
-    "summary": "Our motion principles and the team behind cinematic storytelling.",
-    "icon": "Zap",
-    "color": "purple"
-  },
-  {
-    "id": "team-ux",
-    "title": "User Experience",
-    "category": "Getting Started",
-    "fileName": "getting-started/teams/ux.md",
-    "summary": "The UX team structure, research methods, and wireframing standards.",
-    "icon": "Users",
-    "color": "cyan"
-  },
-  {
-    "id": "team-vis",
-    "title": "Visual Design",
-    "category": "Getting Started",
-    "fileName": "getting-started/teams/vis.md",
-    "summary": "Introduction to the Visual Design team, members, and creative direction.",
-    "icon": "Layout",
-    "color": "blue"
-  },
-  {
     "id": "comprehensive-guide",
     "title": "The Comprehensive Guide to Lumina",
     "category": "Getting Started",
@@ -784,6 +707,18 @@ export const docRegistry: DocMetadata[] = [
     ]
   },
   {
+    "id": "glossary",
+    "title": "Glossary",
+    "category": "Reference",
+    "fileName": "reference/glossary/index.md",
+    "summary": "Key terms and definitions used in the system.",
+    "lastUpdated": "2023-09-15T00:00:00.000Z",
+    "tags": [
+      "reference",
+      "definitions"
+    ]
+  },
+  {
     "id": "glossary-data-viz",
     "title": "Data & Visualization",
     "category": "Glossary",
@@ -838,18 +773,6 @@ export const docRegistry: DocMetadata[] = [
     "summary": "Standard industry terms and definitions.",
     "icon": "Info",
     "color": "slate"
-  },
-  {
-    "id": "glossary",
-    "title": "Glossary",
-    "category": "Reference",
-    "fileName": "reference/glossary.md",
-    "summary": "Key terms and definitions used in the system.",
-    "lastUpdated": "2023-09-15T00:00:00.000Z",
-    "tags": [
-      "reference",
-      "definitions"
-    ]
   },
   {
     "id": "software",

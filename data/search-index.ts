@@ -90,26 +90,6 @@ export const searchIndex = [
     "content": "## Team Overview\nThe Visual Design team at Lumina is responsible for the aesthetic identity and brand consistency across all digital and physical touchpoints. We transform complex concepts into intuitive visual narratives.\n\n## Members\n- **Alex Rivers** — Creative Director\n- **Sarah Chen** — Lead UI Designer\n- **Morgan Smith** — Senior Visual Designer\n\n## Key Guidance\n- **Design System**: Explore our [Principles](/docs/principles) and [UI Components](/docs/components).\n- **Asset Standards**: Follow the [Naming Conventions](/docs/unity-project-standards) for production files."
   },
   {
-    "id": "team-dev",
-    "title": "Development",
-    "content": "## Team Overview\nThe Development team builds the core infrastructure and interactive experiences. We value clean code, unidirectional data flow, and high-performance rendering.\n\n## Members\n- **John Developer** — Senior Engineer\n- **Li Wei** — Fullstack Developer\n- **Raj Patel** — Unity Developer\n\n## Key Guidance\n- **Web Standards**: Review our [Vue.js Standards](/docs/vue-js) and [React Standards](/docs/react-standards).\n- **Unity Engineering**: See the [C# Coding Standards](/docs/unity-coding-standards).\n- **API Implementation**: Follow the [API Guidelines](/docs/api-guidelines)."
-  },
-  {
-    "id": "team-motion",
-    "title": "Motion & Animation",
-    "content": "## Team Overview\nThe Motion team brings static designs to life. We focus on cinematic storytelling, interface micro-interactions, and high-fidelity 3D animations.\n\n## Members\n- **James Vance** — Motion Lead\n- **Elena Rodriguez** — 3D Generalist\n- **Toby Miller** — Animator\n\n## Key Guidance\n- **Software**: We primarily use [Adobe Creative Cloud](/docs/software-adobe) (After Effects) and [Unity](/docs/software-unity).\n- **Unity Animation**: Refer to our [Advanced Patterns](/docs/unity-advanced-patterns) for optimization techniques."
-  },
-  {
-    "id": "team-ux",
-    "title": "User Experience",
-    "content": "## Team Overview\nThe UX team ensures that our products are usable, accessible, and delightful. We conduct research, build prototypes, and define the user journey from discovery to completion.\n\n## Members\n- **Sasha Ivanov** — UX Lead\n- **Chloe Baker** — UX Researcher\n- **Daniel Kim** — Interaction Designer\n\n## Key Guidance\n- **Process**: Our workflow is documented in the [Project Lifecycle](/docs/glossary-lifecycle).\n- **Prototyping**: We primarily use [Figma](/docs/software-figma) for wireframing and interactive mocks."
-  },
-  {
-    "id": "team-vis",
-    "title": "Visual Design",
-    "content": "## Team Overview\nThe Visual Design team at Lumina is responsible for the aesthetic identity and brand consistency across all digital and physical touchpoints. We transform complex concepts into intuitive visual narratives.\n\n## Members\n- **Alex Rivers** — Creative Director\n- **Sarah Chen** — Lead UI Designer\n- **Morgan Smith** — Senior Visual Designer\n\n## Key Guidance\n- **Design System**: Explore our [Principles](/docs/principles) and [UI Components](/docs/components).\n- **Asset Standards**: Follow the [Naming Conventions](/docs/unity-project-standards) for production files."
-  },
-  {
     "id": "comprehensive-guide",
     "title": "The Comprehensive Guide to Lumina",
     "content": "## 1. Introduction to Orchestration\nWelcome to the most detailed guide in the Lumina ecosystem. This document is designed to test every facet of our rendering engine, from the high-contrast typography in dark mode to the granular tracking of the Table of Contents.\n\nIn this section, we explore how documentation is no longer a static asset but a dynamic data structure. When we talk about **Architecture**, we aren't just discussing servers; we are discussing the flow of information across the **Frontend** and **Backend**.\n\n### 1.1 The Core Philosophy\nOur philosophy is built on three pillars: Interconnectivity, Discoverability, and Performance. By using an **Auto-Linker**, we remove the manual burden of cross-referencing.\n\n### 1.2 Prerequisites for Advanced Users\nBefore diving into the complex **Deployment** strategies discussed in Section 4, ensure you have a firm grasp on the **Installation** basics.\n\n## 2. Architecture Deep Dive\nThe Lumina engine relies on a modular architecture that separates concerns between content parsing and UI rendering.\n\n### 2.1 The Parsing Pipeline\nThe pipeline begins by fetching raw Markdown from the edge. We use a custom regular expression engine to identify metadata and section boundaries.\n\n#### 2.1.1 Frontmatter Extraction\nFrontmatter is the \"brain\" of the document. It dictates the **Security** protocols and tags used for discovery.\n\n#### 2.1.2 Section Partitioning\nEach `##` header generates a new scrollable section. This is critical for the **Reading Progress Bar** accuracy.\n\n### 2.2 Data Consistency Patterns\nMaintaining a single source of truth is vital. We utilize unidirectional **Data Flow** to ensure that when a title changes in the registry, it propagates everywhere.\n\n## 3. Interconnectivity & Auto-linking\nThe \"Wikipedia-style\" links are what make Lumina unique. \n\n### 3.1 Regular Expression Logic\nThe linker scans text for terms found in the **Glossary**. It avoids recursive loops by checking the current document ID against the target ID.\n\n### 3.2 Performance Optimization\nScanning a 10,000-word document for links can be expensive. We use memoization and deferred execution to keep the **Vue.js** and **React** components responsive.\n\n#### 3.2.1 Text Splitting Strategies\nBy splitting text into parts based on a generated pattern, we can inject `<Link>` components without re-rendering the entire paragraph.\n\n## 4. Deployment Workflows\nMoving documentation from local dev to production should be seamless.\n\n### 4.1 CI/CD Pipelines\nOur GitHub Actions workflow automatically triggers a rebuild of the **Search Index** every time a PR is merged.\n\n### 4.2 Environment Parity\nIt is essential that the **Cloud Infrastructure** mirrors the local environment to avoid \"it works on my machine\" syndromes.\n\n#### 4.2.1 Terraform Modules\nWe provide pre-built Terraform modules for AWS and Azure.\n\n#### 4.2.2 Containerization\nDockerizing the documentation site allows for offline access in restricted environments, effectively a **Mobile Development** approach for desktop browsers.\n\n## 5. Security & Governance\nAs your documentation grows, so does the need for strict controls.\n\n### 5.1 Authentication Protocols\nWe support OAuth2 and JWT. Every edit made in the **DocEditor** is attributed to a verified user.\n\n### 5.2 Permission Scoping\nNot all docs should be public. Some are restricted to the **Core Concepts** team.\n\n## 6. Advanced Styling & Focus Mode\nReading long docs like this one can be tiring. This is why we introduced **Focus Mode**.\n\n### 6.1 Typography Standards\nWe follow the **Design System** principles: Clarity, Efficiency, and Consistency.\n\n### 6.2 Visual Hierarchy\nUsing H2, H3, and H4 headers allows for a clear mental map of the content. Note how the **Table of Contents** on the right handles this deep nesting.\n\n## 7. Conclusion & Next Steps\nYou have reached the end of this comprehensive guide. Your **Reading Progress Bar** should now be at 100%.\n\nFrom here, we recommend exploring:\n- **API Guidelines** for technical integration.\n- **Testing Frameworks** to ensure document integrity.\n- **Analytics Integration** to track which sections users find most useful.\n\nThank you for building with Lumina."
@@ -140,6 +120,11 @@ export const searchIndex = [
     "content": "## About\nGlossary and other reference materials."
   },
   {
+    "id": "glossary",
+    "title": "Glossary",
+    "content": "## Key Terms\n**Architecture**: The fundamental structure of the system.\n**Data Flow**: The movement of information between modules.\n**Frontend**: The client-side application (Vue.js or React).\n**Backend**: Server-side logic and databases."
+  },
+  {
     "id": "glossary-data-viz",
     "title": "Data & Visualization",
     "content": "Modern digital experiences rely on how data is fetched and how pixels are drawn on the screen.\n\n## Data Set Types\n\n### Live Data\nData is fetched as often as the source refreshes. The viewer automatically updates this information without user interaction.\n\n### Semi-Live Data\nData is fetched upon accessing the viewer. The viewer may allow manual refreshes, but this requires the user to trigger the update.\n\n### Static / Historical Data\nInformation is fed into the viewer during production and never refreshed from the source. To update this, the viewer needs to be re-issued with a new data package.\n\n### Non-Numerical Data\nData represented in complex formats such as 3D models, technical drawings, or video assets rather than standard strings or numbers.\n\n## Rendering Technologies\n\n### Real Time\nFrames are rendered on demand as the application is running (e.g., Unity, WebGL). This allows for dynamic interaction and perspective changes.\n\n### Pre-Rendered\nFrames are rendered ahead of time for playback in the future. This provides the highest possible visual fidelity but zero dynamic interaction with the camera or scene (e.g., standard Video)."
@@ -158,11 +143,6 @@ export const searchIndex = [
     "id": "glossary-terminology",
     "title": "General Terminology",
     "content": "## Overview\nThis section contains standard industry terminology used across the Lumina ecosystem. \n\n*New terms are added regularly as our processes evolve.*"
-  },
-  {
-    "id": "glossary",
-    "title": "Glossary",
-    "content": "## Key Terms\n**Architecture**: The fundamental structure of the system.\n**Data Flow**: The movement of information between modules.\n**Frontend**: The client-side application (Vue.js or React).\n**Backend**: Server-side logic and databases."
   },
   {
     "id": "software",
