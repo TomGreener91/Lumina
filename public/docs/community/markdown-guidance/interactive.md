@@ -9,6 +9,7 @@ id: markdown-showcase-interactive
 category: Markdown Showcase
 icon: Zap
 ---
+
 ## Block Callouts (Admonitions)
 Use block callouts for highlighting important information. We support five distinct types.
 
@@ -95,3 +96,6 @@ gantt
     Mermaid Support    :2023-11-15, 15d
     Tabbed Content     :12d
 ```
+
+
+![Screenshot 2025-12-02 163624.png](/images/uploads/Screenshot_2025-12-02_163624.png)
