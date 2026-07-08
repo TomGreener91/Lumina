@@ -1,20 +1,46 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Lumina
 
-# Run and deploy your AI Studio app
+Lumina is a modern documentation platform built with React, Vite, and TypeScript, designed to make technical documentation easy to create, manage, and consume.
 
-This contains everything you need to run your app locally.
+## Key Features
 
-View your app in AI Studio: https://ai.studio/apps/e89987c0-8044-46a9-a26f-fa3ee399b984
+- **Markdown-first**: Write documentation using Markdown.
+- **Built-in components**: Supports custom components to enhance your documentation.
+- **Diagramming Support**: Includes Mermaid.js integration for creating technical diagrams.
+- **Fast & Modern**: Built on Vite and React for a high-performance experience.
 
-## Run Locally
+## Getting Started
 
-**Prerequisites:**  Node.js
+### Prerequisites
 
+- Node.js (v20+ recommended)
+- npm
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+### Installation
+
+1. Navigate to the project directory.
+2. Install dependencies:
+
+```bash
+npm install
+```
+
+### Running Locally
+
+To start the development server:
+
+```bash
+npm run dev
+```
+
+The application will be available at the URL provided in your terminal (usually `http://localhost:5173`).
+
+## Building for Production
+
+To build the project for production:
+
+```bash
+npm run build
+```
+
+The build artifacts will be generated in the `dist` directory.

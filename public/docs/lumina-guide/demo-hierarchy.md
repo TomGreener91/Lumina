@@ -1,7 +1,7 @@
 ---
 title: Hierarchy Feature Demo
 id: demo-hierarchy
-category: Getting Started
+category: Lumina Guide
 summary: Demonstration of nested H2, H3, and H4 headers and their TOC integration.
 icon: List
 tags: [demo, features, structure]

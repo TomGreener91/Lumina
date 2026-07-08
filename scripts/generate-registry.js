@@ -37,47 +37,41 @@ function scanDirectory(dir, parentPath = '') {
             // Recursive scan
             const { nav, reg, searchIndex } = scanDirectory(fullPath, relativePath);
             
-            // Check for index.md to get folder metadata
-            const indexPath = path.join(fullPath, 'index.md');
+            // Check for folder.md to get folder metadata
+            const indexPath = path.join(fullPath, 'folder.md');
             let folderMeta = { title: item.name, icon: 'Folder' };
             
             if (fs.existsSync(indexPath)) {
                 const fileContent = fs.readFileSync(indexPath, 'utf-8');
-                const { data, content } = matter(fileContent);
+                const { data } = matter(fileContent);
                 folderMeta = { ...folderMeta, ...data };
-                
-                const id = data.id || item.name;
-
-                // Add index page to registry if it has an ID
-                if (data.id || data.title) {
-                    registryItems.push({
-                        id: id,
-                        title: data.title || item.name,
-                        category: 'Root',
-                        fileName: path.join(relativePath, 'index.md'),
-                        ...data
-                    });
-
-                    searchIndexItems.push({
-                        id: id,
-                        title: data.title || item.name,
-                        content: content.trim().substring(0, 10000) // Limit content size
-                    });
-                }
             }
 
             registryItems.push(...reg);
             searchIndexItems.push(...searchIndex);
 
+            // Determine the path by linking to the first child's path (recursive)
+            const findFirstPath = (items) => {
+                for (const item of items) {
+                    if (!item.children) return item.path;
+                    const childPath = findFirstPath(item.children);
+                    if (childPath) return childPath;
+                }
+                return null;
+            };
+            
+            let folderPath = findFirstPath(nav);
+
             navItems.push({
                 title: folderMeta.title,
-                path: folderMeta.id || item.name,
+                path: folderPath,
                 icon: folderMeta.icon,
                 color: folderMeta.color,
+                order: folderMeta.order,
                 children: nav
             });
 
-        } else if (item.name.endsWith('.md') && item.name !== 'index.md') {
+        } else if (item.name.endsWith('.md') && item.name !== 'folder.md') {
             const fileContent = fs.readFileSync(fullPath, 'utf-8').trim();
             const { data, content } = matter(fileContent);
             
@@ -101,10 +95,26 @@ function scanDirectory(dir, parentPath = '') {
                 title: data.title || id,
                 path: id,
                 icon: data.icon,
-                color: data.color
+                color: data.color,
+                order: data.order
             });
         }
     }
+
+    // Sort nav items based on 'order' field, falling back to directories first, then alphabetical
+    navItems.sort((a, b) => {
+        const orderA = a.order !== undefined ? a.order : 9999;
+        const orderB = b.order !== undefined ? b.order : 9999;
+        if (orderA !== orderB) return orderA - orderB;
+        
+        const isDirA = a.children !== undefined;
+        const isDirB = b.children !== undefined;
+        if (isDirA && !isDirB) return -1;
+        if (!isDirA && isDirB) return 1;
+
+        return (a.title || '').localeCompare(b.title || '');
+    });
+
     return { nav: navItems, reg: registryItems, searchIndex: searchIndexItems };
 }
 

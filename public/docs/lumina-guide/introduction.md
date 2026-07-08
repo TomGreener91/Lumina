@@ -1,7 +1,7 @@
 ---
 title: Introduction
 id: introduction
-category: Getting Started
+category: Lumina Guide
 summary: 'Welcome to Lumina, the next-generation documentation platform.'
 pinned: true
 lastUpdated: '2023-10-25'

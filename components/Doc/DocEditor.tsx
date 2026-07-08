@@ -343,6 +343,13 @@ export const DocEditor = () => {
   const [commitMessage, setCommitMessage] = useState('');
   const [saveError, setSaveError] = useState('');
   
+  const [frontmatterStr, setFrontmatterStr] = useState('');
+  const [showSettingsModal, setShowSettingsModal] = useState(false);
+  const [metaTitle, setMetaTitle] = useState('');
+  const [metaSummary, setMetaSummary] = useState('');
+  const [metaTags, setMetaTags] = useState('');
+  const [metaOrder, setMetaOrder] = useState('');
+  
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
@@ -350,10 +357,25 @@ export const DocEditor = () => {
       DocService.getDoc(docId).then((data) => {
         if (data) {
           setDoc(data);
-          setMarkdownContent(data.rawContent || data.content);
+          
+          const raw = data.rawContent || data.content;
+          const fmMatch = raw.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
+          if (fmMatch) {
+            setFrontmatterStr(fmMatch[0] + '\n');
+            setMarkdownContent(raw.substring(fmMatch[0].length).trimStart());
+          } else {
+            setFrontmatterStr('');
+            setMarkdownContent(raw);
+          }
+          
           setIsPinned(!!data.pinned);
           setSelectedIcon(data.icon || '');
           setSelectedColor(data.color || 'slate');
+          
+          setMetaTitle(data.title || '');
+          setMetaSummary(data.summary || '');
+          setMetaTags(data.tags ? data.tags.join(', ') : '');
+          setMetaOrder(data.order ? data.order.toString() : '');
         }
         setIsLoading(false);
       });
@@ -365,12 +387,58 @@ export const DocEditor = () => {
     setStagedAssets(prev => [...prev, { file, safeName }]);
   };
 
+  const handleSaveSettings = () => {
+      let fm = frontmatterStr || '---\ntitle: New Document\n---\n';
+      
+      const replaceOrInsert = (content: string, key: string, value: string) => {
+          const regex = new RegExp(`^${key}:.*$`, 'm');
+          if (content.match(regex)) {
+              return content.replace(regex, `${key}: ${value}`);
+          } else {
+              return content.replace(/^(---[\\s\\S]+?)(---)/, `$1${key}: ${value}\n$2`);
+          }
+      };
+
+      if (metaTitle) fm = replaceOrInsert(fm, 'title', `"${metaTitle.replace(/"/g, '\\"')}"`);
+      if (metaSummary) fm = replaceOrInsert(fm, 'summary', `"${metaSummary.replace(/"/g, '\\"')}"`);
+      if (selectedIcon) fm = replaceOrInsert(fm, 'icon', selectedIcon);
+      if (selectedColor) fm = replaceOrInsert(fm, 'color', selectedColor);
+      if (metaOrder) fm = replaceOrInsert(fm, 'order', metaOrder);
+      
+      if (metaTags) {
+          const tagsArray = metaTags.split(',').map(t => t.trim()).filter(Boolean);
+          if (tagsArray.length > 0) {
+              fm = replaceOrInsert(fm, 'tags', `\n  - ` + tagsArray.join('\n  - '));
+          }
+      }
+
+      setFrontmatterStr(fm);
+      setShowSettingsModal(false);
+  };
+
   const handleSave = async () => {
     if (!doc) return;
     setIsSaving(true);
     setSaveError('');
     
     try {
+      const today = new Date().toISOString().split('T')[0];
+
+      const replaceOrInsert = (content: string, key: string, value: string) => {
+          const regex = new RegExp(`^${key}:.*$`, 'm');
+          if (content.match(regex)) {
+              return content.replace(regex, `${key}: ${value}`);
+          } else {
+              return content.replace(/^(---[\\s\\S]+?)(---)/, `$1${key}: ${value}\n$2`);
+          }
+      };
+
+      let finalFm = frontmatterStr || '---\ntitle: New Document\n---\n';
+      finalFm = replaceOrInsert(finalFm, 'lastUpdated', `'${today}'`);
+      setFrontmatterStr(finalFm);
+      
+      const finalContent = finalFm + markdownContent;
+
       // Read all staged assets as base64
       const assetsData = await Promise.all(stagedAssets.map(async (asset) => {
         return new Promise<{name: string, content: string}>((resolve) => {
@@ -383,7 +451,7 @@ export const DocEditor = () => {
         });
       }));
 
-      await DocService.submitChangeRequest(doc.id, markdownContent, commitMessage || `Update ${doc.title}`, isPinned, selectedIcon, selectedColor, assetsData, authorName, commitMessage);
+      await DocService.submitChangeRequest(doc.id, finalContent, commitMessage || `Update ${doc.title}`, isPinned, selectedIcon, selectedColor, assetsData, authorName, commitMessage);
       setIsSaving(false);
       setSaveSuccess(true);
       setTimeout(() => navigate(`/docs/${doc.id}`), 2000);
@@ -406,16 +474,9 @@ export const DocEditor = () => {
   };
 
   const renderPreview = () => {
-    // We strip out frontmatter for the preview so it doesn't show up in the rendered content
-    const fmMatch = markdownContent.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
-    let contentToRender = markdownContent;
-    if (fmMatch) {
-      contentToRender = markdownContent.substring(fmMatch[0].length).trimStart();
-    }
-    
     return (
       <MarkdownRenderer 
-        content={contentToRender} 
+        content={markdownContent} 
         currentDocId={doc.id} 
         stagedAssets={stagedAssets} 
       />
@@ -429,7 +490,7 @@ export const DocEditor = () => {
     <div className="flex flex-col h-screen bg-white dark:bg-slate-950">
       {/* Wizard Modals */}
       {activeWizard && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
            <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl w-full max-w-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
              <div className="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center bg-slate-50 dark:bg-slate-950/30">
                <div className="flex items-center gap-2">
@@ -459,7 +520,7 @@ export const DocEditor = () => {
 
       {/* Save Modal */}
       {showSaveModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
            <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl w-full max-w-lg border border-slate-200 dark:border-slate-800 overflow-hidden">
              <div className="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center bg-slate-50 dark:bg-slate-950/30">
                <div className="flex items-center gap-2">
@@ -498,6 +559,79 @@ export const DocEditor = () => {
         </div>
       )}
 
+      {/* Settings Modal */}
+      {showSettingsModal && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
+           <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl w-full max-w-2xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col max-h-[90vh]">
+             <div className="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center bg-slate-50 dark:bg-slate-950/30 shrink-0">
+               <div className="flex items-center gap-2">
+                 <Settings className="w-5 h-5 text-brand-600" />
+                 <h3 className="font-bold text-slate-800 dark:text-white">Page Settings</h3>
+               </div>
+               <button onClick={() => setShowSettingsModal(false)} className="text-slate-400 hover:text-slate-600"><X className="w-5 h-5" /></button>
+             </div>
+             
+             <div className="p-6 overflow-y-auto space-y-5 flex-1">
+                <div className="grid grid-cols-2 gap-5">
+                    <div className="col-span-2">
+                      <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1.5">Title</label>
+                      <input type="text" value={metaTitle} onChange={e => setMetaTitle(e.target.value)} className="w-full px-3 py-2 text-sm border rounded-lg dark:bg-slate-900 dark:border-slate-700 dark:text-white outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500" />
+                    </div>
+                    
+                    <div className="col-span-2">
+                      <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1.5">Summary</label>
+                      <textarea value={metaSummary} onChange={e => setMetaSummary(e.target.value)} rows={2} className="w-full px-3 py-2 text-sm border rounded-lg dark:bg-slate-900 dark:border-slate-700 dark:text-white outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 resize-none" />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1.5">Icon</label>
+                      <select value={selectedIcon} onChange={e => setSelectedIcon(e.target.value)} className="w-full px-3 py-2 text-sm border rounded-lg dark:bg-slate-900 dark:border-slate-700 dark:text-white outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500">
+                        <option value="">Select Icon...</option>
+                        {iconNames.map(name => <option key={name} value={name}>{name}</option>)}
+                      </select>
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1.5">Color</label>
+                      <select value={selectedColor} onChange={e => setSelectedColor(e.target.value)} className="w-full px-3 py-2 text-sm border rounded-lg dark:bg-slate-900 dark:border-slate-700 dark:text-white outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 capitalize">
+                        <option value="">Select Color...</option>
+                        {colorNames.map(name => <option key={name} value={name}>{name}</option>)}
+                      </select>
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1.5">Sort Order</label>
+                      <input type="number" value={metaOrder} onChange={e => setMetaOrder(e.target.value)} placeholder="e.g. 1" className="w-full px-3 py-2 text-sm border rounded-lg dark:bg-slate-900 dark:border-slate-700 dark:text-white outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500" />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1.5">Tags (Comma separated)</label>
+                      <input type="text" value={metaTags} onChange={e => setMetaTags(e.target.value)} placeholder="guide, react, ui" className="w-full px-3 py-2 text-sm border rounded-lg dark:bg-slate-900 dark:border-slate-700 dark:text-white outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500" />
+                    </div>
+
+                    <div className="col-span-2 flex items-center justify-between p-4 bg-slate-50 dark:bg-slate-800/50 rounded-lg border border-slate-100 dark:border-slate-800">
+                      <div>
+                        <h4 className="text-sm font-bold text-slate-800 dark:text-white flex items-center gap-2">
+                          <Pin className="w-4 h-4 text-brand-500" /> Pin this page
+                        </h4>
+                        <p className="text-xs text-slate-500 mt-1">Pinned pages appear in the quick access section of the sidebar.</p>
+                      </div>
+                      <label className="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" checked={isPinned} onChange={() => setIsPinned(!isPinned)} className="sr-only peer" />
+                        <div className="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-slate-600 peer-checked:bg-brand-500"></div>
+                      </label>
+                    </div>
+                </div>
+             </div>
+             
+             <div className="px-6 py-4 border-t dark:border-slate-800 bg-slate-50 dark:bg-slate-950/30 flex justify-end gap-3 shrink-0">
+                <button onClick={() => setShowSettingsModal(false)} className="px-4 py-2 text-sm text-slate-500 font-medium">Cancel</button>
+                <button onClick={handleSaveSettings} className="px-6 py-2 text-sm font-bold bg-brand-600 text-white rounded-lg shadow-md hover:bg-brand-700">Save Settings</button>
+             </div>
+           </div>
+        </div>
+      )}
+
       <header className="flex items-center justify-between px-6 py-3 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 z-30 relative">
         <div className="flex items-center gap-4">
           <button onClick={() => navigate(-1)} className="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full text-slate-500"><ArrowLeft className="w-5 h-5" /></button>
@@ -506,8 +640,8 @@ export const DocEditor = () => {
           </h1>
         </div>
         <div className="flex items-center gap-2">
-          <button onClick={() => setIsPinned(!isPinned)} className={`p-2 rounded-md transition-colors border ${isPinned ? 'bg-amber-50 border-amber-200 text-amber-600' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-400'}`} title="Pin this page">
-            <Pin className={`w-4 h-4 ${isPinned ? 'fill-current' : ''}`} />
+          <button onClick={() => setShowSettingsModal(true)} className="flex items-center gap-2 px-3 py-1.5 text-sm font-medium rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors mr-2">
+            <Settings className="w-4 h-4" /> Settings
           </button>
           <div className="bg-slate-100 dark:bg-slate-800 p-1 rounded-lg flex text-sm font-medium text-slate-600 dark:text-slate-400 mr-2">
             <button onClick={() => setShowPreview(false)} className={`px-3 py-1.5 rounded-md flex items-center gap-2 transition-all ${!showPreview ? 'bg-white dark:bg-slate-700 shadow-sm text-brand-600 dark:text-brand-400' : 'hover:text-slate-900 dark:hover:text-white'}`}><FileText className="w-4 h-4" /> Write</button>

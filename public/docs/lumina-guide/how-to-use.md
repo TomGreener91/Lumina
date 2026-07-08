@@ -2,9 +2,10 @@
 ---
 title: How to Use
 id: how-to-use
-category: Getting Started
+category: Lumina Guide
 summary: A quick guide on how to navigate and utilize the Lumina documentation platform.
 icon: HelpCircle
+order: 1
 color: blue
 tags: ["guide", "help", "navigation"]
 ---

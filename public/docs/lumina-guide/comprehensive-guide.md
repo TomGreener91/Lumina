@@ -1,7 +1,7 @@
 ---
 title: The Comprehensive Guide to Lumina
 id: comprehensive-guide
-category: Getting Started
+category: Lumina Guide
 summary: >-
   An exhaustive resource covering everything from basic setup to advanced system
   orchestration.

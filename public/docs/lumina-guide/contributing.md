@@ -1,7 +1,7 @@
 ---
 title: Contributing
 id: contributing
-category: Community
+category: Lumina Guide
 summary: 'How to manage, add, and organize documentation within Lumina.'
 icon: GitPullRequest
 color: cyan

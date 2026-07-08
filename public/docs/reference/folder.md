@@ -8,5 +8,4 @@ color: amber
 tags:
   - reference
 ---
-## About
-Glossary and other reference materials.
+

@@ -1,7 +1,7 @@
 ---
 title: Installation
 id: installation
-category: Getting Started
+category: Lumina Guide
 summary: Prerequisites and quick setup guide.
 lastUpdated: '2023-11-01'
 tags:

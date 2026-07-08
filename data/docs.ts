@@ -3,15 +3,23 @@ import { DocMetadata, NavItem } from '../types';
 
 export const navigationTree: NavItem[] = [
   {
-    "title": "Community",
-    "path": "community",
-    "icon": "Globe",
-    "color": "cyan",
+    "title": "Lumina Guide",
+    "path": "how-to-use",
+    "icon": "BookOpen",
+    "color": "blue",
+    "order": 1,
     "children": [
       {
-        "title": "markdown-guidance",
-        "path": "markdown-guidance",
-        "icon": "Folder",
+        "title": "How to Use",
+        "path": "how-to-use",
+        "icon": "HelpCircle",
+        "color": "blue",
+        "order": 1
+      },
+      {
+        "title": "Markdown Guidance",
+        "path": "markdown-showcase-interactive",
+        "icon": "FileText",
         "children": [
           {
             "title": "Interactive Features",
@@ -37,16 +45,64 @@ export const navigationTree: NavItem[] = [
         ]
       },
       {
+        "title": "Onboarding",
+        "path": "team-dev",
+        "icon": "Users",
+        "children": [
+          {
+            "title": "Development",
+            "path": "team-dev",
+            "icon": "Code",
+            "color": "emerald"
+          },
+          {
+            "title": "Motion & Animation",
+            "path": "team-motion",
+            "icon": "Zap",
+            "color": "purple"
+          },
+          {
+            "title": "User Experience",
+            "path": "team-ux",
+            "icon": "Users",
+            "color": "cyan"
+          },
+          {
+            "title": "Visual Design",
+            "path": "team-vis",
+            "icon": "Layout",
+            "color": "blue"
+          }
+        ]
+      },
+      {
         "title": "Contributing",
         "path": "contributing",
         "icon": "GitPullRequest",
         "color": "cyan"
+      },
+      {
+        "title": "Hierarchy Feature Demo",
+        "path": "demo-hierarchy",
+        "icon": "List"
+      },
+      {
+        "title": "Installation",
+        "path": "installation"
+      },
+      {
+        "title": "Introduction",
+        "path": "introduction"
+      },
+      {
+        "title": "The Comprehensive Guide to Lumina",
+        "path": "comprehensive-guide"
       }
     ]
   },
   {
     "title": "Core Concepts",
-    "path": "core-concepts",
+    "path": "analytics",
     "icon": "Layers",
     "color": "purple",
     "children": [
@@ -83,238 +139,27 @@ export const navigationTree: NavItem[] = [
     ]
   },
   {
-    "title": "Getting Started",
-    "path": "getting-started",
-    "icon": "Terminal",
-    "color": "blue",
-    "children": [
-      {
-        "title": "onboarding",
-        "path": "onboarding",
-        "icon": "Folder",
-        "children": [
-          {
-            "title": "Development",
-            "path": "team-dev",
-            "icon": "Code",
-            "color": "emerald"
-          },
-          {
-            "title": "Motion & Animation",
-            "path": "team-motion",
-            "icon": "Zap",
-            "color": "purple"
-          },
-          {
-            "title": "User Experience",
-            "path": "team-ux",
-            "icon": "Users",
-            "color": "cyan"
-          },
-          {
-            "title": "Visual Design",
-            "path": "team-vis",
-            "icon": "Layout",
-            "color": "blue"
-          }
-        ]
-      },
-      {
-        "title": "The Comprehensive Guide to Lumina",
-        "path": "comprehensive-guide"
-      },
-      {
-        "title": "Hierarchy Feature Demo",
-        "path": "demo-hierarchy",
-        "icon": "List"
-      },
-      {
-        "title": "How to Use",
-        "path": "how-to-use",
-        "icon": "HelpCircle",
-        "color": "blue"
-      },
-      {
-        "title": "Installation",
-        "path": "installation"
-      },
-      {
-        "title": "Introduction",
-        "path": "introduction"
-      }
-    ]
-  },
-  {
-    "title": "Reference",
-    "path": "reference",
-    "icon": "BookOpen",
-    "color": "amber",
-    "children": [
-      {
-        "title": "Glossary",
-        "path": "glossary",
-        "icon": "Folder",
-        "children": [
-          {
-            "title": "Data & Visualization",
-            "path": "glossary-data-viz",
-            "icon": "Database",
-            "color": "purple"
-          },
-          {
-            "title": "Project Lifecycle",
-            "path": "glossary-lifecycle",
-            "icon": "Activity",
-            "color": "emerald"
-          },
-          {
-            "title": "Platforms & Components",
-            "path": "glossary-platforms",
-            "icon": "Layout",
-            "color": "blue"
-          },
-          {
-            "title": "General Terminology",
-            "path": "glossary-terminology",
-            "icon": "Info",
-            "color": "slate"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "title": "Software",
-    "path": "software",
-    "icon": "Cpu",
-    "color": "indigo",
-    "children": [
-      {
-        "title": "3d",
-        "path": "3d",
-        "icon": "Folder",
-        "children": [
-          {
-            "title": "3DS Max",
-            "path": "software-3dsmax",
-            "icon": "Box",
-            "color": "blue"
-          },
-          {
-            "title": "Blender",
-            "path": "software-blender",
-            "icon": "Zap",
-            "color": "amber"
-          }
-        ]
-      },
-      {
-        "title": "creative",
-        "path": "creative",
-        "icon": "Folder",
-        "children": [
-          {
-            "title": "Adobe Creative Cloud",
-            "path": "software-adobe",
-            "icon": "Image",
-            "color": "rose"
-          },
-          {
-            "title": "Figma",
-            "path": "software-figma",
-            "icon": "Grid",
-            "color": "purple"
-          }
-        ]
-      },
-      {
-        "title": "engines",
-        "path": "engines",
-        "icon": "Folder",
-        "children": [
-          {
-            "title": "Unity Development",
-            "path": "unity-development",
-            "icon": "Gamepad2",
-            "color": "teal",
-            "children": [
-              {
-                "title": "Advanced Patterns",
-                "path": "unity-advanced-patterns",
-                "icon": "Zap",
-                "color": "teal"
-              },
-              {
-                "title": "C# Coding Standards",
-                "path": "unity-coding-standards",
-                "icon": "Code",
-                "color": "teal"
-              },
-              {
-                "title": "Project Organization",
-                "path": "unity-folder-structure",
-                "icon": "Folder",
-                "color": "teal"
-              },
-              {
-                "title": "Asset Standards",
-                "path": "unity-project-standards",
-                "icon": "LayoutGrid",
-                "color": "teal"
-              }
-            ]
-          },
-          {
-            "title": "Unreal Engine",
-            "path": "software-unreal",
-            "icon": "Rocket",
-            "color": "slate"
-          }
-        ]
-      },
-      {
-        "title": "pipeline",
-        "path": "pipeline",
-        "icon": "Folder",
-        "children": [
-          {
-            "title": "Deadline",
-            "path": "software-deadline",
-            "icon": "Timer",
-            "color": "emerald"
-          },
-          {
-            "title": "VS Code",
-            "path": "software-vscode",
-            "icon": "FileCode",
-            "color": "blue"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "title": "Engineering Standards",
-    "path": "standards",
+    "path": "buttons",
     "icon": "ShieldCheck",
     "color": "emerald",
     "children": [
       {
         "title": "360 Viewer",
-        "path": "360-viewer",
+        "path": null,
         "icon": "Globe",
         "color": "cyan",
         "children": []
       },
       {
         "title": "Design System",
-        "path": "design-system",
+        "path": "buttons",
         "icon": "Puzzle",
         "color": "rose",
         "children": [
           {
             "title": "UI Components",
-            "path": "components",
+            "path": "buttons",
             "icon": "Box",
             "color": "indigo",
             "children": [
@@ -342,7 +187,7 @@ export const navigationTree: NavItem[] = [
       },
       {
         "title": "Frontend Standards",
-        "path": "frontend",
+        "path": "react-standards",
         "icon": "Layout",
         "color": "indigo",
         "children": [
@@ -382,99 +227,159 @@ export const navigationTree: NavItem[] = [
         "icon": "Zap"
       }
     ]
+  },
+  {
+    "title": "Reference",
+    "path": "glossary-data-viz",
+    "icon": "BookOpen",
+    "color": "amber",
+    "children": [
+      {
+        "title": "Glossary",
+        "path": "glossary-data-viz",
+        "icon": "Folder",
+        "children": [
+          {
+            "title": "Data & Visualization",
+            "path": "glossary-data-viz",
+            "icon": "Database",
+            "color": "purple"
+          },
+          {
+            "title": "General Terminology",
+            "path": "glossary-terminology",
+            "icon": "Info",
+            "color": "slate"
+          },
+          {
+            "title": "Platforms & Components",
+            "path": "glossary-platforms",
+            "icon": "Layout",
+            "color": "blue"
+          },
+          {
+            "title": "Project Lifecycle",
+            "path": "glossary-lifecycle",
+            "icon": "Activity",
+            "color": "emerald"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Software",
+    "path": "software-3dsmax",
+    "icon": "Cpu",
+    "color": "indigo",
+    "children": [
+      {
+        "title": "3d",
+        "path": "software-3dsmax",
+        "icon": "Folder",
+        "children": [
+          {
+            "title": "3DS Max",
+            "path": "software-3dsmax",
+            "icon": "Box",
+            "color": "blue"
+          },
+          {
+            "title": "Blender",
+            "path": "software-blender",
+            "icon": "Zap",
+            "color": "amber"
+          }
+        ]
+      },
+      {
+        "title": "creative",
+        "path": "software-adobe",
+        "icon": "Folder",
+        "children": [
+          {
+            "title": "Adobe Creative Cloud",
+            "path": "software-adobe",
+            "icon": "Image",
+            "color": "rose"
+          },
+          {
+            "title": "Figma",
+            "path": "software-figma",
+            "icon": "Grid",
+            "color": "purple"
+          }
+        ]
+      },
+      {
+        "title": "engines",
+        "path": "unity-advanced-patterns",
+        "icon": "Folder",
+        "children": [
+          {
+            "title": "Unity Development",
+            "path": "unity-advanced-patterns",
+            "icon": "Gamepad2",
+            "color": "teal",
+            "children": [
+              {
+                "title": "Advanced Patterns",
+                "path": "unity-advanced-patterns",
+                "icon": "Zap",
+                "color": "teal"
+              },
+              {
+                "title": "Asset Standards",
+                "path": "unity-project-standards",
+                "icon": "LayoutGrid",
+                "color": "teal"
+              },
+              {
+                "title": "C# Coding Standards",
+                "path": "unity-coding-standards",
+                "icon": "Code",
+                "color": "teal"
+              },
+              {
+                "title": "Project Organization",
+                "path": "unity-folder-structure",
+                "icon": "Folder",
+                "color": "teal"
+              }
+            ]
+          },
+          {
+            "title": "Unreal Engine",
+            "path": "software-unreal",
+            "icon": "Rocket",
+            "color": "slate"
+          }
+        ]
+      },
+      {
+        "title": "pipeline",
+        "path": "software-deadline",
+        "icon": "Folder",
+        "children": [
+          {
+            "title": "Deadline",
+            "path": "software-deadline",
+            "icon": "Timer",
+            "color": "emerald"
+          },
+          {
+            "title": "VS Code",
+            "path": "software-vscode",
+            "icon": "FileCode",
+            "color": "blue"
+          }
+        ]
+      }
+    ]
   }
 ];
 
 export const docRegistry: DocMetadata[] = [
-  {
-    "id": "community",
-    "title": "Community",
-    "category": "Root",
-    "fileName": "community\\index.md",
-    "summary": "Resources for contributors and documentation guidance.",
-    "icon": "Globe",
-    "color": "cyan"
-  },
-  {
-    "id": "markdown-showcase-interactive",
-    "title": "Interactive Features",
-    "category": "Markdown Showcase",
-    "fileName": "community\\markdown-guidance\\interactive.md",
-    "tags": [
-      "markdown",
-      "interactive"
-    ],
-    "lastUpdated": "2023-12-16",
-    "summary": "Callouts, Tabs, and Mermaid Diagrams.",
-    "icon": "Zap"
-  },
-  {
-    "id": "markdown-showcase-media",
-    "title": "Media & Visuals",
-    "category": "Markdown Showcase",
-    "fileName": "community\\markdown-guidance\\media.md",
-    "summary": "Standards for images, videos, and figures.",
-    "icon": "Image",
-    "tags": [
-      "markdown",
-      "media"
-    ],
-    "lastUpdated": "2023-12-18"
-  },
-  {
-    "id": "markdown-showcase-overview",
-    "title": "Showcase Overview",
-    "category": "Markdown Showcase",
-    "fileName": "community\\markdown-guidance\\overview.md",
-    "summary": "A guide to writing effective documentation.",
-    "icon": "FileCode",
-    "color": "blue",
-    "tags": [
-      "markdown",
-      "guide"
-    ],
-    "lastUpdated": "2023-12-15"
-  },
-  {
-    "id": "markdown-showcase-technical",
-    "title": "Technical Reference",
-    "category": "Markdown Showcase",
-    "fileName": "community\\markdown-guidance\\technical.md",
-    "summary": "Building Props Tables and specialized Code Blocks.",
-    "icon": "Code",
-    "tags": [
-      "markdown",
-      "technical"
-    ],
-    "lastUpdated": "2023-12-17"
-  },
-  {
-    "id": "contributing",
-    "title": "Contributing",
-    "category": "Community",
-    "fileName": "community\\contributing.md",
-    "summary": "How to manage, add, and organize documentation within Lumina.",
-    "icon": "GitPullRequest",
-    "color": "cyan",
-    "tags": [
-      "contribution",
-      "workflow"
-    ],
-    "lastUpdated": "2023-12-20"
-  },
-  {
-    "id": "core-concepts",
-    "title": "Core Concepts",
-    "category": "Root",
-    "fileName": "core-concepts\\index.md",
-    "summary": "Deep dive into architecture and patterns.",
-    "icon": "Layers",
-    "color": "purple",
-    "tags": [
-      "theory",
-      "architecture"
-    ]
-  },
   {
     "id": "analytics",
     "title": "Analytics Integration",
@@ -557,23 +462,63 @@ export const docRegistry: DocMetadata[] = [
     ]
   },
   {
-    "id": "getting-started",
-    "title": "Getting Started",
-    "category": "Root",
-    "fileName": "getting-started\\index.md",
-    "summary": "Initial setup and philosophy of Lumina.",
-    "icon": "Terminal",
+    "id": "markdown-showcase-interactive",
+    "title": "Interactive Features",
+    "category": "Markdown Showcase",
+    "fileName": "lumina-guide\\markdown-guidance\\interactive.md",
+    "tags": [
+      "markdown",
+      "interactive"
+    ],
+    "lastUpdated": "2023-12-16",
+    "summary": "Callouts, Tabs, and Mermaid Diagrams.",
+    "icon": "Zap"
+  },
+  {
+    "id": "markdown-showcase-media",
+    "title": "Media & Visuals",
+    "category": "Markdown Showcase",
+    "fileName": "lumina-guide\\markdown-guidance\\media.md",
+    "summary": "Standards for images, videos, and figures.",
+    "icon": "Image",
+    "tags": [
+      "markdown",
+      "media"
+    ],
+    "lastUpdated": "2023-12-18"
+  },
+  {
+    "id": "markdown-showcase-overview",
+    "title": "Showcase Overview",
+    "category": "Markdown Showcase",
+    "fileName": "lumina-guide\\markdown-guidance\\overview.md",
+    "summary": "A guide to writing effective documentation.",
+    "icon": "FileCode",
     "color": "blue",
     "tags": [
-      "guide",
-      "onboarding"
-    ]
+      "markdown",
+      "guide"
+    ],
+    "lastUpdated": "2023-12-15"
+  },
+  {
+    "id": "markdown-showcase-technical",
+    "title": "Technical Reference",
+    "category": "Markdown Showcase",
+    "fileName": "lumina-guide\\markdown-guidance\\technical.md",
+    "summary": "Building Props Tables and specialized Code Blocks.",
+    "icon": "Code",
+    "tags": [
+      "markdown",
+      "technical"
+    ],
+    "lastUpdated": "2023-12-17"
   },
   {
     "id": "team-dev",
     "title": "Development",
     "category": "Onboarding",
-    "fileName": "getting-started\\onboarding\\dev.md",
+    "fileName": "lumina-guide\\onboarding\\dev.md",
     "summary": "Overview of the engineering team, current tech stack, and coding philosophy.",
     "icon": "Code",
     "color": "emerald",
@@ -587,7 +532,7 @@ export const docRegistry: DocMetadata[] = [
     "id": "team-motion",
     "title": "Motion & Animation",
     "category": "Onboarding",
-    "fileName": "getting-started\\onboarding\\motion.md",
+    "fileName": "lumina-guide\\onboarding\\motion.md",
     "tags": [
       "motion",
       "animation",
@@ -602,7 +547,7 @@ export const docRegistry: DocMetadata[] = [
     "id": "team-ux",
     "title": "User Experience",
     "category": "Onboarding",
-    "fileName": "getting-started\\onboarding\\ux.md",
+    "fileName": "lumina-guide\\onboarding\\ux.md",
     "tags": [
       "ux",
       "research",
@@ -617,7 +562,7 @@ export const docRegistry: DocMetadata[] = [
     "id": "team-vis",
     "title": "Visual Design",
     "category": "Onboarding",
-    "fileName": "getting-started\\onboarding\\vis.md",
+    "fileName": "lumina-guide\\onboarding\\vis.md",
     "tags": [
       "design",
       "visual",
@@ -631,8 +576,8 @@ export const docRegistry: DocMetadata[] = [
   {
     "id": "comprehensive-guide",
     "title": "The Comprehensive Guide to Lumina",
-    "category": "Getting Started",
-    "fileName": "getting-started\\comprehensive-guide.md",
+    "category": "Lumina Guide",
+    "fileName": "lumina-guide\\comprehensive-guide.md",
     "summary": "An exhaustive resource covering everything from basic setup to advanced system orchestration.",
     "pinned": true,
     "lastUpdated": "2024-05-20",
@@ -643,10 +588,24 @@ export const docRegistry: DocMetadata[] = [
     ]
   },
   {
+    "id": "contributing",
+    "title": "Contributing",
+    "category": "Lumina Guide",
+    "fileName": "lumina-guide\\contributing.md",
+    "summary": "How to manage, add, and organize documentation within Lumina.",
+    "icon": "GitPullRequest",
+    "color": "cyan",
+    "tags": [
+      "contribution",
+      "workflow"
+    ],
+    "lastUpdated": "2023-12-20"
+  },
+  {
     "id": "demo-hierarchy",
     "title": "Hierarchy Feature Demo",
-    "category": "Getting Started",
-    "fileName": "getting-started\\demo-hierarchy.md",
+    "category": "Lumina Guide",
+    "fileName": "lumina-guide\\demo-hierarchy.md",
     "summary": "Demonstration of nested H2, H3, and H4 headers and their TOC integration.",
     "icon": "List",
     "tags": [
@@ -658,10 +617,11 @@ export const docRegistry: DocMetadata[] = [
   {
     "id": "how-to-use",
     "title": "How to Use",
-    "category": "Getting Started",
-    "fileName": "getting-started\\how-to-use.md",
+    "category": "Lumina Guide",
+    "fileName": "lumina-guide\\how-to-use.md",
     "summary": "A quick guide on how to navigate and utilize the Lumina documentation platform.",
     "icon": "HelpCircle",
+    "order": 1,
     "color": "blue",
     "tags": [
       "guide",
@@ -672,8 +632,8 @@ export const docRegistry: DocMetadata[] = [
   {
     "id": "installation",
     "title": "Installation",
-    "category": "Getting Started",
-    "fileName": "getting-started\\installation.md",
+    "category": "Lumina Guide",
+    "fileName": "lumina-guide\\installation.md",
     "summary": "Prerequisites and quick setup guide.",
     "lastUpdated": "2023-11-01",
     "tags": [
@@ -684,38 +644,14 @@ export const docRegistry: DocMetadata[] = [
   {
     "id": "introduction",
     "title": "Introduction",
-    "category": "Getting Started",
-    "fileName": "getting-started\\introduction.md",
+    "category": "Lumina Guide",
+    "fileName": "lumina-guide\\introduction.md",
     "summary": "Welcome to Lumina, the next-generation documentation platform.",
     "pinned": true,
     "lastUpdated": "2023-10-25",
     "tags": [
       "onboarding",
       "philosophy"
-    ]
-  },
-  {
-    "id": "reference",
-    "title": "Reference",
-    "category": "Root",
-    "fileName": "reference\\index.md",
-    "summary": "Glossary and reference materials.",
-    "icon": "BookOpen",
-    "color": "amber",
-    "tags": [
-      "reference"
-    ]
-  },
-  {
-    "id": "glossary",
-    "title": "Glossary",
-    "category": "Reference",
-    "fileName": "reference\\glossary\\index.md",
-    "summary": "Key terms and definitions used in the system.",
-    "lastUpdated": "2023-09-15T00:00:00.000Z",
-    "tags": [
-      "reference",
-      "definitions"
     ]
   },
   {
@@ -773,15 +709,6 @@ export const docRegistry: DocMetadata[] = [
     "summary": "Standard industry terms and definitions.",
     "icon": "Info",
     "color": "slate"
-  },
-  {
-    "id": "software",
-    "title": "Software",
-    "category": "Root",
-    "fileName": "software\\index.md",
-    "summary": "The primary tools and software stack utilized across Lumina teams.",
-    "icon": "Cpu",
-    "color": "indigo"
   },
   {
     "id": "software-3dsmax",
@@ -843,15 +770,6 @@ export const docRegistry: DocMetadata[] = [
     "summary": "Access protocols, library synchronization, and handoff workflows.",
     "icon": "Grid",
     "color": "purple"
-  },
-  {
-    "id": "unity-development",
-    "title": "Unity Development",
-    "category": "Standards",
-    "fileName": "software\\engines\\unity\\index.md",
-    "summary": "The master guide for building game experiences at Lumina.",
-    "icon": "Gamepad2",
-    "color": "teal"
   },
   {
     "id": "unity-advanced-patterns",
@@ -955,63 +873,6 @@ export const docRegistry: DocMetadata[] = [
     "color": "blue"
   },
   {
-    "id": "standards",
-    "title": "Engineering Standards",
-    "category": "Root",
-    "fileName": "standards\\index.md",
-    "summary": "Strict guidelines for Frontend and Backend development.",
-    "icon": "ShieldCheck",
-    "color": "emerald",
-    "tags": [
-      "guidelines",
-      "best-practices"
-    ]
-  },
-  {
-    "id": "360-viewer",
-    "title": "360 Viewer",
-    "category": "Frameworks",
-    "fileName": "standards\\360-viewer\\index.md",
-    "tags": [
-      "framework",
-      "360",
-      "interactive"
-    ],
-    "pinned": true,
-    "lastUpdated": "2024-05-23",
-    "summary": "Implementation and standards for our 360 interactive viewing framework.",
-    "icon": "Globe",
-    "color": "cyan"
-  },
-  {
-    "id": "design-system",
-    "title": "Design System",
-    "category": "Standards",
-    "fileName": "standards\\design-system\\index.md",
-    "summary": "Our unified visual design language, component library, and reusable templates.",
-    "icon": "Puzzle",
-    "color": "rose",
-    "tags": [
-      "design",
-      "ui",
-      "ux"
-    ]
-  },
-  {
-    "id": "components",
-    "title": "UI Components",
-    "category": "Design System",
-    "fileName": "standards\\design-system\\components\\index.md",
-    "summary": "Reusable React and Vue components.",
-    "icon": "Box",
-    "color": "indigo",
-    "tags": [
-      "ui",
-      "library"
-    ],
-    "lastUpdated": "2023-11-10"
-  },
-  {
     "id": "buttons",
     "title": "Buttons",
     "category": "Components",
@@ -1050,20 +911,6 @@ export const docRegistry: DocMetadata[] = [
     "tags": [
       "design",
       "philosophy"
-    ]
-  },
-  {
-    "id": "frontend",
-    "title": "Frontend Standards",
-    "category": "Standards",
-    "fileName": "standards\\frontend\\index.md",
-    "summary": "UI Engineering standards and stack definitions.",
-    "icon": "Layout",
-    "color": "indigo",
-    "tags": [
-      "frontend",
-      "ui",
-      "guidelines"
     ]
   },
   {

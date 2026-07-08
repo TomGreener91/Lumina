@@ -38,7 +38,7 @@ export const SearchModal = () => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center pt-24 px-4 bg-slate-900/50 dark:bg-slate-950/80 backdrop-blur-sm transition-opacity">
+    <div className="fixed inset-0 z-[100] flex items-start justify-center pt-24 px-4 bg-slate-900/50 dark:bg-slate-950/80 backdrop-blur-sm transition-opacity">
       <div className="w-full max-w-2xl bg-white dark:bg-slate-900 rounded-xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden transform transition-all">
         
         {/* Search Header */}
