@@ -394,7 +394,7 @@ export const MarkdownRenderer: React.FC<{
       elements.push(
         <ListTag key={`list-${key}`} className="mb-6 space-y-2 list-none pl-0">
           {listItems.map((item, idx) => (
-            <li key={idx} style={{ paddingLeft: `${(item.depth * 1.5) + 1.5}rem` }} className="text-slate-600 dark:text-slate-300 text-lg leading-relaxed relative">
+            <li key={idx} style={{ marginLeft: `${item.depth * 2}rem`, paddingLeft: '1.5rem' }} className="text-slate-600 dark:text-slate-300 text-lg leading-relaxed relative">
               <span className="absolute left-0 w-[1.5rem] text-center opacity-40 font-mono text-sm select-none">{isOrderedList ? `${idx + 1}.` : '•'}</span>
               <span className="pl-1">{parseInlineStyles(item.text)}</span>
             </li>
@@ -434,7 +434,8 @@ export const MarkdownRenderer: React.FC<{
       tableRows = [];
     };
 
-    lines.forEach((line, idx) => {
+    lines.forEach((lineRaw, idx) => {
+      const line = lineRaw.replace(/\r$/, '');
       const trimmed = line.trim();
       if (trimmed.startsWith('```')) {
         if (isTabsBlock) {
@@ -455,6 +456,10 @@ export const MarkdownRenderer: React.FC<{
         return;
       }
       if (isCodeBlock || isFolderBlock || isTabsBlock || isMermaidBlock || isPropsBlock) { codeContent.push(line); return; }
+      const h1Match = line.match(/^#\s+(.+)$/);
+      if (h1Match) { flushList(idx); flushBlockquote(idx); flushTable(idx); elements.push(<h1 key={idx} id={h1Match[1].toLowerCase().replace(/[^a-z0-9]+/g, '-')} className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-12 mb-6 scroll-mt-24">{h1Match[1].trim()}</h1>); return; }
+      const h2Match = line.match(/^##\s+(.+)$/);
+      if (h2Match) { flushList(idx); flushBlockquote(idx); flushTable(idx); elements.push(<h2 key={idx} id={h2Match[1].toLowerCase().replace(/[^a-z0-9]+/g, '-')} className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-12 mb-6 border-b dark:border-slate-800 pb-4 scroll-mt-24">{h2Match[1].trim()}</h2>); return; }
       const h3Match = line.match(/^###\s+(.+)$/);
       if (h3Match) { flushList(idx); flushBlockquote(idx); flushTable(idx); elements.push(<h3 key={idx} id={h3Match[1].toLowerCase().replace(/[^a-z0-9]+/g, '-')} className="text-2xl font-bold text-slate-900 dark:text-white mt-12 mb-6 scroll-mt-24">{h3Match[1].trim()}</h3>); return; }
       const h4Match = line.match(/^####\s+(.+)$/);
@@ -476,8 +481,8 @@ export const MarkdownRenderer: React.FC<{
       if (line.trim().startsWith('|') && line.trim().endsWith('|')) { flushList(idx); flushBlockquote(idx); tableRows.push(line); return; } else { flushTable(idx); }
       const listMatch = line.match(/^(\s*)([\-\*]|\d+\.)\s+(.+)$/);
       if (listMatch) { flushBlockquote(idx); const type = /[\-\*]/.test(listMatch[2]) ? 'ul' : 'ol'; if (isOrderedList !== (type === 'ol') && listItems.length > 0) flushList(idx); isOrderedList = type === 'ol'; listItems.push({ text: listMatch[3], depth: Math.floor(listMatch[1].length / 2) }); return; }
-      const bqMatch = line.match(/^>\s+(.+)$/);
-      if (bqMatch) { flushList(idx); blockquoteContent.push(bqMatch[1].trim()); return; }
+      const bqMatch = line.match(/^>\s*(.*)$/);
+      if (bqMatch) { flushList(idx); blockquoteContent.push(bqMatch[1]); return; }
       if (line.trim()) { flushList(idx); flushBlockquote(idx); elements.push(<p key={idx} className="mb-4 last:mb-0 leading-relaxed text-slate-600 dark:text-slate-300 text-lg">{parseInlineStyles(line)}</p>); }
       else { flushList(idx); flushBlockquote(idx); }
     });
