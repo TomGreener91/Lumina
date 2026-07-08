@@ -1,15 +1,3 @@
----
-title: Technical Reference
-id: markdown-showcase-technical
-category: Markdown Showcase
-summary: Building Props Tables and specialized Code Blocks.
-icon: Code
-tags:
-  - markdown
-  - technical
-lastUpdated: '2023-12-17'
----
-
 ## Interactive Props Table
 Lumina provides a structured way to document components or API parameters. Hover over the types to see their unique color coding.
 
@@ -76,3 +64,6 @@ const greet = (user: User) => {
   console.log(`Hello, ${user.name}!`);
 };
 ```
+
+
+![Screenshot 2025-12-02 163624.png](/images/uploads/Screenshot_2025-12-02_163624.png)
