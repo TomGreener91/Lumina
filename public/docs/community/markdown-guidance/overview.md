@@ -66,3 +66,6 @@ Use blockquotes to pull out specific quotes or create manual callouts for legacy
 
 > This is a multi-line blockquote.
 > It maintains its vertical border and styling across line breaks, ensuring that large chunks of quoted text are clearly differentiated from the main content.
+
+
+![Screenshot 2025-12-02 181422.png](/images/uploads/Screenshot_2025-12-02_181422.png)
