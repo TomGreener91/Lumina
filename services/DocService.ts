@@ -15,7 +15,7 @@ const parseMarkdown = (raw: string): { frontmatter: any, content: string, sectio
   const frontmatter: any = {};
   
   // More robust regex for frontmatter (handles optional trailing newlines)
-  const fmMatch = trimmedRaw.match(/^---\n([\s\S]*?)\n---(?:\n|$)/);
+  const fmMatch = trimmedRaw.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
   if (fmMatch) {
     content = trimmedRaw.substring(fmMatch[0].length).trimStart();
     // Frontmatter extraction logic could be added here if needed, 
@@ -161,7 +161,8 @@ export const DocService = {
     summary: string, 
     pinned: boolean, 
     icon?: string, 
-    color?: string
+    color?: string,
+    assetsData?: {name: string, content: string}[]
   ): Promise<PullRequest> {
     const docMeta = registry.find(d => d.id === docId);
     if (!docMeta) {
@@ -180,7 +181,8 @@ export const DocService = {
         summary,
         pinned,
         icon,
-        color
+        color,
+        assetsData
       })
     });
 

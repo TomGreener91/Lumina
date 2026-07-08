@@ -9,6 +9,7 @@ id: markdown-showcase-interactive
 category: Markdown Showcase
 icon: Zap
 ---
+
 ## Block Callouts (Admonitions)
 Use block callouts for highlighting important information. We support five distinct types.
 

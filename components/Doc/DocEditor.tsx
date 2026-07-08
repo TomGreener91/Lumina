@@ -1,5 +1,8 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
+import { MarkdownRenderer } from '../Shared/MarkdownRenderer';
 import { DocService } from '../../services/DocService';
 import { DocPage } from '../../types';
 import { 
@@ -63,12 +66,53 @@ const CalloutWizard = ({ onInsert, onCancel }: { onInsert: (md: string) => void,
   );
 };
 
-const MediaWizard = ({ type, onInsert, onCancel }: { type: 'image' | 'video', onInsert: (md: string) => void, onCancel: () => void }) => {
+const MediaWizard = ({ type, onInsert, onCancel, onFileUpload }: { type: 'image' | 'video', onInsert: (md: string) => void, onCancel: () => void, onFileUpload: (file: File) => void }) => {
   const [url, setUrl] = useState('');
   const [alt, setAlt] = useState('');
+  const [file, setFile] = useState<File | null>(null);
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files && e.target.files[0]) {
+      const selectedFile = e.target.files[0];
+      setFile(selectedFile);
+      const localUrl = URL.createObjectURL(selectedFile);
+      setUrl(localUrl);
+      setAlt(selectedFile.name);
+    }
+  };
+
+  const handleInsert = () => {
+    if (file) {
+      onFileUpload(file);
+      // Use the actual filename for the path that will be pushed to github
+      // For immediate preview, the markdown will use the blob url? No, it's better to use the future public url
+      // Actually, if we use the future public url, it won't preview locally unless we intercept it.
+      // So let's insert the future public URL into markdown:
+      const safeName = file.name.replace(/[^a-zA-Z0-9.\-]/g, '_');
+      onInsert(`\n![${alt || safeName}](/images/uploads/${safeName})\n`);
+    } else {
+      onInsert(`\n![${alt}](${url})\n`);
+    }
+  };
 
   return (
     <div className="space-y-4">
+      {type === 'image' && (
+        <div>
+          <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">Upload File</label>
+          <input 
+            type="file"
+            accept="image/*"
+            onChange={handleFileChange}
+            className="w-full px-4 py-2.5 text-sm border rounded-lg dark:bg-slate-900 dark:border-slate-700" 
+          />
+        </div>
+      )}
+      <div className="flex items-center gap-4 my-2">
+        <div className="flex-1 h-px bg-slate-200 dark:bg-slate-800"></div>
+        <span className="text-xs text-slate-400 font-bold uppercase">OR</span>
+        <div className="flex-1 h-px bg-slate-200 dark:bg-slate-800"></div>
+      </div>
       <div>
         <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">URL / Source</label>
         <input 
@@ -90,7 +134,7 @@ const MediaWizard = ({ type, onInsert, onCancel }: { type: 'image' | 'video', on
       <div className="flex justify-end gap-3 pt-4 border-t dark:border-slate-800">
         <button onClick={onCancel} className="px-4 py-2 text-sm text-slate-500">Cancel</button>
         <button 
-          onClick={() => onInsert(`\n![${alt}](${url})\n`)} 
+          onClick={handleInsert} 
           className="px-6 py-2 text-sm font-bold bg-brand-600 text-white rounded-lg shadow-md"
         >
           Insert {type === 'image' ? 'Image' : 'Video'}
@@ -398,6 +442,7 @@ export const DocEditor = () => {
   const [selectedColor, setSelectedColor] = useState('slate');
   
   const [activeWizard, setActiveWizard] = useState<'props' | 'mermaid' | 'tabs' | 'folder' | 'callout' | 'image' | 'video' | null>(null);
+  const [stagedAssets, setStagedAssets] = useState<{file: File, safeName: string}[]>([]);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
@@ -415,10 +460,28 @@ export const DocEditor = () => {
     }
   }, [docId]);
 
+  const handleFileUpload = (file: File) => {
+    const safeName = file.name.replace(/[^a-zA-Z0-9.\-]/g, '_');
+    setStagedAssets(prev => [...prev, { file, safeName }]);
+  };
+
   const handleSave = async () => {
     if (!doc) return;
     setIsSaving(true);
-    await DocService.submitChangeRequest(doc.id, markdownContent, `Update ${doc.title}`, isPinned, selectedIcon, selectedColor);
+    
+    // Read all staged assets as base64
+    const assetsData = await Promise.all(stagedAssets.map(async (asset) => {
+      return new Promise<{name: string, content: string}>((resolve) => {
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          const base64 = (reader.result as string).split(',')[1];
+          resolve({ name: asset.safeName, content: base64 });
+        };
+        reader.readAsDataURL(asset.file);
+      });
+    }));
+
+    await DocService.submitChangeRequest(doc.id, markdownContent, `Update ${doc.title}`, isPinned, selectedIcon, selectedColor, assetsData);
     setIsSaving(false);
     setSaveSuccess(true);
     setTimeout(() => navigate(`/docs/${doc.id}`), 2000);
@@ -436,79 +499,21 @@ export const DocEditor = () => {
     setActiveWizard(null);
   };
 
-  const parseInlineStyles = (text: string): any => {
-    if (!text) return "";
-    let lastIndex = 0;
-    const parts: (string | React.ReactNode)[] = [];
-    const pattern = /\[([^\]]+)\]\{!(NOTE|TIP|IMPORTANT|WARNING|CAUTION):\s*([^}]+)\}|\[([^\]]+)\]\(([^)]+)\)|(~~[\s\S]+?~~|`[^`]+`|\*\*\*[\s\S]+?\*\*\*|\*\*[\s\S]+?\*\*|[\*_][\s\S]+?[\*_])/g;
-    let match;
-
-    while ((match = pattern.exec(text)) !== null) {
-      const fullMatch = match[0];
-      const start = match.index;
-      if (start > lastIndex) parts.push(<AutoLinkText key={`text-${lastIndex}`} text={text.substring(lastIndex, start)} currentDocId={doc?.id || ''} />);
-
-      if (fullMatch.startsWith('[') && fullMatch.includes('{!')) {
-        parts.push(<span key={start} className="border-b border-dotted border-brand-500 text-brand-600 bg-brand-50 px-1 rounded cursor-help" title={match[3]}>{match[1]}</span>);
-      } else if (fullMatch.startsWith('[') && fullMatch.includes('](')) {
-        parts.push(<span key={start} className="text-brand-600 underline underline-offset-2 decoration-brand-400/30">{match[4]}</span>);
-      } else if (match[6]) {
-        const inner = match[6];
-        if (inner.startsWith('~~')) parts.push(<del key={start} className="opacity-60">{parseInlineStyles(inner.slice(2, -2))}</del>);
-        else if (inner.startsWith('`')) parts.push(<code key={start} className="px-1.5 py-0.5 rounded bg-slate-100 text-brand-600 font-mono text-sm">{inner.slice(1, -1)}</code>);
-        else if (inner.startsWith('***')) parts.push(<strong key={start} className="font-bold italic text-slate-900">{parseInlineStyles(inner.slice(3, -3))}</strong>);
-        else if (inner.startsWith('**')) parts.push(<strong key={start} className="font-bold text-slate-900">{parseInlineStyles(inner.slice(2, -2))}</strong>);
-        else if (inner.startsWith('*') || inner.startsWith('_')) parts.push(<em key={start} className="italic text-slate-700">{parseInlineStyles(inner.slice(1, -1))}</em>);
-      }
-      lastIndex = pattern.lastIndex;
-    }
-    if (lastIndex < text.length) parts.push(<AutoLinkText key={`text-${lastIndex}`} text={text.substring(lastIndex)} currentDocId={doc?.id || ''} />);
-    return parts;
-  };
-
   const renderPreview = () => {
-    const lines = markdownContent.split('\n'), elements: React.ReactNode[] = [];
-    let listItems: { text: string, depth: number }[] = [], isOrderedList = false, isCodeBlock = false, isFolderBlock = false, isTabsBlock = false, innerCodeBlockOpen = false, codeContent: string[] = [], blockquoteContent: string[] = [];
-
-    const flushList = (key: number) => {
-      if (listItems.length === 0) return;
-      const ListTag = isOrderedList ? 'ol' : 'ul';
-      elements.push(<ListTag key={`l-${key}`} className="mb-4 pl-0 list-none">{listItems.map((it, i) => (<li key={i} style={{ paddingLeft: `${(it.depth * 1) + 1}rem` }} className="relative text-slate-600"><span className="absolute left-0 w-[1rem] text-center opacity-40 font-mono text-xs">{isOrderedList ? `${i + 1}.` : '•'}</span><span className="pl-1">{parseInlineStyles(it.text)}</span></li>))}</ListTag>);
-      listItems = [];
-    };
-
-    const flushCode = (key: number) => {
-      if (!isCodeBlock && !isFolderBlock && !isTabsBlock) return;
-      elements.push(<pre key={`c-${key}`} className="p-4 rounded-lg bg-slate-900 text-slate-300 font-mono text-xs my-4 overflow-x-auto">{isFolderBlock ? `Folder Structure: \n` : isTabsBlock ? 'Tabbed Content: \n' : ''}{codeContent.join('\n')}</pre>);
-      codeContent = []; isCodeBlock = isFolderBlock = isTabsBlock = innerCodeBlockOpen = false;
-    };
-
-    const flushBlockquote = (key: number) => {
-      if (blockquoteContent.length === 0) return;
-      elements.push(<blockquote key={`q-${key}`} className={`border-l-4 border-brand-500 bg-slate-50 pl-4 py-1 my-4 italic text-slate-500`}>{blockquoteContent.map((l, i) => <p key={i}>{parseInlineStyles(l)}</p>)}</blockquote>);
-      blockquoteContent = [];
-    };
-
-    lines.forEach((line, idx) => {
-      const trimmed = line.trim();
-      if (trimmed.startsWith('```')) {
-        if (isTabsBlock) { if (trimmed === '```') { if (innerCodeBlockOpen) { innerCodeBlockOpen = false; codeContent.push(line); } else flushCode(idx); } else { innerCodeBlockOpen = true; codeContent.push(line); } return; }
-        if (isCodeBlock || isFolderBlock) flushCode(idx);
-        else { if (trimmed === '```folder') isFolderBlock = true; else if (trimmed === '```tabs') isTabsBlock = true; else isCodeBlock = true; }
-        return;
-      }
-      if (isCodeBlock || isFolderBlock || isTabsBlock) { codeContent.push(line); return; }
-      if (line.startsWith('## ')) { flushList(idx); elements.push(<h2 key={idx} className="text-2xl font-bold mt-8 mb-4 border-b pb-2 text-slate-900">{line.substring(3)}</h2>); return; }
-      if (line.startsWith('### ')) { flushList(idx); elements.push(<h3 key={idx} className="text-xl font-bold mt-6 mb-3 text-slate-800">{line.substring(4)}</h3>); return; }
-      const mediaMatch = line.match(/^!\[(.*?)\]\((.*?)\)$/);
-      if (mediaMatch) { flushList(idx); elements.push(<MediaRenderer key={idx} alt={mediaMatch[1]} src={mediaMatch[2]} />); return; }
-      const listMatch = line.match(/^(\s*)([\-\*]|\d+\.)\s+(.+)$/);
-      if (listMatch) { const type = /[\-\*]/.test(listMatch[2]) ? 'ul' : 'ol'; if (isOrderedList !== (type === 'ol') && listItems.length > 0) flushList(idx); isOrderedList = type === 'ol'; listItems.push({ text: listMatch[3], depth: Math.floor(listMatch[1].length / 2) }); return; }
-      if (line.startsWith('> ')) { flushList(idx); blockquoteContent.push(line.substring(2)); return; }
-      if (line.trim()) { flushList(idx); elements.push(<p key={idx} className="mb-4 text-slate-600 leading-relaxed">{parseInlineStyles(line)}</p>); } else { flushList(idx); elements.push(<br key={idx} />); }
-    });
-    flushList(999); flushCode(999); flushBlockquote(999);
-    return elements;
+    // We strip out frontmatter for the preview so it doesn't show up in the rendered content
+    const fmMatch = markdownContent.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
+    let contentToRender = markdownContent;
+    if (fmMatch) {
+      contentToRender = markdownContent.substring(fmMatch[0].length).trimStart();
+    }
+    
+    return (
+      <MarkdownRenderer 
+        content={contentToRender} 
+        currentDocId={doc.id} 
+        stagedAssets={stagedAssets} 
+      />
+    );
   };
 
   if (isLoading) return <div className="flex h-screen items-center justify-center"><Loader2 className="w-8 h-8 animate-spin text-brand-500" /></div>;
@@ -541,8 +546,8 @@ export const DocEditor = () => {
                 {activeWizard === 'tabs' && <TabsWizard onInsert={insertText} onCancel={() => setActiveWizard(null)} />}
                 {activeWizard === 'folder' && <FolderWizard onInsert={insertText} onCancel={() => setActiveWizard(null)} />}
                 {activeWizard === 'callout' && <CalloutWizard onInsert={insertText} onCancel={() => setActiveWizard(null)} />}
-                {activeWizard === 'image' && <MediaWizard type="image" onInsert={insertText} onCancel={() => setActiveWizard(null)} />}
-                {activeWizard === 'video' && <MediaWizard type="video" onInsert={insertText} onCancel={() => setActiveWizard(null)} />}
+                {activeWizard === 'image' && <MediaWizard type="image" onInsert={insertText} onCancel={() => setActiveWizard(null)} onFileUpload={handleFileUpload} />}
+                {activeWizard === 'video' && <MediaWizard type="video" onInsert={insertText} onCancel={() => setActiveWizard(null)} onFileUpload={handleFileUpload} />}
              </div>
            </div>
         </div>

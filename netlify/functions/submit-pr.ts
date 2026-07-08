@@ -72,7 +72,36 @@ export const handler: Handler = async (event) => {
       }
     }
 
-    // 4. Commit file to the new branch
+    // 4. Commit assets to the new branch if any
+    const assetsData: { name: string, content: string }[] = body.assetsData || [];
+    for (const asset of assetsData) {
+      const assetPath = `public/images/uploads/${asset.name}`;
+      
+      // Check if asset already exists
+      let assetSha: string | undefined;
+      try {
+        const { data: fileData } = await octokit.rest.repos.getContent({
+          owner, repo, path: assetPath, ref: branchName,
+        });
+        if (!Array.isArray(fileData) && fileData.type === "file") {
+          assetSha = fileData.sha;
+        }
+      } catch (e: any) {
+        if (e.status !== 404) throw e;
+      }
+
+      await octokit.rest.repos.createOrUpdateFileContents({
+        owner,
+        repo,
+        path: assetPath,
+        message: `Upload asset ${asset.name}`,
+        content: asset.content, // already base64 from client
+        branch: branchName,
+        sha: assetSha,
+      });
+    }
+
+    // 5. Commit markdown file to the new branch
     await octokit.rest.repos.createOrUpdateFileContents({
       owner,
       repo,
