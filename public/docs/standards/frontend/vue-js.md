@@ -4,8 +4,10 @@ id: vue-js
 category: Standards
 summary: Component structure and state management for Vue.
 pinned: true
-lastUpdated: 2023-12-05
-tags: [frontend, vue, javascript]
+lastUpdated: '2023-12-05'
+tags:
+  - frontend
+  - vue
 ---
 ## Component Structure
 In Vue.js, use single-file components. Ensure you follow the Naming Conventions outlined in the Frontend section.

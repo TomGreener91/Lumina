@@ -1,5 +1,6 @@
-import React, { createContext, useContext, useState, useEffect, useMemo } from 'react';
-import { DocPage, DocManifestItem, SearchResult } from '../types';
+
+import React, { createContext, useContext, useState, useEffect } from 'react';
+import { DocManifestItem, SearchResult } from '../types';
 import { DocService } from '../services/DocService';
 
 interface DocContextType {
@@ -21,7 +22,7 @@ export const DocProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
 
-  // Load Manifest on Mount (Lightweight)
+  // Load Manifest on Mount
   useEffect(() => {
     DocService.getManifest().then(data => {
       setManifest(data);
@@ -37,7 +38,7 @@ export const DocProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         } else {
             setSearchResults([]);
         }
-    }, 150); // Debounce
+    }, 150);
     return () => clearTimeout(timer);
   }, [searchQuery]);
 

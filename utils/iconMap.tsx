@@ -5,6 +5,7 @@ import {
   FileText, Activity, Server, Database, 
   Smartphone, Cloud, Lock, Code,
   Zap, Layout, Box, Globe, Users, GitPullRequest,
+  Gamepad2,
   // Navigation & UI
   Home, Settings, Info, AlertTriangle, AlertCircle, CheckCircle, HelpCircle,
   Search, Menu, Bell, Filter, Grid, List, Link, ExternalLink,
@@ -43,6 +44,7 @@ export const IconMap: Record<string, React.ElementType> = {
   'Globe': Globe,
   'Users': Users,
   'GitPullRequest': GitPullRequest,
+  'Gamepad2': Gamepad2,
 
   // Expanded Collection
   'Home': Home,
@@ -112,14 +114,14 @@ export const getIconComponent = (iconName?: string) => {
 
 export const getColorClass = (colorName?: string) => {
   switch (colorName) {
-    case 'blue': return 'text-blue-600 bg-blue-50';
-    case 'purple': return 'text-purple-600 bg-purple-50';
-    case 'emerald': return 'text-emerald-600 bg-emerald-50';
-    case 'amber': return 'text-amber-600 bg-amber-50';
-    case 'rose': return 'text-rose-600 bg-rose-50';
-    case 'indigo': return 'text-indigo-600 bg-indigo-50';
-    case 'cyan': return 'text-cyan-600 bg-cyan-50';
-    case 'teal': return 'text-teal-600 bg-teal-50';
-    default: return 'text-slate-600 bg-slate-50';
+    case 'blue': return 'text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/20';
+    case 'purple': return 'text-purple-600 dark:text-purple-400 bg-purple-50 dark:bg-purple-900/20';
+    case 'emerald': return 'text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-900/20';
+    case 'amber': return 'text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-900/20';
+    case 'rose': return 'text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-900/20';
+    case 'indigo': return 'text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-900/20';
+    case 'cyan': return 'text-cyan-600 dark:text-cyan-400 bg-cyan-50 dark:bg-cyan-900/20';
+    case 'teal': return 'text-teal-600 dark:text-teal-400 bg-teal-50 dark:bg-teal-900/20';
+    default: return 'text-slate-600 dark:text-slate-400 bg-slate-50 dark:bg-slate-800';
   }
 };

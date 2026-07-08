@@ -2,10 +2,13 @@
 title: Buttons
 id: buttons
 category: Components
-summary: Primary, Secondary, and Ghost button styles.
+summary: 'Primary, Secondary, and Ghost button styles.'
 icon: Zap
 color: amber
-tags: [ui, components, interactive]
+tags:
+  - ui
+  - interactive
+lastUpdated: '2023-11-12'
 ---
 ## Overview
 Buttons allow users to take actions, and make choices, with a single tap.

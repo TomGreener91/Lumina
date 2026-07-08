@@ -2,7 +2,7 @@
 title: Design Principles
 id: principles
 category: Design System
-summary: Core principles: Clarity, Efficiency, and Consistency.
+summary: "Core principles: Clarity, Efficiency, and Consistency."
 icon: BookOpen
 color: rose
 tags: [design, philosophy]

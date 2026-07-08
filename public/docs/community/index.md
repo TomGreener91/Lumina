@@ -2,15 +2,11 @@
 title: Community
 id: community
 category: Root
-summary: Join the Lumina community, contribute to the ecosystem, and find support.
+summary: Resources for contributors and documentation guidance.
 icon: Globe
 color: cyan
-tags: [community, open-source, support]
 ---
-## Welcome
-The Lumina community is a group of developers, designers, and enthusiasts building the future of documentation.
 
-## Channels
-- **Discord**: Daily discussions and support.
-- **GitHub**: Source code and issue tracking.
-- **Twitter**: Updates and announcements.
+Welcome to the Lumina community section. This area contains everything you need to help grow our knowledge base.
+
+You can find detailed instructions on how to [add or move documentation](/docs/contributing) in our contributing guide, or explore our [Markdown guidance](/docs/markdown-guidance-overview) for technical formatting standards.
