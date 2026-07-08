@@ -292,21 +292,43 @@ export const DocService = {
     icon?: string, 
     color?: string
   ): Promise<PullRequest> {
-    await delay(1500);
     
-    // Update local state for immediate feedback
     const docMeta = registry.find(d => d.id === docId);
-    if (docMeta) {
-        docMeta.pinned = pinned;
-        docMeta.lastUpdated = new Date().toISOString().split('T')[0];
-        if (icon !== undefined) docMeta.icon = icon;
-        if (color) docMeta.color = color;
-        
-        console.log(`[Simulated] Pull Request submitted. Content for ${docMeta.fileName} updated.`);
+    if (!docMeta) {
+        throw new Error("Document metadata not found");
     }
 
-    // Update Navigation Tree Icons/Colors if they exist there too
-    // (In a real app, nav tree is rebuilt from registry, but here we sync partially)
+    const response = await fetch('/.netlify/functions/submit-pr', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        docId,
+        fileName: docMeta.fileName,
+        newContent,
+        summary,
+        pinned,
+        icon,
+        color
+      })
+    });
+
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => ({}));
+      throw new Error(`Failed to submit PR: ${errorData.error || response.statusText}`);
+    }
+
+    const data = await response.json();
+    console.log("PR Created:", data);
+
+    // Update local state for immediate feedback
+    docMeta.pinned = pinned;
+    docMeta.lastUpdated = new Date().toISOString().split('T')[0];
+    if (icon !== undefined) docMeta.icon = icon;
+    if (color) docMeta.color = color;
+
+    // Update Navigation Tree Icons/Colors
     const updateNode = (nodes: NavItem[]) => {
       for (const node of nodes) {
         if (node.path === docId) {
@@ -320,7 +342,7 @@ export const DocService = {
     updateNode(currentTree);
 
     return {
-      id: Math.random().toString(36).substr(2, 9),
+      id: data.prNumber?.toString() || Math.random().toString(36).substr(2, 9),
       docId,
       status: 'open',
       title: summary,
