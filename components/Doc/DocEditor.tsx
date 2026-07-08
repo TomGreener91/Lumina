@@ -1,7 +1,5 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import ReactMarkdown from 'react-markdown';
-import remarkGfm from 'remark-gfm';
 import { MarkdownRenderer } from '../Shared/MarkdownRenderer';
 import { DocService } from '../../services/DocService';
 import { DocPage } from '../../types';
@@ -10,7 +8,7 @@ import {
   Bold, Italic, List, Pin, ChevronDown, FileText, Ban, Hash, Quote, Code, 
   FolderTree, Table, MessageSquare, Lightbulb, AlertTriangle, Layers, Activity, Settings, HelpCircle,
   Plus, Trash2, Layout, Folder, File, X, ChevronRight, Wand2, Film, AlignLeft, 
-  ArrowRight, Info, Sparkles, AlertCircle, ChevronLeft, MoveHorizontal, ListOrdered
+  ArrowRight, Info, Sparkles, AlertCircle, ChevronLeft, MoveHorizontal, ListOrdered, CheckCircle2
 } from 'lucide-react';
 import { AutoLinkText } from '../../utils/autoLinker';
 import { MediaRenderer } from '../Shared/MediaRenderer';
@@ -322,109 +320,6 @@ const TabsWizard = ({ onInsert, onCancel }: { onInsert: (md: string) => void, on
   );
 };
 
-const MermaidWizard = ({ onInsert, onCancel }: { onInsert: (md: string) => void, onCancel: () => void }) => {
-  const [activeTab, setActiveTab] = useState<'flow' | 'sequence' | 'gantt'>('flow');
-  const [nodes, setNodes] = useState([{ id: 'A', label: 'Start' }, { id: 'B', label: 'Process' }]);
-  const [links, setLinks] = useState([{ from: 'A', to: 'B', label: '' }]);
-  
-  // Static content for complex types
-  const [sequenceText, setSequenceText] = useState('sequenceDiagram\n  Alice->>John: Hello John, how are you?\n  John-->>Alice: Great!');
-  const [ganttText, setGanttText] = useState('gantt\n  title Project Schedule\n  dateFormat  YYYY-MM-DD\n  section Planning\n  Design :a1, 2023-10-01, 30d\n  section Execution\n  Coding :after a1, 45d');
-
-  const handleConfirm = () => {
-    let md = '';
-    if (activeTab === 'flow') {
-      md = 'graph TD\n';
-      nodes.forEach(n => md += `  ${n.id}[${n.label}]\n`);
-      links.forEach(l => md += `  ${l.from} -- ${l.label} --> ${l.to}\n`);
-    } else if (activeTab === 'sequence') {
-      md = sequenceText;
-    } else {
-      md = ganttText;
-    }
-    onInsert(`\n\`\`\`mermaid\n${md}\n\`\`\`\n`);
-  };
-
-  return (
-    <div className="space-y-4">
-      <div className="flex bg-slate-50 p-1 rounded-xl">
-        {['flow', 'sequence', 'gantt'].map((t) => (
-          <button 
-            key={t}
-            onClick={() => setActiveTab(t as any)}
-            className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all ${activeTab === t ? 'bg-white shadow-sm text-brand-600' : 'text-slate-400'}`}
-          >
-            {t.charAt(0).toUpperCase() + t.slice(1)}
-          </button>
-        ))}
-      </div>
-
-      <div className="max-h-[400px] overflow-y-auto pr-2 custom-scrollbar">
-        {activeTab === 'flow' && (
-          <div className="space-y-6">
-            <div className="space-y-3">
-              <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest">Nodes</label>
-              {nodes.map((n, idx) => (
-                <div key={idx} className="flex gap-2">
-                  <input value={n.id} onChange={e => {
-                    const next = [...nodes]; next[idx].id = e.target.value; setNodes(next);
-                  }} className="w-16 px-3 py-1.5 text-xs font-mono border rounded bg-slate-50" placeholder="ID" />
-                  <input value={n.label} onChange={e => {
-                    const next = [...nodes]; next[idx].label = e.target.value; setNodes(next);
-                  }} className="flex-1 px-3 py-1.5 text-xs border rounded" placeholder="Label" />
-                  <button onClick={() => setNodes(nodes.filter((_, i) => i !== idx))} className="p-1.5 text-rose-500"><Trash2 className="w-4 h-4" /></button>
-                </div>
-              ))}
-              <button onClick={() => setNodes([...nodes, { id: String.fromCharCode(65 + nodes.length), label: 'New Node' }])} className="text-[10px] font-bold text-brand-600 hover:underline">+ Add Node</button>
-            </div>
-            <div className="space-y-3">
-              <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest">Connections</label>
-              {links.map((l, idx) => (
-                <div key={idx} className="flex items-center gap-2">
-                  <select value={l.from} onChange={e => {
-                    const next = [...links]; next[idx].from = e.target.value; setLinks(next);
-                  }} className="px-2 py-1.5 text-xs border rounded">
-                    {nodes.map(n => <option key={n.id} value={n.id}>{n.id}</option>)}
-                  </select>
-                  <ArrowRight className="w-3 h-3 text-slate-400" />
-                  <select value={l.to} onChange={e => {
-                    const next = [...links]; next[idx].to = e.target.value; setLinks(next);
-                  }} className="px-2 py-1.5 text-xs border rounded">
-                    {nodes.map(n => <option key={n.id} value={n.id}>{n.id}</option>)}
-                  </select>
-                  <input value={l.label} onChange={e => {
-                    const next = [...links]; next[idx].label = e.target.value; setLinks(next);
-                  }} className="flex-1 px-3 py-1.5 text-xs border rounded" placeholder="Label (optional)" />
-                  <button onClick={() => setLinks(links.filter((_, i) => i !== idx))} className="p-1.5 text-rose-500"><Trash2 className="w-4 h-4" /></button>
-                </div>
-              ))}
-              <button onClick={() => setLinks([...links, { from: nodes[0].id, to: nodes[1].id, label: '' }])} className="text-[10px] font-bold text-brand-600 hover:underline">+ Add Link</button>
-            </div>
-          </div>
-        )}
-        {activeTab === 'sequence' && (
-          <textarea 
-            value={sequenceText} 
-            onChange={e => setSequenceText(e.target.value)} 
-            className="w-full h-48 p-4 font-mono text-xs border rounded-xl dark:bg-slate-900 outline-none" 
-          />
-        )}
-        {activeTab === 'gantt' && (
-          <textarea 
-            value={ganttText} 
-            onChange={e => setGanttText(e.target.value)} 
-            className="w-full h-48 p-4 font-mono text-xs border rounded-xl dark:bg-slate-900 outline-none" 
-          />
-        )}
-      </div>
-
-      <div className="flex justify-end gap-3 pt-4 border-t dark:border-slate-800">
-        <button onClick={onCancel} className="px-4 py-2 text-sm text-slate-500">Cancel</button>
-        <button onClick={handleConfirm} className="px-6 py-2 text-sm font-bold bg-brand-600 text-white rounded-lg shadow-md">Insert Diagram</button>
-      </div>
-    </div>
-  );
-};
 
 // --- MAIN EDITOR ---
 
@@ -441,8 +336,13 @@ export const DocEditor = () => {
   const [selectedIcon, setSelectedIcon] = useState('');
   const [selectedColor, setSelectedColor] = useState('slate');
   
-  const [activeWizard, setActiveWizard] = useState<'props' | 'mermaid' | 'tabs' | 'folder' | 'callout' | 'image' | 'video' | null>(null);
+  const [activeWizard, setActiveWizard] = useState<'props' | 'tabs' | 'folder' | 'callout' | 'image' | 'video' | null>(null);
   const [stagedAssets, setStagedAssets] = useState<{file: File, safeName: string}[]>([]);
+  const [showSaveModal, setShowSaveModal] = useState(false);
+  const [authorName, setAuthorName] = useState('');
+  const [commitMessage, setCommitMessage] = useState('');
+  const [saveError, setSaveError] = useState('');
+  
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
@@ -450,7 +350,7 @@ export const DocEditor = () => {
       DocService.getDoc(docId).then((data) => {
         if (data) {
           setDoc(data);
-          setMarkdownContent(data.content);
+          setMarkdownContent(data.rawContent || data.content);
           setIsPinned(!!data.pinned);
           setSelectedIcon(data.icon || '');
           setSelectedColor(data.color || 'slate');
@@ -468,23 +368,29 @@ export const DocEditor = () => {
   const handleSave = async () => {
     if (!doc) return;
     setIsSaving(true);
+    setSaveError('');
     
-    // Read all staged assets as base64
-    const assetsData = await Promise.all(stagedAssets.map(async (asset) => {
-      return new Promise<{name: string, content: string}>((resolve) => {
-        const reader = new FileReader();
-        reader.onloadend = () => {
-          const base64 = (reader.result as string).split(',')[1];
-          resolve({ name: asset.safeName, content: base64 });
-        };
-        reader.readAsDataURL(asset.file);
-      });
-    }));
+    try {
+      // Read all staged assets as base64
+      const assetsData = await Promise.all(stagedAssets.map(async (asset) => {
+        return new Promise<{name: string, content: string}>((resolve) => {
+          const reader = new FileReader();
+          reader.onloadend = () => {
+            const base64 = (reader.result as string).split(',')[1];
+            resolve({ name: asset.safeName, content: base64 });
+          };
+          reader.readAsDataURL(asset.file);
+        });
+      }));
 
-    await DocService.submitChangeRequest(doc.id, markdownContent, `Update ${doc.title}`, isPinned, selectedIcon, selectedColor, assetsData);
-    setIsSaving(false);
-    setSaveSuccess(true);
-    setTimeout(() => navigate(`/docs/${doc.id}`), 2000);
+      await DocService.submitChangeRequest(doc.id, markdownContent, commitMessage || `Update ${doc.title}`, isPinned, selectedIcon, selectedColor, assetsData, authorName, commitMessage);
+      setIsSaving(false);
+      setSaveSuccess(true);
+      setTimeout(() => navigate(`/docs/${doc.id}`), 2000);
+    } catch (error: any) {
+      setIsSaving(false);
+      setSaveError(error.message || 'Failed to submit changes. Please try again.');
+    }
   };
 
   const insertText = (text: string) => {
@@ -530,7 +436,6 @@ export const DocEditor = () => {
                  <Wand2 className="w-4 h-4 text-brand-600" />
                  <h3 className="font-bold text-slate-800 dark:text-white">
                    {activeWizard === 'props' ? 'Props Table Wizard' : 
-                    activeWizard === 'mermaid' ? 'Diagram Wizard Pro' : 
                     activeWizard === 'tabs' ? 'Tabbed Content Wizard' : 
                     activeWizard === 'callout' ? 'Callout Wizard' :
                     activeWizard === 'image' ? 'Image Wizard' :
@@ -542,12 +447,52 @@ export const DocEditor = () => {
              </div>
              <div className="p-6">
                 {activeWizard === 'props' && <PropsWizard onInsert={insertText} onCancel={() => setActiveWizard(null)} />}
-                {activeWizard === 'mermaid' && <MermaidWizard onInsert={insertText} onCancel={() => setActiveWizard(null)} />}
                 {activeWizard === 'tabs' && <TabsWizard onInsert={insertText} onCancel={() => setActiveWizard(null)} />}
                 {activeWizard === 'folder' && <FolderWizard onInsert={insertText} onCancel={() => setActiveWizard(null)} />}
                 {activeWizard === 'callout' && <CalloutWizard onInsert={insertText} onCancel={() => setActiveWizard(null)} />}
                 {activeWizard === 'image' && <MediaWizard type="image" onInsert={insertText} onCancel={() => setActiveWizard(null)} onFileUpload={handleFileUpload} />}
                 {activeWizard === 'video' && <MediaWizard type="video" onInsert={insertText} onCancel={() => setActiveWizard(null)} onFileUpload={handleFileUpload} />}
+             </div>
+           </div>
+        </div>
+      )}
+
+      {/* Save Modal */}
+      {showSaveModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
+           <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl w-full max-w-lg border border-slate-200 dark:border-slate-800 overflow-hidden">
+             <div className="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center bg-slate-50 dark:bg-slate-950/30">
+               <div className="flex items-center gap-2">
+                 <GitPullRequest className="w-4 h-4 text-brand-600" />
+                 <h3 className="font-bold text-slate-800 dark:text-white">Save Changes</h3>
+               </div>
+               <button onClick={() => !isSaving && setShowSaveModal(false)} disabled={isSaving} className="text-slate-400 hover:text-slate-600 disabled:opacity-50"><X className="w-5 h-5" /></button>
+             </div>
+             <div className="p-6 space-y-4">
+                {saveError && (
+                  <div className="p-3 bg-red-50 text-red-600 text-sm rounded-lg border border-red-100">
+                    {saveError}
+                  </div>
+                )}
+                {saveSuccess && (
+                  <div className="p-3 bg-green-50 text-green-600 text-sm rounded-lg border border-green-100 flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4" /> Pull request created successfully! Redirecting...
+                  </div>
+                )}
+                <div>
+                  <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1.5">Your Name (Optional)</label>
+                  <input type="text" value={authorName} onChange={e => setAuthorName(e.target.value)} disabled={isSaving || saveSuccess} placeholder="e.g. Jane Doe" className="w-full px-4 py-2 text-sm border rounded-lg dark:bg-slate-900 dark:border-slate-700 dark:text-white outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 disabled:opacity-50" />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1.5">What changed?</label>
+                  <textarea value={commitMessage} onChange={e => setCommitMessage(e.target.value)} disabled={isSaving || saveSuccess} placeholder="Briefly describe your changes..." className="w-full px-4 py-2 text-sm border rounded-lg dark:bg-slate-900 dark:border-slate-700 dark:text-white h-24 resize-none outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 disabled:opacity-50" />
+                </div>
+                <div className="flex justify-end gap-3 pt-4 border-t dark:border-slate-800">
+                  <button onClick={() => setShowSaveModal(false)} disabled={isSaving || saveSuccess} className="px-4 py-2 text-sm text-slate-500 disabled:opacity-50">Cancel</button>
+                  <button onClick={handleSave} disabled={isSaving || saveSuccess} className="px-6 py-2 text-sm font-bold bg-brand-600 text-white rounded-lg shadow-md hover:bg-brand-700 flex items-center gap-2 disabled:opacity-70">
+                    {isSaving && <Loader2 className="w-3.5 h-3.5 animate-spin" />} {saveSuccess ? 'Saved!' : 'Confirm Save'}
+                  </button>
+                </div>
              </div>
            </div>
         </div>
@@ -568,7 +513,7 @@ export const DocEditor = () => {
             <button onClick={() => setShowPreview(false)} className={`px-3 py-1.5 rounded-md flex items-center gap-2 transition-all ${!showPreview ? 'bg-white dark:bg-slate-700 shadow-sm text-brand-600 dark:text-brand-400' : 'hover:text-slate-900 dark:hover:text-white'}`}><FileText className="w-4 h-4" /> Write</button>
             <button onClick={() => setShowPreview(true)} className={`px-3 py-1.5 rounded-md flex items-center gap-2 transition-all ${showPreview ? 'bg-white dark:bg-slate-700 shadow-sm text-brand-600 dark:text-brand-400' : 'hover:text-slate-900 dark:hover:text-white'}`}><ArrowLeft className="w-4 h-4 rotate-180" /> Preview</button>
           </div>
-          <button onClick={handleSave} disabled={isSaving} className="flex items-center gap-2 px-4 py-2 bg-brand-600 text-white rounded-lg hover:bg-brand-700 font-medium disabled:opacity-70 shadow-lg shadow-brand-500/20">
+          <button onClick={() => setShowSaveModal(true)} disabled={isSaving} className="flex items-center gap-2 px-4 py-2 bg-brand-600 text-white rounded-lg hover:bg-brand-700 font-medium disabled:opacity-70 shadow-lg shadow-brand-500/20">
             {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <GitPullRequest className="w-4 h-4" />} Save
           </button>
         </div>
@@ -606,9 +551,7 @@ export const DocEditor = () => {
                     <button onClick={() => setActiveWizard('tabs')} className="flex items-center gap-1.5 px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-brand-50 hover:text-brand-600 transition-colors text-xs font-bold" title="Insert Tabs">
                         <Layers className="w-3.5 h-3.5" /> Tabs
                     </button>
-                    <button onClick={() => setActiveWizard('mermaid')} className="flex items-center gap-1.5 px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-brand-50 hover:text-brand-600 transition-colors text-xs font-bold" title="Insert Diagram">
-                        <Activity className="w-3.5 h-3.5" /> Diagram
-                    </button>
+
                     <button onClick={() => setActiveWizard('folder')} className="flex items-center gap-1.5 px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-brand-50 hover:text-brand-600 transition-colors text-xs font-bold" title="Insert Folder Tree">
                         <FolderTree className="w-3.5 h-3.5" /> Folder
                     </button>

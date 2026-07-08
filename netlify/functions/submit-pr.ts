@@ -12,7 +12,7 @@ export const handler: Handler = async (event) => {
 
   try {
     const body = JSON.parse(event.body || "{}");
-    const { docId, fileName, newContent, summary, pinned, icon, color } = body;
+    const { docId, fileName, newContent, summary, pinned, icon, color, authorName, commitMessage } = body;
 
     if (!docId || !fileName || newContent === undefined) {
       return {
@@ -35,7 +35,7 @@ export const handler: Handler = async (event) => {
     const repo = GITHUB_REPO;
     const filePath = `public/docs/${fileName}`;
 
-    // 1. Get latest main branch SHA
+    // 1. Get latest main branch SHA (this is a commit SHA)
     const { data: refData } = await octokit.rest.git.getRef({
       owner,
       repo,
@@ -43,80 +43,76 @@ export const handler: Handler = async (event) => {
     });
     const baseSha = refData.object.sha;
 
-    // 2. Create new branch
+    // 2. Prepare blobs for assets and markdown file
+    const tree: any[] = [];
+    const assetsData: { name: string, content: string }[] = body.assetsData || [];
+    
+    for (const asset of assetsData) {
+      const assetPath = `public/images/uploads/${asset.name}`;
+      const { data: blob } = await octokit.rest.git.createBlob({
+        owner,
+        repo,
+        content: asset.content,
+        encoding: "base64",
+      });
+      tree.push({
+        path: assetPath,
+        mode: "100644",
+        type: "blob",
+        sha: blob.sha,
+      });
+    }
+
+    const { data: mdBlob } = await octokit.rest.git.createBlob({
+      owner,
+      repo,
+      content: Buffer.from(newContent).toString("base64"),
+      encoding: "base64",
+    });
+    tree.push({
+      path: filePath,
+      mode: "100644",
+      type: "blob",
+      sha: mdBlob.sha,
+    });
+
+    // 3. Create a new Tree extending the base branch
+    const { data: newTree } = await octokit.rest.git.createTree({
+      owner,
+      repo,
+      base_tree: baseSha,
+      tree,
+    });
+
+    // 4. Create a single Commit
+    let finalCommitMessage = commitMessage || summary || `Update ${fileName}`;
+    if (authorName) {
+      finalCommitMessage += `\n\nSubmitted by: ${authorName}`;
+    }
+
+    const { data: newCommit } = await octokit.rest.git.createCommit({
+      owner,
+      repo,
+      message: finalCommitMessage,
+      tree: newTree.sha,
+      parents: [baseSha],
+    });
+
+    // 5. Create new branch pointing to the new commit
     const timestamp = Date.now();
     const branchName = `editor-update-${docId}-${timestamp}`;
     await octokit.rest.git.createRef({
       owner,
       repo,
       ref: `refs/heads/${branchName}`,
-      sha: baseSha,
+      sha: newCommit.sha,
     });
 
-    // 3. Get current file SHA (required by GitHub API to update an existing file)
-    let fileSha: string | undefined;
-    try {
-      const { data: fileData } = await octokit.rest.repos.getContent({
-        owner,
-        repo,
-        path: filePath,
-        ref: branchName,
-      });
-      if (!Array.isArray(fileData) && fileData.type === "file") {
-        fileSha = fileData.sha;
-      }
-    } catch (e: any) {
-      // 404 means the file doesn't exist yet, which is fine if it's a new file
-      if (e.status !== 404) {
-        throw e;
-      }
-    }
-
-    // 4. Commit assets to the new branch if any
-    const assetsData: { name: string, content: string }[] = body.assetsData || [];
-    for (const asset of assetsData) {
-      const assetPath = `public/images/uploads/${asset.name}`;
-      
-      // Check if asset already exists
-      let assetSha: string | undefined;
-      try {
-        const { data: fileData } = await octokit.rest.repos.getContent({
-          owner, repo, path: assetPath, ref: branchName,
-        });
-        if (!Array.isArray(fileData) && fileData.type === "file") {
-          assetSha = fileData.sha;
-        }
-      } catch (e: any) {
-        if (e.status !== 404) throw e;
-      }
-
-      await octokit.rest.repos.createOrUpdateFileContents({
-        owner,
-        repo,
-        path: assetPath,
-        message: `Upload asset ${asset.name}`,
-        content: asset.content, // already base64 from client
-        branch: branchName,
-        sha: assetSha,
-      });
-    }
-
-    // 5. Commit markdown file to the new branch
-    await octokit.rest.repos.createOrUpdateFileContents({
-      owner,
-      repo,
-      path: filePath,
-      message: summary || `Update ${fileName}`,
-      content: Buffer.from(newContent).toString("base64"),
-      branch: branchName,
-      sha: fileSha,
-    });
-
-    // 5. Create Pull Request
+    // 6. Create Pull Request
     const { data: pr } = await octokit.rest.pulls.create({
       owner,
       repo,
-      title: summary || `Update ${fileName} via Web Editor`,
+      title: finalCommitMessage,
       head: branchName,
       base: "main",
       body: `Automated PR generated from web editor for \`${fileName}\`.\n\n**Metadata Changes:**\n- Pinned: ${pinned}\n- Icon: ${icon || 'None'}\n- Color: ${color || 'None'}\n\nPlease review the changes before merging.`,

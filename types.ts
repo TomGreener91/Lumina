@@ -35,6 +35,7 @@ export interface DocPage extends DocMetadata {
   sections: DocSection[];
   toc: DocTocItem[]; // Hierarchical table of contents
   content: string; // The raw markdown content
+  rawContent?: string;
 }
 
 // Lightweight metadata for the AutoLinker and Sidebar

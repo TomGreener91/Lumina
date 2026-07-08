@@ -138,11 +138,11 @@ const MermaidDiagram: React.FC<{ content: string }> = ({ content }) => {
           </button>
           
           <div 
-            className="w-full h-full flex items-center justify-center overflow-auto custom-scrollbar p-4"
+            className="w-full h-full flex items-center justify-center p-4 sm:p-8"
             onClick={(e) => e.stopPropagation()}
           >
             <div 
-              className="bg-white rounded-3xl p-8 sm:p-16 shadow-2xl animate-in zoom-in-95 duration-300 max-w-none inline-block"
+              className="bg-white rounded-2xl p-4 sm:p-8 shadow-2xl animate-in zoom-in-95 duration-300 w-full max-w-7xl h-[85vh] flex items-center justify-center [&>svg]:w-full [&>svg]:h-full"
               dangerouslySetInnerHTML={{ __html: svg.replace(/max-width:\s*[^;]+;?/g, '') }} 
             />
           </div>
@@ -457,13 +457,13 @@ export const MarkdownRenderer: React.FC<{
       }
       if (isCodeBlock || isFolderBlock || isTabsBlock || isMermaidBlock || isPropsBlock) { codeContent.push(line); return; }
       const h1Match = line.match(/^#\s+(.+)$/);
-      if (h1Match) { flushList(idx); flushBlockquote(idx); flushTable(idx); elements.push(<h1 key={idx} id={h1Match[1].toLowerCase().replace(/[^a-z0-9]+/g, '-')} className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-12 mb-6 scroll-mt-24">{h1Match[1].trim()}</h1>); return; }
+      if (h1Match) { flushList(idx); flushBlockquote(idx); flushTable(idx); elements.push(<h1 key={idx} id={h1Match[1].replace(/[*_~`]/g, '').trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')} className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-12 mb-6 scroll-mt-24">{h1Match[1].trim()}</h1>); return; }
       const h2Match = line.match(/^##\s+(.+)$/);
-      if (h2Match) { flushList(idx); flushBlockquote(idx); flushTable(idx); elements.push(<h2 key={idx} id={h2Match[1].toLowerCase().replace(/[^a-z0-9]+/g, '-')} className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-12 mb-6 border-b dark:border-slate-800 pb-4 scroll-mt-24">{h2Match[1].trim()}</h2>); return; }
+      if (h2Match) { flushList(idx); flushBlockquote(idx); flushTable(idx); elements.push(<h2 key={idx} id={h2Match[1].replace(/[*_~`]/g, '').trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')} className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-12 mb-6 border-b dark:border-slate-800 pb-4 scroll-mt-24">{h2Match[1].trim()}</h2>); return; }
       const h3Match = line.match(/^###\s+(.+)$/);
-      if (h3Match) { flushList(idx); flushBlockquote(idx); flushTable(idx); elements.push(<h3 key={idx} id={h3Match[1].toLowerCase().replace(/[^a-z0-9]+/g, '-')} className="text-2xl font-bold text-slate-900 dark:text-white mt-12 mb-6 scroll-mt-24">{h3Match[1].trim()}</h3>); return; }
+      if (h3Match) { flushList(idx); flushBlockquote(idx); flushTable(idx); elements.push(<h3 key={idx} id={h3Match[1].replace(/[*_~`]/g, '').trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')} className="text-2xl font-bold text-slate-900 dark:text-white mt-12 mb-6 scroll-mt-24">{h3Match[1].trim()}</h3>); return; }
       const h4Match = line.match(/^####\s+(.+)$/);
-      if (h4Match) { flushList(idx); flushBlockquote(idx); flushTable(idx); elements.push(<h4 key={idx} className="text-lg font-bold text-slate-700 dark:text-slate-200 mt-8 mb-4">{h4Match[1].trim()}</h4>); return; }
+      if (h4Match) { flushList(idx); flushBlockquote(idx); flushTable(idx); elements.push(<h4 key={idx} id={h4Match[1].replace(/[*_~`]/g, '').trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')} className="text-lg font-bold text-slate-700 dark:text-slate-200 mt-8 mb-4">{h4Match[1].trim()}</h4>); return; }
       const mediaMatch = line.match(/^!\[(.*?)\]\((.*?)\)$/);
       if (mediaMatch) { 
           flushList(idx); flushBlockquote(idx); flushTable(idx); 

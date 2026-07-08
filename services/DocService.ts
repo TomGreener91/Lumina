@@ -28,27 +28,42 @@ const parseMarkdown = (raw: string): { frontmatter: any, content: string, sectio
   
   let currentSection: DocSection = { id: 'overview', title: 'Overview', content: '' };
   let hasContent = false;
+  let inCodeBlock = false;
 
-  lines.forEach(line => {
-    const headerMatch = line.match(/^(#{1,4})\s+(.+)$/);
-    if (headerMatch) {
-      const level = headerMatch[1].length;
-      const text = headerMatch[2].trim();
-      const id = text.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-      toc.push({ id, text, level });
-    }
-
-    const h2Match = line.match(/^##\s+(.+)$/);
-    if (h2Match) {
-      if (hasContent) sections.push({ ...currentSection, content: currentSection.content.trim() });
-      const title = h2Match[1].trim();
-      const id = title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-      currentSection = { id, title, content: '' };
-      hasContent = false;
-    } else {
+  lines.forEach(lineRaw => {
+    const line = lineRaw.replace(/\r$/, '');
+    const trimmed = line.trim();
+    if (trimmed.startsWith('```')) {
+      inCodeBlock = !inCodeBlock;
       currentSection.content += line + '\n';
-      if (line.trim()) hasContent = true;
+      hasContent = true;
+      return;
     }
+
+    if (!inCodeBlock) {
+      const headerMatch = line.match(/^(#{1,4})\s+(.+)$/);
+      if (headerMatch) {
+        const level = headerMatch[1].length;
+        const text = headerMatch[2].trim();
+        // Remove markdown formatting characters for the ID and text
+        const cleanText = text.replace(/[*_~`]/g, '');
+        const id = cleanText.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+        toc.push({ id, text: cleanText, level });
+      }
+
+      const h2Match = line.match(/^##\s+(.+)$/);
+      if (h2Match) {
+        if (hasContent) sections.push({ ...currentSection, content: currentSection.content.trim() });
+        const title = h2Match[1].trim().replace(/[*_~`]/g, '');
+        const id = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+        currentSection = { id, title, content: '' };
+        hasContent = false;
+        return;
+      }
+    }
+
+    currentSection.content += line + '\n';
+    if (line.trim()) hasContent = true;
   });
 
   if (hasContent || sections.length === 0) sections.push({ ...currentSection, content: currentSection.content.trim() });
@@ -103,7 +118,7 @@ export const DocService = {
             .filter(d => d.id !== id && (d.category === metadata.category || d.tags?.some(t => metadata.tags?.includes(t))))
             .slice(0, 3);
 
-        return { ...metadata, sections, toc, content, backlinks, related };
+        return { ...metadata, sections, toc, content, rawContent: rawText, backlinks, related };
     } catch (error) {
         return null;
     }
@@ -162,7 +177,9 @@ export const DocService = {
     pinned: boolean, 
     icon?: string, 
     color?: string,
-    assetsData?: {name: string, content: string}[]
+    assetsData?: {name: string, content: string}[],
+    authorName?: string,
+    commitMessage?: string
   ): Promise<PullRequest> {
     const docMeta = registry.find(d => d.id === docId);
     if (!docMeta) {
@@ -182,7 +199,9 @@ export const DocService = {
         pinned,
         icon,
         color,
-        assetsData
+        assetsData,
+        authorName,
+        commitMessage
       })
     });
 

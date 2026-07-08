@@ -18,7 +18,7 @@ Lumina handles standard Markdown images with automatic figure wrapping and alt-t
 ## Videos
 Lumina supports video embedding with standard controls. Simply point to a direct video link.
 
-![Lumina Platform Demo](https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4)
+![Lumina Platform Demo](https://www.w3schools.com/html/mov_bbb.mp4)
 
 ## Figure Handling
 Note how both images and videos are wrapped in a `figure` tag with a caption pulled from the alt-text. On hover, a type badge appears in the top right corner.
