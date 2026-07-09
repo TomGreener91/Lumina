@@ -8,7 +8,7 @@ const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 let currentTree: NavItem[] = JSON.parse(JSON.stringify(initialTree));
 const registry: DocMetadata[] = JSON.parse(JSON.stringify(docRegistry));
 
-const parseMarkdown = (raw: string): { frontmatter: any, content: string, sections: DocSection[], toc: DocTocItem[] } => {
+export const parseMarkdown = (raw: string): { frontmatter: any, content: string, sections: DocSection[], toc: DocTocItem[] } => {
   // Trim leading whitespace to handle cases where files start with blank lines
   const trimmedRaw = raw.trimStart();
   let content = trimmedRaw;

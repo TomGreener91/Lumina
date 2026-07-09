@@ -57,6 +57,17 @@ export const HomePage = () => {
     return docRegistry.filter(doc => doc.tags?.includes(activeTag));
   }, [activeTag]);
 
+  const getResolvedPath = (node: any): string | undefined => {
+    if (node.path && docRegistry.some(m => m.id === node.path)) return node.path;
+    if (node.children && node.children.length > 0) {
+      for (const child of node.children) {
+        const resolved = getResolvedPath(child);
+        if (resolved) return resolved;
+      }
+    }
+    return node.path;
+  };
+
   const SCROLL_CONTAINER_CLASS = "max-h-[425px] overflow-y-auto custom-scrollbar pr-2 scroll-smooth";
 
   return (
@@ -81,11 +92,13 @@ export const HomePage = () => {
             const colorClass = getColorClass(item.color);
             const bgClass = colorClass.split(' ')[1] || 'bg-slate-50 dark:bg-slate-900';
             const textClass = colorClass.split(' ')[0] || 'text-slate-600 dark:text-slate-400';
+            
+            const resolvedPath = getResolvedPath(item);
 
-            return (
+            return resolvedPath ? (
               <Link 
-                key={item.path} 
-                to={`/docs/${item.path}`}
+                key={item.title} 
+                to={`/docs/${resolvedPath}`}
                 className="group relative bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 hover:shadow-xl transition-all duration-300"
               >
                 <div className={`mb-4 w-12 h-12 sm:w-16 sm:h-16 rounded-xl flex items-center justify-center transition-colors ${bgClass} group-hover:bg-brand-50 dark:group-hover:bg-brand-900/40`}>
@@ -96,6 +109,19 @@ export const HomePage = () => {
                   Explore <ArrowRight className="w-4 h-4 ml-1 transform group-hover:translate-x-1 transition-transform" />
                 </div>
               </Link>
+            ) : (
+              <div 
+                key={item.title} 
+                className="group relative bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 opacity-70 cursor-not-allowed"
+              >
+                <div className={`mb-4 w-12 h-12 sm:w-16 sm:h-16 rounded-xl flex items-center justify-center transition-colors ${bgClass}`}>
+                  <Icon className={`w-6 h-6 sm:w-8 sm:h-8 ${textClass}`} />
+                </div>
+                <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mb-2">{item.title}</h3>
+                <div className="flex items-center text-sm font-medium text-slate-400 dark:text-slate-500">
+                  Empty Section
+                </div>
+              </div>
             );
           })}
         </div>

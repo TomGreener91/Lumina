@@ -6,8 +6,10 @@ import { NavItem, DocManifestItem } from '../../types';
 import { ChevronDown, ChevronRight, Folder, FolderOpen, Settings2, LayoutGrid, ArrowLeftRight } from 'lucide-react';
 import { StructureManagerModal } from '../Doc/StructureManagerModal';
 import { getIconComponent, getColorClass } from '../../utils/iconMap';
-import { navigationTree } from '../../data/docs';
+import { navigationTree as baseNavigationTree } from '../../data/docs';
 import { useDocs } from '../../contexts/DocContext';
+import { useWorkspace } from '../../contexts/WorkspaceContext';
+import { patchNavigationTree } from '../../utils/treePatcher';
 
 interface TreeNodeProps {
   item: NavItem;
@@ -27,7 +29,10 @@ const TreeNode: React.FC<TreeNodeProps> = ({ item, depth = 0, onItemClick }) => 
     }
     // Otherwise, dive into children.
     if (node.children && node.children.length > 0) {
-      return getResolvedPath(node.children[0], manifestItems);
+      for (const child of node.children) {
+        const resolved = getResolvedPath(child, manifestItems);
+        if (resolved) return resolved;
+      }
     }
     return node.path;
   };
@@ -149,10 +154,16 @@ interface SidebarProps {
 
 export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose, items, title, rootPath }) => {
   const [isManagerOpen, setIsManagerOpen] = useState(false);
+  const { stagedChanges } = useWorkspace();
+  
+  const navigationTree = React.useMemo(() => {
+    return patchNavigationTree(baseNavigationTree, stagedChanges);
+  }, [stagedChanges]);
   const [isSectionSwitcherOpen, setIsSectionSwitcherOpen] = useState(false);
 
   const handleUpdate = () => {
-      window.location.reload();
+      // The tree will automatically re-render via useMemo watching stagedChanges.
+      // No need to reload the page.
   };
 
   return (

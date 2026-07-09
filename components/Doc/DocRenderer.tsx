@@ -10,8 +10,9 @@ import {
   Info, Lightbulb, AlertTriangle, AlertCircle, Sparkles, Box, Terminal, Zap,
   Settings, Type, HelpCircle, Asterisk, Maximize2, X
 } from 'lucide-react';
-import { DocService } from '../../services/DocService';
+import { DocService, parseMarkdown } from '../../services/DocService';
 import { useDocs } from '../../contexts/DocContext';
+import { useWorkspace } from '../../contexts/WorkspaceContext';
 import { MediaRenderer } from '../Shared/MediaRenderer';
 import mermaid from 'mermaid';
 
@@ -28,6 +29,7 @@ import { MarkdownRenderer } from '../Shared/MarkdownRenderer';
 export const DocRenderer = () => {
   const { docId } = useParams<{ docId: string }>();
   const location = useLocation();
+  const { stagedChanges } = useWorkspace();
   const [currentDoc, setCurrentDoc] = useState<any>(null);
   const [breadcrumbs, setBreadcrumbs] = useState<any[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -37,12 +39,41 @@ export const DocRenderer = () => {
   useEffect(() => {
     if (!docId) return;
     setIsLoading(true);
+    
     Promise.all([DocService.getDoc(docId), DocService.getBreadcrumbs(docId)]).then(([doc, crumbs]) => {
-        setCurrentDoc(doc);
+        let finalDoc = doc;
+
+        // Check if there are staged changes for this document
+        const stagedDoc = stagedChanges.find(c => {
+          if (c.type === 'UPDATE_FILE' || c.type === 'CREATE_FILE') {
+            return c.path.split('/').pop()?.replace(/\.md$/, '') === docId || c.path === docId;
+          }
+          if (c.type === 'MOVE_ITEM' && c.newPath) {
+            return c.newPath.split('/').pop()?.replace(/\.md$/, '').replace(/\/folder$/, '') === docId || c.newPath === docId;
+          }
+          return false;
+        });
+
+        if (stagedDoc && stagedDoc.content) {
+            const parsed = parseMarkdown(stagedDoc.content);
+            const frontmatterTitle = parsed.frontmatter?.title || stagedDoc.path.split('/').pop()?.replace('.md', '');
+            
+            finalDoc = {
+               ...(finalDoc || {}),
+               id: docId,
+               title: frontmatterTitle || 'New Document',
+               content: parsed.content,
+               sections: parsed.sections,
+               toc: parsed.toc,
+               rawContent: stagedDoc.content
+            };
+        }
+
+        setCurrentDoc(finalDoc);
         setBreadcrumbs(crumbs);
         setIsLoading(false);
     });
-  }, [docId]);
+  }, [docId, stagedChanges]);
 
   useEffect(() => {
     const container = contentRef.current;

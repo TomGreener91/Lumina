@@ -85,21 +85,9 @@ function scanDirectory(dir, parentPath = '') {
             registryItems.push(...reg);
             searchIndexItems.push(...searchIndex);
 
-            // Determine the path by linking to the first child's path (recursive)
-            const findFirstPath = (items) => {
-                for (const item of items) {
-                    if (!item.children) return item.path;
-                    const childPath = findFirstPath(item.children);
-                    if (childPath) return childPath;
-                }
-                return null;
-            };
-            
-            let folderPath = findFirstPath(nav);
-
             navItems.push({
                 title: folderMeta.title,
-                path: folderPath,
+                dirPath: relativePath.replace(/\\/g, '/'),
                 icon: folderMeta.icon,
                 color: folderMeta.color,
                 order: folderMeta.order,

@@ -12,12 +12,12 @@ export const handler: Handler = async (event) => {
 
   try {
     const body = JSON.parse(event.body || "{}");
-    const { docId, fileName, newContent, summary, pinned, icon, color, authorName, commitMessage } = body;
+    const { changes, assetsData, authorName, commitMessage } = body;
 
-    if (!docId || !fileName || newContent === undefined) {
+    if (!changes || !Array.isArray(changes) || changes.length === 0) {
       return {
         statusCode: 400,
-        body: JSON.stringify({ error: "Missing required fields" }),
+        body: JSON.stringify({ error: "Missing required fields: changes array" }),
       };
     }
 
@@ -33,7 +33,6 @@ export const handler: Handler = async (event) => {
     const octokit = new Octokit({ auth: GITHUB_PAT });
     const owner = GITHUB_OWNER;
     const repo = GITHUB_REPO;
-    const filePath = `public/docs/${fileName}`;
 
     // 1. Get latest main branch SHA (this is a commit SHA)
     const { data: refData } = await octokit.rest.git.getRef({
@@ -43,11 +42,11 @@ export const handler: Handler = async (event) => {
     });
     const baseSha = refData.object.sha;
 
-    // 2. Prepare blobs for assets and markdown file
+    // 2. Prepare blobs for assets and markdown files
     const tree: any[] = [];
-    const assetsData: { name: string, content: string }[] = body.assetsData || [];
+    const assets: { name: string, content: string }[] = assetsData || [];
     
-    for (const asset of assetsData) {
+    for (const asset of assets) {
       const assetPath = `public/images/uploads/${asset.name}`;
       const { data: blob } = await octokit.rest.git.createBlob({
         owner,
@@ -63,18 +62,53 @@ export const handler: Handler = async (event) => {
       });
     }
 
-    const { data: mdBlob } = await octokit.rest.git.createBlob({
-      owner,
-      repo,
-      content: Buffer.from(newContent).toString("base64"),
-      encoding: "base64",
-    });
-    tree.push({
-      path: filePath,
-      mode: "100644",
-      type: "blob",
-      sha: mdBlob.sha,
-    });
+    for (const change of changes) {
+      if (change.type === 'DELETE_FILE') {
+        tree.push({
+          path: `public/docs/${change.path}`,
+          mode: "100644",
+          type: "blob",
+          sha: null, // sha: null deletes the file
+        });
+      } else if (change.type === 'MOVE_ITEM') {
+        // delete old path
+        tree.push({
+          path: `public/docs/${change.path}`,
+          mode: "100644",
+          type: "blob",
+          sha: null,
+        });
+        // we assume content is provided for the new path
+        if (change.content !== undefined) {
+          const { data: mdBlob } = await octokit.rest.git.createBlob({
+            owner,
+            repo,
+            content: Buffer.from(change.content).toString("base64"),
+            encoding: "base64",
+          });
+          tree.push({
+            path: `public/docs/${change.newPath}`,
+            mode: "100644",
+            type: "blob",
+            sha: mdBlob.sha,
+          });
+        }
+      } else if (change.content !== undefined) {
+        // Create or update file
+        const { data: mdBlob } = await octokit.rest.git.createBlob({
+          owner,
+          repo,
+          content: Buffer.from(change.content).toString("base64"),
+          encoding: "base64",
+        });
+        tree.push({
+          path: `public/docs/${change.path}`,
+          mode: "100644",
+          type: "blob",
+          sha: mdBlob.sha,
+        });
+      }
+    }
 
     // 3. Create a new Tree extending the base branch
     const { data: newTree } = await octokit.rest.git.createTree({
@@ -85,7 +119,7 @@ export const handler: Handler = async (event) => {
     });
 
     // 4. Create a single Commit
-    let finalCommitMessage = commitMessage || summary || `Update ${fileName}`;
+    let finalCommitMessage = commitMessage || `Update workspace workspace`;
     if (authorName) {
       finalCommitMessage += `\n\nSubmitted by: ${authorName}`;
     }
@@ -100,7 +134,7 @@ export const handler: Handler = async (event) => {
 
     // 5. Create new branch pointing to the new commit
     const timestamp = Date.now();
-    const branchName = `editor-update-${docId}-${timestamp}`;
+    const branchName = `editor-workspace-${timestamp}`;
     await octokit.rest.git.createRef({
       owner,
       repo,
@@ -115,7 +149,7 @@ export const handler: Handler = async (event) => {
       title: finalCommitMessage,
       head: branchName,
       base: "main",
-      body: `Automated PR generated from web editor for \`${fileName}\`.\n\n**Metadata Changes:**\n- Pinned: ${pinned}\n- Icon: ${icon || 'None'}\n- Color: ${color || 'None'}\n\nPlease review the changes before merging.`,
+      body: `Automated PR generated from workspace staging area.\n\nChanges included:\n${changes.map((c: any) => `- ${c.type}: ${c.path}`).join('\n')}\n\nPlease review the changes before merging.`,
     });
 
     return {

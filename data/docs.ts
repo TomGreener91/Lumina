@@ -4,7 +4,7 @@ import { DocMetadata, NavItem } from '../types';
 export const navigationTree: NavItem[] = [
   {
     "title": "Lumina Guide",
-    "path": "how-to-use",
+    "dirPath": "lumina-guide",
     "icon": "BookOpen",
     "color": "blue",
     "order": 1,
@@ -18,7 +18,7 @@ export const navigationTree: NavItem[] = [
       },
       {
         "title": "Markdown Guidance",
-        "path": "markdown-showcase-interactive",
+        "dirPath": "lumina-guide/markdown-guidance",
         "icon": "FileText",
         "children": [
           {
@@ -46,7 +46,7 @@ export const navigationTree: NavItem[] = [
       },
       {
         "title": "Onboarding",
-        "path": "team-dev",
+        "dirPath": "lumina-guide/onboarding",
         "icon": "Users",
         "children": [
           {
@@ -102,7 +102,7 @@ export const navigationTree: NavItem[] = [
   },
   {
     "title": "Core Concepts",
-    "path": "analytics",
+    "dirPath": "core-concepts",
     "icon": "Layers",
     "color": "purple",
     "children": [
@@ -140,26 +140,26 @@ export const navigationTree: NavItem[] = [
   },
   {
     "title": "Engineering Standards",
-    "path": "buttons",
+    "dirPath": "standards",
     "icon": "ShieldCheck",
     "color": "emerald",
     "children": [
       {
         "title": "360 Viewer",
-        "path": null,
+        "dirPath": "standards/360-viewer",
         "icon": "Globe",
         "color": "cyan",
         "children": []
       },
       {
         "title": "Design System",
-        "path": "buttons",
+        "dirPath": "standards/design-system",
         "icon": "Puzzle",
         "color": "rose",
         "children": [
           {
             "title": "UI Components",
-            "path": "buttons",
+            "dirPath": "standards/design-system/components",
             "icon": "Box",
             "color": "indigo",
             "children": [
@@ -187,7 +187,7 @@ export const navigationTree: NavItem[] = [
       },
       {
         "title": "Frontend Standards",
-        "path": "react-standards",
+        "dirPath": "standards/frontend",
         "icon": "Layout",
         "color": "indigo",
         "children": [
@@ -230,13 +230,13 @@ export const navigationTree: NavItem[] = [
   },
   {
     "title": "Reference",
-    "path": "glossary-data-viz",
+    "dirPath": "reference",
     "icon": "BookOpen",
     "color": "amber",
     "children": [
       {
         "title": "Glossary",
-        "path": "glossary-data-viz",
+        "dirPath": "reference/glossary",
         "icon": "Folder",
         "children": [
           {
@@ -269,13 +269,13 @@ export const navigationTree: NavItem[] = [
   },
   {
     "title": "Software",
-    "path": "software-3dsmax",
+    "dirPath": "software",
     "icon": "Cpu",
     "color": "indigo",
     "children": [
       {
         "title": "3d",
-        "path": "software-3dsmax",
+        "dirPath": "software/3d",
         "icon": "Folder",
         "children": [
           {
@@ -293,8 +293,8 @@ export const navigationTree: NavItem[] = [
         ]
       },
       {
-        "title": "creative",
-        "path": "software-adobe",
+        "title": "Creative",
+        "dirPath": "software/creative",
         "icon": "Folder",
         "children": [
           {
@@ -312,13 +312,13 @@ export const navigationTree: NavItem[] = [
         ]
       },
       {
-        "title": "engines",
-        "path": "unity-advanced-patterns",
+        "title": "Engines",
+        "dirPath": "software/engines",
         "icon": "Folder",
         "children": [
           {
             "title": "Unity Development",
-            "path": "unity-advanced-patterns",
+            "dirPath": "software/engines/unity",
             "icon": "Gamepad2",
             "color": "teal",
             "children": [
@@ -357,8 +357,8 @@ export const navigationTree: NavItem[] = [
         ]
       },
       {
-        "title": "pipeline",
-        "path": "software-deadline",
+        "title": "Pipeline",
+        "dirPath": "software/pipeline",
         "icon": "Folder",
         "children": [
           {

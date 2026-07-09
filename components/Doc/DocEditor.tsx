@@ -1,6 +1,8 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { MarkdownRenderer } from '../Shared/MarkdownRenderer';
+import { useDocs } from '../../contexts/DocContext';
+import { useWorkspace } from '../../contexts/WorkspaceContext';
 import { DocService } from '../../services/DocService';
 import { DocPage } from '../../types';
 import { 
@@ -8,7 +10,7 @@ import {
   Bold, Italic, List, Pin, ChevronDown, FileText, Ban, Hash, Quote, Code, 
   FolderTree, Table, MessageSquare, Lightbulb, AlertTriangle, Layers, Activity, Settings, HelpCircle,
   Plus, Trash2, Layout, Folder, File, X, ChevronRight, Wand2, Film, AlignLeft, 
-  ArrowRight, Info, Sparkles, AlertCircle, ChevronLeft, MoveHorizontal, ListOrdered, CheckCircle2
+  ArrowRight, Info, Sparkles, AlertCircle, ChevronLeft, MoveHorizontal, ListOrdered, CheckCircle2, Save
 } from 'lucide-react';
 import { AutoLinkText } from '../../utils/autoLinker';
 import { MediaRenderer } from '../Shared/MediaRenderer';
@@ -82,10 +84,6 @@ const MediaWizard = ({ type, onInsert, onCancel, onFileUpload }: { type: 'image'
   const handleInsert = () => {
     if (file) {
       onFileUpload(file);
-      // Use the actual filename for the path that will be pushed to github
-      // For immediate preview, the markdown will use the blob url? No, it's better to use the future public url
-      // Actually, if we use the future public url, it won't preview locally unless we intercept it.
-      // So let's insert the future public URL into markdown:
       const safeName = file.name.replace(/[^a-zA-Z0-9.\-]/g, '_');
       onInsert(`\n![${alt || safeName}](/images/uploads/${safeName})\n`);
     } else {
@@ -206,7 +204,6 @@ const FolderWizard = ({ onInsert, onCancel }: { onInsert: (md: string) => void, 
   );
 };
 
-// Fix: Add missing PropsWizard component
 const PropsWizard = ({ onInsert, onCancel }: { onInsert: (md: string) => void, onCancel: () => void }) => {
   const [props, setProps] = useState([{ name: 'propName', type: 'string', default: "''", description: 'A description', required: false }]);
 
@@ -275,7 +272,6 @@ const PropsWizard = ({ onInsert, onCancel }: { onInsert: (md: string) => void, o
   );
 };
 
-// Fix: Add missing TabsWizard component
 const TabsWizard = ({ onInsert, onCancel }: { onInsert: (md: string) => void, onCancel: () => void }) => {
   const [tabs, setTabs] = useState([{ title: 'Tab 1', content: 'Content for tab 1' }]);
 
@@ -326,7 +322,9 @@ const TabsWizard = ({ onInsert, onCancel }: { onInsert: (md: string) => void, on
 export const DocEditor = () => {
   const { docId } = useParams<{ docId: string }>();
   const navigate = useNavigate();
-  const [doc, setDoc] = useState<DocPage | null>(null);
+  const { manifest } = useDocs();
+  const { stageChange, stagedChanges } = useWorkspace();
+  const [doc, setDoc] = useState<any | null>(null);
   const [markdownContent, setMarkdownContent] = useState('');
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
@@ -338,9 +336,6 @@ export const DocEditor = () => {
   
   const [activeWizard, setActiveWizard] = useState<'props' | 'tabs' | 'folder' | 'callout' | 'image' | 'video' | null>(null);
   const [stagedAssets, setStagedAssets] = useState<{file: File, safeName: string}[]>([]);
-  const [showSaveModal, setShowSaveModal] = useState(false);
-  const [authorName, setAuthorName] = useState('');
-  const [commitMessage, setCommitMessage] = useState('');
   const [saveError, setSaveError] = useState('');
   
   const [frontmatterStr, setFrontmatterStr] = useState('');
@@ -355,10 +350,34 @@ export const DocEditor = () => {
   useEffect(() => {
     if (docId) {
       DocService.getDoc(docId).then((data) => {
-        if (data) {
-          setDoc(data);
+        let finalData = data;
+        
+        // Check if there are staged changes for this document
+        const stagedDoc = stagedChanges.find(c => {
+          if (c.type === 'UPDATE_FILE' || c.type === 'CREATE_FILE') {
+            return c.path.split('/').pop()?.replace(/\.md$/, '') === docId || c.path === docId;
+          }
+          if (c.type === 'MOVE_ITEM' && c.newPath) {
+            return c.newPath.split('/').pop()?.replace(/\.md$/, '').replace(/\/folder$/, '') === docId || c.newPath === docId;
+          }
+          return false;
+        });
+
+        if (stagedDoc && stagedDoc.content) {
+            finalData = {
+               ...(finalData || {}),
+               id: docId,
+               fileName: stagedDoc.type === 'MOVE_ITEM' ? stagedDoc.newPath : stagedDoc.path,
+               title: (finalData && finalData.title) || (stagedDoc.type === 'MOVE_ITEM' ? stagedDoc.newPath : stagedDoc.path)?.split('/').pop()?.replace('.md', '') || 'New Document',
+               rawContent: stagedDoc.content,
+               content: stagedDoc.content
+            };
+        }
+
+        if (finalData) {
+          setDoc(finalData);
           
-          const raw = data.rawContent || data.content;
+          const raw = finalData.rawContent || finalData.content;
           const fmMatch = raw.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
           if (fmMatch) {
             setFrontmatterStr(fmMatch[0] + '\n');
@@ -368,19 +387,19 @@ export const DocEditor = () => {
             setMarkdownContent(raw);
           }
           
-          setIsPinned(!!data.pinned);
-          setSelectedIcon(data.icon || '');
-          setSelectedColor(data.color || 'slate');
+          setIsPinned(!!finalData.pinned);
+          setSelectedIcon(finalData.icon || '');
+          setSelectedColor(finalData.color || 'slate');
           
-          setMetaTitle(data.title || '');
-          setMetaSummary(data.summary || '');
-          setMetaTags(data.tags ? data.tags.join(', ') : '');
-          setMetaOrder(data.order ? data.order.toString() : '');
+          setMetaTitle(finalData.title || '');
+          setMetaSummary(finalData.summary || '');
+          setMetaTags(finalData.tags ? finalData.tags.join(', ') : '');
+          setMetaOrder(finalData.order ? finalData.order.toString() : '');
         }
         setIsLoading(false);
       });
     }
-  }, [docId]);
+  }, [docId, stagedChanges]);
 
   const handleFileUpload = (file: File) => {
     const safeName = file.name.replace(/[^a-zA-Z0-9.\-]/g, '_');
@@ -439,7 +458,6 @@ export const DocEditor = () => {
       
       const finalContent = finalFm + markdownContent;
 
-      // Read all staged assets as base64
       const assetsData = await Promise.all(stagedAssets.map(async (asset) => {
         return new Promise<{name: string, content: string}>((resolve) => {
           const reader = new FileReader();
@@ -451,13 +469,19 @@ export const DocEditor = () => {
         });
       }));
 
-      await DocService.submitChangeRequest(doc.id, finalContent, commitMessage || `Update ${doc.title}`, isPinned, selectedIcon, selectedColor, assetsData, authorName, commitMessage);
+      stageChange({
+        type: 'UPDATE_FILE',
+        path: doc.fileName,
+        content: finalContent,
+        assetsData: assetsData,
+      });
+
       setIsSaving(false);
       setSaveSuccess(true);
-      setTimeout(() => navigate(`/docs/${doc.id}`), 2000);
+      setTimeout(() => setSaveSuccess(false), 3000);
     } catch (error: any) {
       setIsSaving(false);
-      setSaveError(error.message || 'Failed to submit changes. Please try again.');
+      setSaveError(error.message || 'Failed to stage changes. Please try again.');
     }
   };
 
@@ -488,7 +512,6 @@ export const DocEditor = () => {
 
   return (
     <div className="flex flex-col h-screen bg-white dark:bg-slate-950">
-      {/* Wizard Modals */}
       {activeWizard && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
            <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl w-full max-w-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
@@ -513,47 +536,6 @@ export const DocEditor = () => {
                 {activeWizard === 'callout' && <CalloutWizard onInsert={insertText} onCancel={() => setActiveWizard(null)} />}
                 {activeWizard === 'image' && <MediaWizard type="image" onInsert={insertText} onCancel={() => setActiveWizard(null)} onFileUpload={handleFileUpload} />}
                 {activeWizard === 'video' && <MediaWizard type="video" onInsert={insertText} onCancel={() => setActiveWizard(null)} onFileUpload={handleFileUpload} />}
-             </div>
-           </div>
-        </div>
-      )}
-
-      {/* Save Modal */}
-      {showSaveModal && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
-           <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl w-full max-w-lg border border-slate-200 dark:border-slate-800 overflow-hidden">
-             <div className="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center bg-slate-50 dark:bg-slate-950/30">
-               <div className="flex items-center gap-2">
-                 <GitPullRequest className="w-4 h-4 text-brand-600" />
-                 <h3 className="font-bold text-slate-800 dark:text-white">Save Changes</h3>
-               </div>
-               <button onClick={() => !isSaving && setShowSaveModal(false)} disabled={isSaving} className="text-slate-400 hover:text-slate-600 disabled:opacity-50"><X className="w-5 h-5" /></button>
-             </div>
-             <div className="p-6 space-y-4">
-                {saveError && (
-                  <div className="p-3 bg-red-50 text-red-600 text-sm rounded-lg border border-red-100">
-                    {saveError}
-                  </div>
-                )}
-                {saveSuccess && (
-                  <div className="p-3 bg-green-50 text-green-600 text-sm rounded-lg border border-green-100 flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4" /> Pull request created successfully! Redirecting...
-                  </div>
-                )}
-                <div>
-                  <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1.5">Your Name (Optional)</label>
-                  <input type="text" value={authorName} onChange={e => setAuthorName(e.target.value)} disabled={isSaving || saveSuccess} placeholder="e.g. Jane Doe" className="w-full px-4 py-2 text-sm border rounded-lg dark:bg-slate-900 dark:border-slate-700 dark:text-white outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 disabled:opacity-50" />
-                </div>
-                <div>
-                  <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1.5">What changed?</label>
-                  <textarea value={commitMessage} onChange={e => setCommitMessage(e.target.value)} disabled={isSaving || saveSuccess} placeholder="Briefly describe your changes..." className="w-full px-4 py-2 text-sm border rounded-lg dark:bg-slate-900 dark:border-slate-700 dark:text-white h-24 resize-none outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 disabled:opacity-50" />
-                </div>
-                <div className="flex justify-end gap-3 pt-4 border-t dark:border-slate-800">
-                  <button onClick={() => setShowSaveModal(false)} disabled={isSaving || saveSuccess} className="px-4 py-2 text-sm text-slate-500 disabled:opacity-50">Cancel</button>
-                  <button onClick={handleSave} disabled={isSaving || saveSuccess} className="px-6 py-2 text-sm font-bold bg-brand-600 text-white rounded-lg shadow-md hover:bg-brand-700 flex items-center gap-2 disabled:opacity-70">
-                    {isSaving && <Loader2 className="w-3.5 h-3.5 animate-spin" />} {saveSuccess ? 'Saved!' : 'Confirm Save'}
-                  </button>
-                </div>
              </div>
            </div>
         </div>
@@ -647,9 +629,18 @@ export const DocEditor = () => {
             <button onClick={() => setShowPreview(false)} className={`px-3 py-1.5 rounded-md flex items-center gap-2 transition-all ${!showPreview ? 'bg-white dark:bg-slate-700 shadow-sm text-brand-600 dark:text-brand-400' : 'hover:text-slate-900 dark:hover:text-white'}`}><FileText className="w-4 h-4" /> Write</button>
             <button onClick={() => setShowPreview(true)} className={`px-3 py-1.5 rounded-md flex items-center gap-2 transition-all ${showPreview ? 'bg-white dark:bg-slate-700 shadow-sm text-brand-600 dark:text-brand-400' : 'hover:text-slate-900 dark:hover:text-white'}`}><ArrowLeft className="w-4 h-4 rotate-180" /> Preview</button>
           </div>
-          <button onClick={() => setShowSaveModal(true)} disabled={isSaving} className="flex items-center gap-2 px-4 py-2 bg-brand-600 text-white rounded-lg hover:bg-brand-700 font-medium disabled:opacity-70 shadow-lg shadow-brand-500/20">
-            {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <GitPullRequest className="w-4 h-4" />} Save
-          </button>
+          <div className="flex items-center gap-2">
+            {saveError && <span className="text-sm text-red-500 mr-2">{saveError}</span>}
+            {saveSuccess && <span className="text-sm text-emerald-500 mr-2 animate-pulse">Changes Staged!</span>}
+            <button 
+              onClick={handleSave} 
+              disabled={isSaving}
+              className="flex items-center gap-2 px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold rounded-lg shadow-sm transition-colors disabled:opacity-50"
+            >
+              <Save className="w-4 h-4" />
+              {isSaving ? 'Staging...' : 'Stage Changes'}
+            </button>
+          </div>
         </div>
       </header>
 

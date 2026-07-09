@@ -23,6 +23,7 @@ export interface DocMetadata {
   fileName: string; // The pointer to the static .md file
   icon?: string; // Icon name for the section/page
   color?: string; // Color theme for the section
+  order?: number;
 }
 
 // 2. THE CONTENT (Fetched on demand)
@@ -48,11 +49,13 @@ export interface DocManifestItem {
 
 export interface NavItem {
   title: string;
-  path?: string; // Optional: purely structural folders don't need a path
+  path?: string; // The URL slug
+  dirPath?: string; // The physical directory path (for folders)
+  filePath?: string; // The physical file path (for files)
   children?: NavItem[];
-  isOpen?: boolean;
   icon?: string;
   color?: string;
+  order?: number;
 }
 
 export interface SearchResult {

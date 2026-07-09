@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { DocService } from '../../services/DocService';
+import { useWorkspace } from '../../contexts/WorkspaceContext';
 import { NavItem } from '../../types';
 import { FolderPlus, FilePlus, X, Loader2, ArrowRightLeft, Folder } from 'lucide-react';
 
@@ -10,6 +11,7 @@ interface StructureManagerModalProps {
 }
 
 export const StructureManagerModal: React.FC<StructureManagerModalProps> = ({ isOpen, onClose, onUpdate }) => {
+  const { stageChange } = useWorkspace();
   const [activeTab, setActiveTab] = useState<'create' | 'move'>('create');
   const [isLoading, setIsLoading] = useState(false);
   const [tree, setTree] = useState<NavItem[]>([]);
@@ -34,7 +36,16 @@ export const StructureManagerModal: React.FC<StructureManagerModalProps> = ({ is
       e.preventDefault();
       setIsLoading(true);
       try {
-          await DocService.createNode(createType, newTitle, createParent);
+          const safeTitle = newTitle.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+          let newPath = createParent === 'root' ? safeTitle : `${createParent}/${safeTitle}`;
+          if (createType === 'file') newPath += '.md';
+          else newPath += '/folder.md';
+          
+          stageChange({
+            type: createType === 'file' ? 'CREATE_FILE' : 'CREATE_FOLDER',
+            path: newPath,
+            content: `---\ntitle: ${newTitle}\nid: ${safeTitle}\n---\n\nNew ${createType} content here.`,
+          });
           onUpdate();
           onClose();
           setNewTitle('');
@@ -50,7 +61,23 @@ export const StructureManagerModal: React.FC<StructureManagerModalProps> = ({ is
       if (!moveItem) return;
       setIsLoading(true);
       try {
-          await DocService.moveNode(moveItem, moveTarget);
+          const itemName = moveItem.split('/').pop() || moveItem;
+          const newPath = moveTarget === 'root' ? itemName : `${moveTarget}/${itemName}`;
+          
+          let contentToPreserve = undefined;
+          const docId = moveItem.replace(/\.md$/, '').replace(/\/folder$/, '');
+          const existingDoc = await DocService.getDoc(docId);
+          if (existingDoc && existingDoc.rawContent) {
+              contentToPreserve = existingDoc.rawContent;
+          }
+          
+          stageChange({
+            type: 'MOVE_ITEM',
+            path: moveItem,
+            newPath: newPath,
+            content: contentToPreserve
+          });
+          
           onUpdate();
           onClose();
       } catch (err) {
@@ -65,8 +92,8 @@ export const StructureManagerModal: React.FC<StructureManagerModalProps> = ({ is
       return items.map(item => {
           if (item.children) {
               return (
-                  <React.Fragment key={item.path}>
-                      <option value={item.path}>
+                  <React.Fragment key={item.dirPath || item.path}>
+                      <option value={item.dirPath}>
                           {'\u00A0'.repeat(depth * 4)}📂 {item.title}
                       </option>
                       {renderFolderOptions(item.children, depth + 1)}
@@ -80,8 +107,8 @@ export const StructureManagerModal: React.FC<StructureManagerModalProps> = ({ is
   // Helper to render all items for "Move Item" source selector
   const renderAllItems = (items: NavItem[], depth = 0) => {
       return items.map(item => (
-          <React.Fragment key={item.path}>
-              <option value={item.path}>
+          <React.Fragment key={item.dirPath || item.filePath || item.path}>
+              <option value={item.children ? item.dirPath : item.filePath}>
                   {'\u00A0'.repeat(depth * 4)}{item.children ? '📂' : '📄'} {item.title}
               </option>
               {item.children && renderAllItems(item.children, depth + 1)}
@@ -120,7 +147,7 @@ export const StructureManagerModal: React.FC<StructureManagerModalProps> = ({ is
         </div>
 
         {/* Content */}
-        <div className="p-6">
+        <div className="p-6 overflow-y-auto">
             {activeTab === 'create' ? (
                 <form onSubmit={handleCreate} className="space-y-4">
                     <div>

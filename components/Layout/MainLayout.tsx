@@ -3,13 +3,17 @@ import React, { useState, useMemo, useEffect } from 'react';
 import { Outlet, useLocation, NavLink, Link } from 'react-router-dom';
 import { Sidebar } from './Sidebar';
 import { SearchModal } from '../Search/SearchModal';
-import { Menu, Search, Github, Bell, FileText, Moon, Sun, ChevronRight } from 'lucide-react';
+import { PublishModal } from '../Workspace/PublishModal';
+import { Menu, Search, Github, Bell, FileText, Moon, Sun, ChevronRight, Save } from 'lucide-react';
 import { useDocs } from '../../contexts/DocContext';
-import { navigationTree } from '../../data/docs';
+import { useWorkspace } from '../../contexts/WorkspaceContext';
+import { navigationTree as baseNavigationTree, docRegistry } from '../../data/docs';
 import { findActiveRoot } from '../../utils/navigation';
+import { patchNavigationTree } from '../../utils/treePatcher';
 
 export const MainLayout = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [isPublishModalOpen, setIsPublishModalOpen] = useState(false);
   const { setIsSearchOpen } = useDocs();
   const location = useLocation();
   
@@ -25,16 +29,34 @@ export const MainLayout = () => {
     else { root.classList.remove('dark'); localStorage.theme = 'light'; }
   }, [theme]);
 
+  const { stagedChanges } = useWorkspace();
+
+  const navigationTree = useMemo(() => {
+    return patchNavigationTree(baseNavigationTree, stagedChanges);
+  }, [stagedChanges]);
+
   const activeRoot = useMemo(() => {
     const currentPath = location.pathname.split('/').pop() || '';
     return findActiveRoot(navigationTree, currentPath);
-  }, [location.pathname]);
+  }, [location.pathname, navigationTree]);
 
   const toggleTheme = () => setTheme(theme === 'dark' ? 'light' : 'dark');
+
+  const getResolvedPath = (node: any): string | undefined => {
+    if (node.path && docRegistry.some(m => m.id === node.path)) return node.path;
+    if (node.children && node.children.length > 0) {
+      for (const child of node.children) {
+        const resolved = getResolvedPath(child);
+        if (resolved) return resolved;
+      }
+    }
+    return node.path;
+  };
 
   return (
     <div className="h-screen bg-white dark:bg-slate-950 flex flex-col overflow-hidden">
       <SearchModal />
+      <PublishModal isOpen={isPublishModalOpen} onClose={() => setIsPublishModalOpen(false)} />
 
       <header className="flex-none z-40 w-full bg-white/80 dark:bg-slate-950/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
          <div className="flex items-center h-14 sm:h-16 px-4 lg:px-8 max-w-[1920px] mx-auto">
@@ -58,23 +80,39 @@ export const MainLayout = () => {
 
             {/* Desktop Nav */}
             <nav className="hidden lg:flex items-center gap-1">
-              {navigationTree.map((rootItem) => {
-                 const isActive = !isHomePage && activeRoot.path === rootItem.path;
-                 return (
+              {navigationTree.map((rootNode) => {
+                 const isActive = activeRoot.path === rootNode.path;
+                 const resolvedPath = getResolvedPath(rootNode);
+                 return resolvedPath ? (
                     <NavLink
-                       key={rootItem.path}
-                       to={`/docs/${rootItem.path}`}
-                       className={({isActive}) => `px-3.5 py-1.5 rounded-md text-sm font-medium transition-all whitespace-nowrap ${isActive ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900' : 'text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'}`}
+                        key={rootNode.title}
+                        to={`/docs/${resolvedPath}`}
+                        className={`px-3 py-1.5 text-sm font-semibold rounded-md transition-colors
+                          ${isActive 
+                            ? 'bg-brand-50 text-brand-700 dark:bg-brand-500/10 dark:text-brand-400' 
+                            : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50 dark:text-slate-400 dark:hover:text-slate-200 dark:hover:bg-slate-800'
+                          }
+                        `}
                     >
-                       {rootItem.title}
+                      {rootNode.title}
                     </NavLink>
-                 );
+                 ) : null;
               })}
             </nav>
 
             <div className="flex-1"></div>
 
             <div className="flex items-center gap-1 sm:gap-4">
+                {stagedChanges.length > 0 && (
+                  <button 
+                      onClick={() => setIsPublishModalOpen(true)}
+                      className="hidden sm:flex items-center gap-2 px-3 py-1.5 bg-brand-50 text-brand-600 dark:bg-brand-500/10 dark:text-brand-400 rounded-md hover:bg-brand-100 dark:hover:bg-brand-500/20 transition-all font-semibold text-sm"
+                  >
+                      <Save className="w-4 h-4" />
+                      Publish ({stagedChanges.length})
+                  </button>
+                )}
+
                 <button 
                     onClick={() => setIsSearchOpen(true)}
                     className="flex items-center gap-2 px-2 sm:px-3 py-1.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-400 dark:text-slate-500 rounded-md hover:border-brand-500 transition-all group"
