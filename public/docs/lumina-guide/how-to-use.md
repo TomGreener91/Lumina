@@ -1,4 +1,3 @@
-
 ---
 title: How to Use
 id: how-to-use
@@ -26,6 +25,9 @@ Documentation in Lumina is more than just static text.
 
 ### The Auto-Linker
 Lumina automatically identifies key technical terms. If you see a term that looks like a button (e.g., **Architecture** or **Data Flow**), clicking it will take you directly to its definition or source documentation.
+
+### Glossary Tooltips
+In addition to page links, Lumina integrates a dynamic glossary engine. When standard industry terms like Live Data, Semi-Live Data, or Component are mentioned anywhere in the documentation, they will feature a subtle dotted underline. Hovering over these terms instantly reveals a custom tooltip containing their full definition!
 
 ### Table of Contents (TOC)
 On larger screens, the right-hand panel shows the current page's structure.

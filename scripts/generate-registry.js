@@ -8,8 +8,43 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const DOCS_DIR = path.join(__dirname, '../public/docs');
+const GLOSSARY_DIR = path.join(__dirname, '../public/docs/reference/glossary');
 const OUTPUT_FILE = path.join(__dirname, '../data/docs.ts');
 const SEARCH_INDEX_FILE = path.join(__dirname, '../data/search-index.ts');
+
+function extractGlossaryTerms() {
+    if (!fs.existsSync(GLOSSARY_DIR)) return [];
+    
+    const terms = [];
+    const files = fs.readdirSync(GLOSSARY_DIR).filter(f => f.endsWith('.md') && f !== 'folder.md');
+    
+    for (const file of files) {
+        const fullPath = path.join(GLOSSARY_DIR, file);
+        const fileContent = fs.readFileSync(fullPath, 'utf-8');
+        const { data, content } = matter(fileContent);
+        const pathId = data.id || file.replace('.md', '');
+        
+        // Match `## Term Name` or `### Term Name` followed by its description
+        const regex = /^#{2,3}\s+(.+)\r?\n([\s\S]*?)(?=\r?\n^#|$)/gm;
+        let match;
+        while ((match = regex.exec(content)) !== null) {
+            const termName = match[1].trim();
+            const description = match[2].trim();
+            
+            // Skip overview or category headers if they don't have descriptions, 
+            // but the regex enforces some non-empty description. We just want to make sure it's valid.
+            if (termName && description && description.length > 10) {
+                terms.push({
+                    term: termName,
+                    description: description,
+                    path: pathId,
+                    id: termName.toLowerCase().replace(/[^a-z0-9]+/g, '-')
+                });
+            }
+        }
+    }
+    return terms;
+}
 
 function scanDirectory(dir, parentPath = '') {
     if (!fs.existsSync(dir)) {
@@ -122,12 +157,17 @@ function scanDirectory(dir, parentPath = '') {
 console.log('Scanning documentation in:', DOCS_DIR);
 const { nav, reg, searchIndex } = scanDirectory(DOCS_DIR);
 
+console.log('Extracting glossary terms...');
+const glossaryTerms = extractGlossaryTerms();
+
 const fileContent = `
 import { DocMetadata, NavItem } from '../types';
 
 export const navigationTree: NavItem[] = ${JSON.stringify(nav, null, 2)};
 
 export const docRegistry: DocMetadata[] = ${JSON.stringify(reg, null, 2)};
+
+export const glossaryTerms = ${JSON.stringify(glossaryTerms, null, 2)};
 `;
 
 // Ensure directory exists
