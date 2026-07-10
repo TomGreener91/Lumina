@@ -3,7 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { MarkdownRenderer } from '../Shared/MarkdownRenderer';
 import { useDocs } from '../../contexts/DocContext';
 import { useWorkspace } from '../../contexts/WorkspaceContext';
-import { DocService } from '../../services/DocService';
+import { DocService, parseMarkdown } from '../../services/DocService';
 import { DocPage } from '../../types';
 import { 
   ArrowLeft, CheckCircle, Loader2, GitPullRequest, Image as ImageIcon, Link as LinkIcon, 
@@ -354,23 +354,32 @@ export const DocEditor = () => {
         
         // Check if there are staged changes for this document
         const stagedDoc = stagedChanges.find(c => {
+          const normalizedPath = c.path.replace(/\\/g, '/');
           if (c.type === 'UPDATE_FILE' || c.type === 'CREATE_FILE') {
-            return c.path.split('/').pop()?.replace(/\.md$/, '') === docId || c.path === docId;
+            return normalizedPath.split('/').pop()?.replace(/\.md$/, '') === docId || normalizedPath === docId;
           }
           if (c.type === 'MOVE_ITEM' && c.newPath) {
-            return c.newPath.split('/').pop()?.replace(/\.md$/, '').replace(/\/folder$/, '') === docId || c.newPath === docId;
+            const normalizedNewPath = c.newPath.replace(/\\/g, '/');
+            return normalizedNewPath.split('/').pop()?.replace(/\.md$/, '').replace(/\/folder$/, '') === docId || normalizedNewPath === docId;
           }
           return false;
         });
 
         if (stagedDoc && stagedDoc.content) {
+            const parsed = parseMarkdown(stagedDoc.content);
             finalData = {
                ...(finalData || {}),
                id: docId,
                fileName: stagedDoc.type === 'MOVE_ITEM' ? stagedDoc.newPath : stagedDoc.path,
-               title: (finalData && finalData.title) || (stagedDoc.type === 'MOVE_ITEM' ? stagedDoc.newPath : stagedDoc.path)?.split('/').pop()?.replace('.md', '') || 'New Document',
+               title: parsed.frontmatter?.title || (finalData && finalData.title) || (stagedDoc.type === 'MOVE_ITEM' ? stagedDoc.newPath : stagedDoc.path)?.split('/').pop()?.replace('.md', '') || 'New Document',
+               icon: parsed.frontmatter?.icon || finalData?.icon,
+               color: parsed.frontmatter?.color || finalData?.color,
+               summary: parsed.frontmatter?.summary || finalData?.summary,
+               tags: Array.isArray(parsed.frontmatter?.tags) ? parsed.frontmatter.tags : (typeof parsed.frontmatter?.tags === 'string' ? parsed.frontmatter.tags.split(',').map(t => t.trim()) : finalData?.tags),
+               order: parsed.frontmatter?.order || finalData?.order,
+               pinned: parsed.frontmatter?.pinned === 'true' || finalData?.pinned,
                rawContent: stagedDoc.content,
-               content: stagedDoc.content
+               content: parsed.content || ''
             };
         }
 
@@ -414,7 +423,7 @@ export const DocEditor = () => {
           if (content.match(regex)) {
               return content.replace(regex, `${key}: ${value}`);
           } else {
-              return content.replace(/^(---[\\s\\S]+?)(---)/, `$1${key}: ${value}\n$2`);
+              return content.replace(/^(---[\s\S]+?)(---)/, `$1${key}: ${value}\n$2`);
           }
       };
 
@@ -427,11 +436,22 @@ export const DocEditor = () => {
       if (metaTags) {
           const tagsArray = metaTags.split(',').map(t => t.trim()).filter(Boolean);
           if (tagsArray.length > 0) {
-              fm = replaceOrInsert(fm, 'tags', `\n  - ` + tagsArray.join('\n  - '));
+              fm = replaceOrInsert(fm, 'tags', tagsArray.join(', '));
           }
       }
 
       setFrontmatterStr(fm);
+      
+      // Update doc state visually immediately so it's responsive
+      setDoc((prev: any) => ({
+        ...prev,
+        title: metaTitle || prev.title,
+        summary: metaSummary || prev.summary,
+        icon: selectedIcon || prev.icon,
+        color: selectedColor || prev.color,
+        order: metaOrder || prev.order,
+      }));
+      
       setShowSettingsModal(false);
   };
 
@@ -448,7 +468,7 @@ export const DocEditor = () => {
           if (content.match(regex)) {
               return content.replace(regex, `${key}: ${value}`);
           } else {
-              return content.replace(/^(---[\\s\\S]+?)(---)/, `$1${key}: ${value}\n$2`);
+              return content.replace(/^(---[\s\S]+?)(---)/, `$1${key}: ${value}\n$2`);
           }
       };
 

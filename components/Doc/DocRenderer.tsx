@@ -45,11 +45,13 @@ export const DocRenderer = () => {
 
         // Check if there are staged changes for this document
         const stagedDoc = stagedChanges.find(c => {
+          const normalizedPath = c.path.replace(/\\/g, '/');
           if (c.type === 'UPDATE_FILE' || c.type === 'CREATE_FILE') {
-            return c.path.split('/').pop()?.replace(/\.md$/, '') === docId || c.path === docId;
+            return normalizedPath.split('/').pop()?.replace(/\.md$/, '') === docId || normalizedPath === docId;
           }
           if (c.type === 'MOVE_ITEM' && c.newPath) {
-            return c.newPath.split('/').pop()?.replace(/\.md$/, '').replace(/\/folder$/, '') === docId || c.newPath === docId;
+            const normalizedNewPath = c.newPath.replace(/\\/g, '/');
+            return normalizedNewPath.split('/').pop()?.replace(/\.md$/, '').replace(/\/folder$/, '') === docId || normalizedNewPath === docId;
           }
           return false;
         });
@@ -62,6 +64,8 @@ export const DocRenderer = () => {
                ...(finalDoc || {}),
                id: docId,
                title: frontmatterTitle || 'New Document',
+               icon: parsed.frontmatter?.icon || finalDoc?.icon,
+               color: parsed.frontmatter?.color || finalDoc?.color,
                content: parsed.content,
                sections: parsed.sections,
                toc: parsed.toc,

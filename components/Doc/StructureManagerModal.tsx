@@ -3,6 +3,7 @@ import { DocService } from '../../services/DocService';
 import { useWorkspace } from '../../contexts/WorkspaceContext';
 import { NavItem } from '../../types';
 import { FolderPlus, FilePlus, X, Loader2, ArrowRightLeft, Folder } from 'lucide-react';
+import { patchNavigationTree } from '../../utils/treePatcher';
 
 interface StructureManagerModalProps {
   isOpen: boolean;
@@ -11,7 +12,7 @@ interface StructureManagerModalProps {
 }
 
 export const StructureManagerModal: React.FC<StructureManagerModalProps> = ({ isOpen, onClose, onUpdate }) => {
-  const { stageChange } = useWorkspace();
+  const { stageChange, stagedChanges } = useWorkspace();
   const [activeTab, setActiveTab] = useState<'create' | 'move'>('create');
   const [isLoading, setIsLoading] = useState(false);
   const [tree, setTree] = useState<NavItem[]>([]);
@@ -27,10 +28,12 @@ export const StructureManagerModal: React.FC<StructureManagerModalProps> = ({ is
 
   useEffect(() => {
     if (isOpen) {
-        // Load tree for selectors
-        DocService.getNavigationTree().then(setTree);
+        // Load tree for selectors and patch with staged changes
+        DocService.getNavigationTree().then(baseTree => {
+           setTree(patchNavigationTree(baseTree, stagedChanges));
+        });
     }
-  }, [isOpen]);
+  }, [isOpen, stagedChanges]);
 
   const handleCreate = async (e: React.FormEvent) => {
       e.preventDefault();

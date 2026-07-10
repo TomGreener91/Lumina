@@ -1,7 +1,8 @@
 
 import React, { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { navigationTree, docRegistry } from '../../data/docs';
+import { navigationTree } from '../../data/navigation';
+import { docRegistry } from '../../data/registry';
 import { ArrowRight, Clock, Pin, Hash, X, Search, ChevronDown, ChevronUp, Tag, FileText } from 'lucide-react';
 import { getIconComponent, getColorClass } from '../../utils/iconMap';
 
@@ -58,12 +59,10 @@ export const HomePage = () => {
   }, [activeTag]);
 
   const getResolvedPath = (node: any): string | undefined => {
-    if (node.path && docRegistry.some(m => m.id === node.path)) return node.path;
-    if (node.children && node.children.length > 0) {
-      for (const child of node.children) {
-        const resolved = getResolvedPath(child);
-        if (resolved) return resolved;
-      }
+    if (!node.children || node.children.length === 0) return node.path;
+    for (const child of node.children) {
+      const resolved = getResolvedPath(child);
+      if (resolved) return resolved;
     }
     return node.path;
   };

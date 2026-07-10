@@ -7,7 +7,8 @@ import { PublishModal } from '../Workspace/PublishModal';
 import { Menu, Search, Github, Bell, FileText, Moon, Sun, ChevronRight, Save } from 'lucide-react';
 import { useDocs } from '../../contexts/DocContext';
 import { useWorkspace } from '../../contexts/WorkspaceContext';
-import { navigationTree as baseNavigationTree, docRegistry } from '../../data/docs';
+import { navigationTree as baseNavigationTree } from '../../data/navigation';
+import { docRegistry } from '../../data/registry';
 import { findActiveRoot } from '../../utils/navigation';
 import { patchNavigationTree } from '../../utils/treePatcher';
 
@@ -43,12 +44,10 @@ export const MainLayout = () => {
   const toggleTheme = () => setTheme(theme === 'dark' ? 'light' : 'dark');
 
   const getResolvedPath = (node: any): string | undefined => {
-    if (node.path && docRegistry.some(m => m.id === node.path)) return node.path;
-    if (node.children && node.children.length > 0) {
-      for (const child of node.children) {
-        const resolved = getResolvedPath(child);
-        if (resolved) return resolved;
-      }
+    if (!node.children || node.children.length === 0) return node.path;
+    for (const child of node.children) {
+      const resolved = getResolvedPath(child);
+      if (resolved) return resolved;
     }
     return node.path;
   };
@@ -137,7 +136,8 @@ export const MainLayout = () => {
               onClose={() => setIsSidebarOpen(false)} 
               items={activeRoot.children || []}
               title={activeRoot.title}
-              rootPath={activeRoot.path}
+              rootPath={getResolvedPath(activeRoot)}
+              originalRootPath={activeRoot.path}
           />
         )}
 

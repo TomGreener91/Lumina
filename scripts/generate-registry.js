@@ -104,7 +104,7 @@ function scanDirectory(dir, parentPath = '') {
                 id: id,
                 title: data.title || id,
                 category: data.category || (parentPath.split(path.sep).pop() || 'Doc'),
-                fileName: relativePath,
+                fileName: relativePath.replace(/\\/g, '/'),
                 ...data
             });
 
@@ -117,6 +117,7 @@ function scanDirectory(dir, parentPath = '') {
             navItems.push({
                 title: data.title || id,
                 path: id,
+                filePath: relativePath.replace(/\\/g, '/'),
                 icon: data.icon,
                 color: data.color,
                 order: data.order
@@ -148,27 +149,39 @@ const { nav, reg, searchIndex } = scanDirectory(DOCS_DIR);
 console.log('Extracting glossary terms...');
 const glossaryTerms = extractGlossaryTerms();
 
-const fileContent = `
-import { DocMetadata, NavItem } from '../types';
+const NAV_FILE = path.join(__dirname, '../data/navigation.ts');
+const REGISTRY_FILE = path.join(__dirname, '../data/registry.ts');
+const GLOSSARY_FILE = path.join(__dirname, '../data/glossary.ts');
+
+const navContent = `// Auto-generated
+import { NavItem } from '../types';
 
 export const navigationTree: NavItem[] = ${JSON.stringify(nav, null, 2)};
+`;
+
+const regContent = `// Auto-generated
+import { DocMetadata } from '../types';
 
 export const docRegistry: DocMetadata[] = ${JSON.stringify(reg, null, 2)};
+`;
 
+const glossaryContent = `// Auto-generated
 export const glossaryTerms = ${JSON.stringify(glossaryTerms, null, 2)};
 `;
 
-// Ensure directory exists
-const outputDir = path.dirname(OUTPUT_FILE);
+const outputDir = path.dirname(NAV_FILE);
 if (!fs.existsSync(outputDir)) {
     fs.mkdirSync(outputDir, { recursive: true });
 }
 
-fs.writeFileSync(OUTPUT_FILE, fileContent);
+fs.writeFileSync(NAV_FILE, navContent);
+fs.writeFileSync(REGISTRY_FILE, regContent);
+fs.writeFileSync(GLOSSARY_FILE, glossaryContent);
+
 console.log(`Registry generated successfully with ${reg.length} documents.`);
 
 // Write search index
 const searchIndexContent = `export const searchIndex = ${JSON.stringify(searchIndex, null, 2)};`;
 fs.writeFileSync(SEARCH_INDEX_FILE, searchIndexContent);
 console.log(`Search index generated successfully with ${searchIndex.length} entries.`);
-console.log(`Output files: ${OUTPUT_FILE}, ${SEARCH_INDEX_FILE}`);
+console.log(`Output files: ${NAV_FILE}, ${REGISTRY_FILE}, ${GLOSSARY_FILE}, ${SEARCH_INDEX_FILE}`);

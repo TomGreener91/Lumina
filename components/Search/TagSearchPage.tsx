@@ -1,7 +1,7 @@
 
 import React, { useMemo, useState } from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
-import { docRegistry } from '../../data/docs';
+import { docRegistry } from '../../data/registry';
 import { Tag, ArrowRight, FileText, Home, ChevronRight, Search, Hash, X, ChevronDown, ChevronUp } from 'lucide-react';
 import { getIconComponent } from '../../utils/iconMap';
 

@@ -6,7 +6,7 @@ import { NavItem, DocManifestItem } from '../../types';
 import { ChevronDown, ChevronRight, Folder, FolderOpen, Settings2, LayoutGrid, ArrowLeftRight } from 'lucide-react';
 import { StructureManagerModal } from '../Doc/StructureManagerModal';
 import { getIconComponent, getColorClass } from '../../utils/iconMap';
-import { navigationTree as baseNavigationTree } from '../../data/docs';
+import { navigationTree as baseNavigationTree } from '../../data/navigation';
 import { useDocs } from '../../contexts/DocContext';
 import { useWorkspace } from '../../contexts/WorkspaceContext';
 import { patchNavigationTree } from '../../utils/treePatcher';
@@ -22,22 +22,16 @@ const TreeNode: React.FC<TreeNodeProps> = ({ item, depth = 0, onItemClick }) => 
   const { manifest } = useDocs();
   
   // Recursive resolver to find the first valid path in a hierarchy
-  const getResolvedPath = (node: NavItem, manifestItems: DocManifestItem[]): string | undefined => {
-    // If the node itself has a path and content, use it.
-    if (node.path && manifestItems.some(m => m.id === node.path)) {
-      return node.path;
-    }
-    // Otherwise, dive into children.
-    if (node.children && node.children.length > 0) {
-      for (const child of node.children) {
-        const resolved = getResolvedPath(child, manifestItems);
-        if (resolved) return resolved;
-      }
+  const getResolvedPath = (node: NavItem): string | undefined => {
+    if (!node.children || node.children.length === 0) return node.path;
+    for (const child of node.children) {
+      const resolved = getResolvedPath(child);
+      if (resolved) return resolved;
     }
     return node.path;
   };
 
-  const resolvedPath = getResolvedPath(item, manifest);
+  const resolvedPath = getResolvedPath(item);
   
   // STRICTOR HIGHLIGHTING: 
   // We only want the highlight if the CURRENT URL matches this SPECIFIC item's path.
@@ -150,9 +144,10 @@ interface SidebarProps {
   items: NavItem[]; 
   title?: string;
   rootPath?: string;
+  originalRootPath?: string;
 }
 
-export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose, items, title, rootPath }) => {
+export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose, items, title, rootPath, originalRootPath }) => {
   const [isManagerOpen, setIsManagerOpen] = useState(false);
   const { stagedChanges } = useWorkspace();
   
@@ -209,11 +204,13 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose, items, title,
             {isSectionSwitcherOpen && (
                 <div className="mt-3 py-1 space-y-1 animate-in fade-in slide-in-from-top-2 duration-200">
                     {navigationTree.map((rootItem) => {
-                        const isActive = rootItem.path === rootPath;
+                        const isActive = rootItem.path === originalRootPath;
+                        const resolvedSwitcherPath = getResolvedPath(rootItem);
+                        if (!resolvedSwitcherPath) return null;
                         return (
                             <Link
                                 key={rootItem.path}
-                                to={`/docs/${rootItem.path}`}
+                                to={`/docs/${resolvedSwitcherPath}`}
                                 onClick={() => setIsSectionSwitcherOpen(false)}
                                 className={`
                                     w-full flex items-center gap-3 p-2 rounded-md transition-colors

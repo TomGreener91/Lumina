@@ -48,22 +48,54 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
 
   const stageChange = (change: Omit<PendingChange, 'id' | 'timestamp'>) => {
     setStagedChanges(prev => {
-      // If updating a file that is already updated or created, replace it
+      const normalize = (p?: string) => p?.replace(/\\/g, '/') || '';
+      const cPath = normalize(change.path);
+      const cNewPath = normalize(change.newPath);
+
       if (change.type === 'UPDATE_FILE') {
-        const createIdx = prev.findIndex(c => c.path === change.path && c.type === 'CREATE_FILE');
+        const createIdx = prev.findIndex(c => normalize(c.path) === cPath && c.type === 'CREATE_FILE');
         if (createIdx >= 0) {
           const newChanges = [...prev];
           newChanges[createIdx] = { ...newChanges[createIdx], ...change, type: 'CREATE_FILE', timestamp: Date.now() };
           return newChanges;
         }
 
-        const existingIdx = prev.findIndex(c => c.path === change.path && c.type === 'UPDATE_FILE');
+        const moveIdx = prev.findIndex(c => normalize(c.newPath) === cPath && c.type === 'MOVE_ITEM');
+        if (moveIdx >= 0) {
+          const newChanges = [...prev];
+          newChanges[moveIdx] = { ...newChanges[moveIdx], content: change.content, assetsData: change.assetsData, timestamp: Date.now() };
+          return newChanges;
+        }
+
+        const existingIdx = prev.findIndex(c => normalize(c.path) === cPath && c.type === 'UPDATE_FILE');
         if (existingIdx >= 0) {
           const newChanges = [...prev];
           newChanges[existingIdx] = { ...newChanges[existingIdx], ...change, timestamp: Date.now() };
           return newChanges;
         }
+      } else if (change.type === 'MOVE_ITEM') {
+        const createIdx = prev.findIndex(c => normalize(c.path) === cPath && c.type === 'CREATE_FILE');
+        if (createIdx >= 0) {
+          const newChanges = [...prev];
+          newChanges[createIdx] = { ...newChanges[createIdx], path: change.newPath!, timestamp: Date.now() };
+          return newChanges;
+        }
+
+        const updateIdx = prev.findIndex(c => normalize(c.path) === cPath && c.type === 'UPDATE_FILE');
+        if (updateIdx >= 0) {
+          const newChanges = [...prev];
+          const oldUpdate = newChanges.splice(updateIdx, 1)[0];
+          return [...newChanges, { ...change, content: oldUpdate.content, assetsData: oldUpdate.assetsData, id: oldUpdate.id, timestamp: Date.now() }];
+        }
+
+        const moveIdx = prev.findIndex(c => normalize(c.newPath) === cPath && c.type === 'MOVE_ITEM');
+        if (moveIdx >= 0) {
+          const newChanges = [...prev];
+          newChanges[moveIdx] = { ...newChanges[moveIdx], newPath: change.newPath, timestamp: Date.now() };
+          return newChanges;
+        }
       }
+
       return [...prev, { ...change, id: Date.now().toString() + Math.random().toString(36).substring(7), timestamp: Date.now() }];
     });
   };
@@ -85,8 +117,8 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       const payloadChanges = stagedChanges.map(change => {
         return {
           type: change.type,
-          path: change.path,
-          newPath: change.newPath,
+          path: change.path.replace(/\\/g, '/'),
+          newPath: change.newPath ? change.newPath.replace(/\\/g, '/') : undefined,
           content: change.content,
           metadata: change.metadata
         };

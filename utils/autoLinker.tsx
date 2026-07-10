@@ -3,7 +3,7 @@ import React, { useMemo, useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { useDocs } from '../contexts/DocContext';
 import { BookOpen } from 'lucide-react';
-import { glossaryTerms } from '../data/docs';
+import { glossaryTerms } from '../data/glossary';
 
 const GlossaryTooltip: React.FC<{ term: string, description: string, path: string, children: React.ReactNode }> = ({ term, description, path, children }) => {
   const [isVisible, setIsVisible] = useState(false);

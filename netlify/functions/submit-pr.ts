@@ -21,7 +21,7 @@ export const handler: Handler = async (event) => {
       };
     }
 
-    const { GITHUB_PAT, GITHUB_OWNER, GITHUB_REPO } = process.env;
+    const { GITHUB_PAT, GITHUB_OWNER, GITHUB_REPO, GITHUB_BASE_BRANCH } = process.env;
 
     if (!GITHUB_PAT || !GITHUB_OWNER || !GITHUB_REPO) {
       return {
@@ -33,14 +33,31 @@ export const handler: Handler = async (event) => {
     const octokit = new Octokit({ auth: GITHUB_PAT });
     const owner = GITHUB_OWNER;
     const repo = GITHUB_REPO;
+    const baseBranch = GITHUB_BASE_BRANCH || "main";
 
-    // 1. Get latest main branch SHA (this is a commit SHA)
+    // 1. Get latest base branch SHA (this is a commit SHA)
     const { data: refData } = await octokit.rest.git.getRef({
       owner,
       repo,
-      ref: "heads/main",
+      ref: `heads/${baseBranch}`,
     });
     const baseSha = refData.object.sha;
+
+    // Fetch the commit to get its tree SHA
+    const { data: commit } = await octokit.rest.git.getCommit({
+      owner,
+      repo,
+      commit_sha: baseSha,
+    });
+
+    // Fetch the base tree to verify which files exist
+    const { data: baseTree } = await octokit.rest.git.getTree({
+      owner,
+      repo,
+      tree_sha: commit.tree.sha,
+      recursive: "true",
+    });
+    const existingPaths = new Set(baseTree.tree.map((t: any) => t.path));
 
     // 2. Prepare blobs for assets and markdown files
     const tree: any[] = [];
@@ -63,21 +80,30 @@ export const handler: Handler = async (event) => {
     }
 
     for (const change of changes) {
+      const normalizedPath = change.path?.replace(/\\/g, '/');
+      const normalizedNewPath = change.newPath?.replace(/\\/g, '/');
+
       if (change.type === 'DELETE_FILE') {
-        tree.push({
-          path: `public/docs/${change.path}`,
-          mode: "100644",
-          type: "blob",
-          sha: null, // sha: null deletes the file
-        });
+        const fullPath = `public/docs/${normalizedPath}`;
+        if (existingPaths.has(fullPath)) {
+          tree.push({
+            path: fullPath,
+            mode: "100644",
+            type: "blob",
+            sha: null, // sha: null deletes the file
+          });
+        }
       } else if (change.type === 'MOVE_ITEM') {
         // delete old path
-        tree.push({
-          path: `public/docs/${change.path}`,
-          mode: "100644",
-          type: "blob",
-          sha: null,
-        });
+        const fullPath = `public/docs/${normalizedPath}`;
+        if (existingPaths.has(fullPath)) {
+          tree.push({
+            path: fullPath,
+            mode: "100644",
+            type: "blob",
+            sha: null,
+          });
+        }
         // we assume content is provided for the new path
         if (change.content !== undefined) {
           const { data: mdBlob } = await octokit.rest.git.createBlob({
@@ -87,7 +113,7 @@ export const handler: Handler = async (event) => {
             encoding: "base64",
           });
           tree.push({
-            path: `public/docs/${change.newPath}`,
+            path: `public/docs/${normalizedNewPath}`,
             mode: "100644",
             type: "blob",
             sha: mdBlob.sha,
@@ -102,7 +128,7 @@ export const handler: Handler = async (event) => {
           encoding: "base64",
         });
         tree.push({
-          path: `public/docs/${change.path}`,
+          path: `public/docs/${normalizedPath}`,
           mode: "100644",
           type: "blob",
           sha: mdBlob.sha,
@@ -148,7 +174,7 @@ export const handler: Handler = async (event) => {
       repo,
       title: finalCommitMessage,
       head: branchName,
-      base: "main",
+      base: baseBranch,
       body: `Automated PR generated from workspace staging area.\n\nChanges included:\n${changes.map((c: any) => `- ${c.type}: ${c.path}`).join('\n')}\n\nPlease review the changes before merging.`,
     });
 

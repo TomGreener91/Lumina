@@ -1,5 +1,6 @@
 
-import { docRegistry, navigationTree as initialTree } from '../data/docs';
+import { docRegistry } from '../data/registry';
+import { navigationTree as initialTree } from '../data/navigation';
 import { searchIndex } from '../data/search-index';
 import { DocPage, DocManifestItem, SearchResult, PullRequest, NavItem, DocMetadata, DocSection, DocTocItem } from '../types';
 
@@ -18,8 +19,16 @@ export const parseMarkdown = (raw: string): { frontmatter: any, content: string,
   const fmMatch = trimmedRaw.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
   if (fmMatch) {
     content = trimmedRaw.substring(fmMatch[0].length).trimStart();
-    // Frontmatter extraction logic could be added here if needed, 
-    // but for now we focus on stripping it from the visible content.
+    const fmText = fmMatch[1];
+    const lines = fmText.split(/\r?\n/);
+    lines.forEach(line => {
+      const match = line.match(/^([a-zA-Z0-9_-]+):\s*(.*)$/);
+      if (match) {
+        let key = match[1].trim();
+        let value = match[2].trim().replace(/^['"](.*)['"]$/, '$1'); // strip quotes
+        frontmatter[key] = value;
+      }
+    });
   }
 
   const lines = content.split('\n');
@@ -99,7 +108,12 @@ export const DocService = {
   },
 
   async getDoc(id: string): Promise<any | null> {
-    const metadata = registry.find(d => d.id === id);
+    const normalize = (p: string) => p.replace(/\\/g, '/');
+    const metadata = registry.find(d => 
+      d.id === id || 
+      normalize(d.fileName) === normalize(id) || 
+      normalize(d.fileName) === normalize(id + '.md')
+    );
     if (!metadata) return null;
 
     try {
@@ -110,12 +124,12 @@ export const DocService = {
 
         // Calculate Backlinks using the imported index
         const backlinks = searchIndex
-            .filter(item => item.id !== id && item.content.toLowerCase().includes(id.toLowerCase()))
+            .filter(item => item.id !== metadata.id && item.content.toLowerCase().includes(metadata.id.toLowerCase()))
             .map(item => ({ id: item.id, title: item.title }));
 
         // Calculate Related (simple: same category or tag overlap)
         const related = registry
-            .filter(d => d.id !== id && (d.category === metadata.category || d.tags?.some(t => metadata.tags?.includes(t))))
+            .filter(d => d.id !== metadata.id && (d.category === metadata.category || d.tags?.some(t => metadata.tags?.includes(t))))
             .slice(0, 3);
 
         return { ...metadata, sections, toc, content, rawContent: rawText, backlinks, related };
