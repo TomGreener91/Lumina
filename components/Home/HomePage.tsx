@@ -1,16 +1,23 @@
 
 import React, { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { navigationTree } from '../../data/navigation';
+import { navigationTree as baseNavigationTree } from '../../data/navigation';
 import { docRegistry } from '../../data/registry';
 import { ArrowRight, Clock, Pin, Hash, X, Search, ChevronDown, ChevronUp, Tag, FileText } from 'lucide-react';
 import { getIconComponent, getColorClass } from '../../utils/iconMap';
+import { useWorkspace } from '../../contexts/WorkspaceContext';
+import { patchNavigationTree } from '../../utils/treePatcher';
 
 export const HomePage = () => {
   const navigate = useNavigate();
   const [activeTag, setActiveTag] = useState<string | null>(null);
   const [tagSearch, setTagSearch] = useState('');
   const [showAllTags, setShowAllTags] = useState(false);
+  const { stagedChanges } = useWorkspace();
+
+  const navigationTree = useMemo(() => {
+    return patchNavigationTree(baseNavigationTree, stagedChanges);
+  }, [stagedChanges]);
 
   // Logic to get recent docs (Metadata only)
   const recentDocs = useMemo(() => {
