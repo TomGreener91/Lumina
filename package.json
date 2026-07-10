@@ -4,8 +4,10 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "setup": "npm install && cd functions && npm install",
     "dev": "vite",
-    "dev:netlify": "netlify dev",
+    "dev:firebase": "concurrently \"npm run dev\" \"npm run build --prefix functions && firebase emulators:start --only functions\"",
+    "deploy:all": "npm install --prefix functions && npm run build --prefix functions && npm run build && firebase deploy",
     "prebuild": "node scripts/generate-registry.js",
     "build": "vite build",
     "lint": "tsc --noEmit",
@@ -13,20 +15,19 @@
   },
   "dependencies": {
     "@octokit/rest": "^22.0.1",
-    "@types/netlify-identity-widget": "^1.9.7",
+    "firebase": "^12.16.0",
     "gray-matter": "^4.0.3",
     "lucide-react": "^0.563.0",
     "mermaid": "^11.4.1",
-    "netlify-identity-widget": "^2.0.3",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
     "react-router-dom": "^7.13.0"
   },
   "devDependencies": {
-    "@netlify/functions": "^5.3.0",
     "@types/node": "^22.14.0",
     "@vitejs/plugin-react": "^5.0.0",
-    "netlify-cli": "^26.2.0",
+    "concurrently": "^9.1.2",
+    "firebase-tools": "^15.23.0",
     "typescript": "~5.8.2",
     "vite": "^6.2.0"
   }

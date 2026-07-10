@@ -1,9 +1,9 @@
 import React, { createContext, useContext, useEffect, useState, ReactNode } from 'react';
-import netlifyIdentity from 'netlify-identity-widget';
+import { User, onAuthStateChanged, signOut } from 'firebase/auth';
+import { auth } from '../services/firebase';
 
 interface AuthContextType {
-  user: netlifyIdentity.User | null;
-  login: () => void;
+  user: User | null;
   logout: () => void;
   isReady: boolean;
 }
@@ -11,47 +11,28 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
-  const [user, setUser] = useState<netlifyIdentity.User | null>(null);
+  const [user, setUser] = useState<User | null>(null);
   const [isReady, setIsReady] = useState(false);
 
   useEffect(() => {
-    // Initialize Netlify Identity
-    netlifyIdentity.init();
-
-    // Check if user is already logged in
-    const currentUser = netlifyIdentity.currentUser();
-    if (currentUser) {
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       setUser(currentUser);
-    }
-    
-    setIsReady(true);
-
-    // Event listeners
-    netlifyIdentity.on('login', (user) => {
-      setUser(user);
-      netlifyIdentity.close();
+      setIsReady(true);
     });
 
-    netlifyIdentity.on('logout', () => {
-      setUser(null);
-    });
-
-    return () => {
-      netlifyIdentity.off('login');
-      netlifyIdentity.off('logout');
-    };
+    return () => unsubscribe();
   }, []);
 
-  const login = () => {
-    netlifyIdentity.open('login');
-  };
-
-  const logout = () => {
-    netlifyIdentity.logout();
+  const logout = async () => {
+    try {
+      await signOut(auth);
+    } catch (error) {
+      console.error('Logout error:', error);
+    }
   };
 
   return (
-    <AuthContext.Provider value={{ user, login, logout, isReady }}>
+    <AuthContext.Provider value={{ user, logout, isReady }}>
       {children}
     </AuthContext.Provider>
   );

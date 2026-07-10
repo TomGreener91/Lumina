@@ -17,7 +17,7 @@ export const MainLayout = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [isPublishModalOpen, setIsPublishModalOpen] = useState(false);
   const { setIsSearchOpen } = useDocs();
-  const { user, login, logout, isReady } = useAuth();
+  const { user, logout, isReady } = useAuth();
   const location = useLocation();
   
   const [theme, setTheme] = useState(() => {
@@ -123,14 +123,14 @@ export const MainLayout = () => {
                 </button>
                 
                 <div className="flex items-center gap-1 sm:gap-2">
-                     {isReady && (
+                     {isReady && user && (
                        <button 
-                         onClick={user ? logout : login} 
-                         className={`p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors ${user ? 'text-brand-500' : 'text-slate-400'}`}
-                         title={user ? `Logged in as ${user.email} (Click to logout)` : "Log in"}
+                         onClick={logout} 
+                         className="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors text-brand-500"
+                         title={`Logged in as ${user.email} (Click to logout)`}
                        >
-                         {user && user.user_metadata?.avatar_url ? (
-                           <img src={user.user_metadata.avatar_url} alt="Profile" className="w-5 h-5 rounded-full" />
+                         {user.photoURL ? (
+                           <img src={user.photoURL} alt="Profile" className="w-5 h-5 rounded-full" />
                          ) : (
                            <User className="w-5 h-5" />
                          )}

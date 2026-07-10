@@ -8,6 +8,8 @@ import { DocRenderer } from './components/Doc/DocRenderer';
 import { HomePage } from './components/Home/HomePage';
 import { DocEditor } from './components/Doc/DocEditor';
 import { TagSearchPage } from './components/Search/TagSearchPage';
+import { LoginPage } from './components/Auth/LoginPage';
+import { ProtectedRoute } from './components/Auth/ProtectedRoute';
 
 const App = () => {
   return (
@@ -16,8 +18,10 @@ const App = () => {
         <DocProvider>
         <HashRouter>
           <Routes>
+            <Route path="/login" element={<LoginPage />} />
+            
             {/* Main App Layout */}
-            <Route path="/" element={<MainLayout />}>
+            <Route path="/" element={<ProtectedRoute><MainLayout /></ProtectedRoute>}>
               <Route index element={<HomePage />} />
               <Route path="docs/:docId" element={<DocRenderer />} />
               <Route path="tags" element={<TagSearchPage />} />
@@ -25,7 +29,7 @@ const App = () => {
             </Route>
             
             {/* Editor Layout (Full Screen) */}
-            <Route path="/edit/:docId" element={<DocEditor />} />
+            <Route path="/edit/:docId" element={<ProtectedRoute><DocEditor /></ProtectedRoute>} />
             
             {/* Fallback */}
             <Route path="*" element={<Navigate to="/" replace />} />

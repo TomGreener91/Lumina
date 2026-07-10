@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useWorkspace } from '../../contexts/WorkspaceContext';
+import { useAuth } from '../../contexts/AuthContext';
 import { X, GitPullRequest, Loader2, CheckCircle2 } from 'lucide-react';
 
 interface PublishModalProps {
@@ -9,8 +10,8 @@ interface PublishModalProps {
 
 export const PublishModal: React.FC<PublishModalProps> = ({ isOpen, onClose }) => {
   const { stagedChanges, removeStagedChange, isPublishing, publishAll, clearStaging } = useWorkspace();
+  const { user } = useAuth();
   const [commitMessage, setCommitMessage] = useState('Workspace structure update');
-  const [authorName, setAuthorName] = useState('');
   const [publishError, setPublishError] = useState('');
   const [publishSuccess, setPublishSuccess] = useState(false);
   const [prUrl, setPrUrl] = useState('');
@@ -20,7 +21,7 @@ export const PublishModal: React.FC<PublishModalProps> = ({ isOpen, onClose }) =
   const handlePublish = async () => {
     setPublishError('');
     try {
-      const res = await publishAll(commitMessage, authorName);
+      const res = await publishAll(commitMessage, user?.email || 'Authenticated User');
       if (res && res.prUrl) {
         setPrUrl(res.prUrl);
       }
@@ -98,10 +99,6 @@ export const PublishModal: React.FC<PublishModalProps> = ({ isOpen, onClose }) =
 
               {stagedChanges.length > 0 && (
                 <div className="space-y-4 pt-4 border-t border-slate-200 dark:border-slate-800">
-                  <div>
-                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1.5">Your Name (Optional)</label>
-                    <input type="text" value={authorName} onChange={e => setAuthorName(e.target.value)} disabled={isPublishing} placeholder="e.g. Jane Doe" className="w-full px-4 py-2 text-sm border rounded-lg dark:bg-slate-900 dark:border-slate-700 dark:text-white outline-none focus:border-brand-500 disabled:opacity-50" />
-                  </div>
                   <div>
                     <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1.5">Commit Message</label>
                     <textarea value={commitMessage} onChange={e => setCommitMessage(e.target.value)} disabled={isPublishing} placeholder="Briefly describe your bulk changes..." className="w-full px-4 py-2 text-sm border rounded-lg dark:bg-slate-900 dark:border-slate-700 dark:text-white h-20 resize-none outline-none focus:border-brand-500 disabled:opacity-50" />

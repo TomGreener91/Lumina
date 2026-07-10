@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { DocService } from '../services/DocService';
+import { httpsCallable } from 'firebase/functions';
+import { auth, functions } from '../services/firebase';
 
 export type ChangeType = 'CREATE_FILE' | 'UPDATE_FILE' | 'DELETE_FILE' | 'CREATE_FOLDER' | 'DELETE_FOLDER' | 'MOVE_ITEM';
 
@@ -127,22 +128,16 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       // Aggregate all assets
       const allAssets = stagedChanges.flatMap(c => c.assetsData || []);
 
-      const response = await fetch('/.netlify/functions/submit-pr', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          changes: payloadChanges,
-          assetsData: allAssets,
-          commitMessage,
-          authorName
-        })
+      const submitpr = httpsCallable(functions, 'submitpr');
+
+      const response = await submitpr({
+        changes: payloadChanges,
+        assetsData: allAssets,
+        commitMessage,
+        authorName
       });
 
-      if (!response.ok) {
-        throw new Error('Failed to publish changes');
-      }
-
-      const result = await response.json();
+      const result = response.data;
       clearStaging();
       return result;
     } catch (e) {

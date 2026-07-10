@@ -1,41 +1,41 @@
-import { Handler } from "@netlify/functions";
+import { onCall, HttpsError } from "firebase-functions/v2/https";
+import { setGlobalOptions } from "firebase-functions/v2";
 import { Octokit } from "@octokit/rest";
 
-export const handler: Handler = async (event) => {
-  // Only allow POST requests
-  if (event.httpMethod !== "POST") {
-    return {
-      statusCode: 405,
-      body: JSON.stringify({ error: "Method Not Allowed" }),
-    };
+// Set region to London
+setGlobalOptions({ region: "europe-west2" });
+
+export const submitpr = onCall({ cors: true }, async (request) => {
+  console.log("=== Function Triggered ===");
+  // Ensure the user is authenticated
+  if (!request.auth) {
+    throw new HttpsError("unauthenticated", "You must be logged in to submit a PR.");
   }
 
-  try {
-    const body = JSON.parse(event.body || "{}");
-    const { changes, assetsData, authorName, commitMessage } = body;
+    console.log("Validating inputs...");
+    const { changes, assetsData, authorName, commitMessage } = request.data;
 
     if (!changes || !Array.isArray(changes) || changes.length === 0) {
-      return {
-        statusCode: 400,
-        body: JSON.stringify({ error: "Missing required fields: changes array" }),
-      };
+      console.error("Missing changes array");
+      throw new HttpsError("invalid-argument", "Missing required fields: changes array");
     }
+
+    console.log(`Processing ${changes.length} changes and ${assetsData?.length || 0} assets`);
 
     const { GITHUB_PAT, GITHUB_OWNER, GITHUB_REPO, GITHUB_BASE_BRANCH } = process.env;
 
     if (!GITHUB_PAT || !GITHUB_OWNER || !GITHUB_REPO) {
-      return {
-        statusCode: 500,
-        body: JSON.stringify({ error: "Server configuration error: Missing GitHub credentials" }),
-      };
+      throw new HttpsError("internal", "Server configuration error: Missing GitHub credentials");
     }
 
+    console.log("Initializing Octokit...");
     const octokit = new Octokit({ auth: GITHUB_PAT });
     const owner = GITHUB_OWNER;
     const repo = GITHUB_REPO;
     const baseBranch = GITHUB_BASE_BRANCH || "main";
 
-    // 1. Get latest base branch SHA (this is a commit SHA)
+    console.log(`Fetching latest commit for branch: ${baseBranch}...`);
+    // 1. Get latest base branch SHA
     const { data: refData } = await octokit.rest.git.getRef({
       owner,
       repo,
@@ -43,6 +43,7 @@ export const handler: Handler = async (event) => {
     });
     const baseSha = refData.object.sha;
 
+    console.log("Fetching commit details...");
     // Fetch the commit to get its tree SHA
     const { data: commit } = await octokit.rest.git.getCommit({
       owner,
@@ -50,6 +51,7 @@ export const handler: Handler = async (event) => {
       commit_sha: baseSha,
     });
 
+    console.log("Fetching base tree...");
     // Fetch the base tree to verify which files exist
     const { data: baseTree } = await octokit.rest.git.getTree({
       owner,
@@ -90,11 +92,10 @@ export const handler: Handler = async (event) => {
             path: fullPath,
             mode: "100644",
             type: "blob",
-            sha: null, // sha: null deletes the file
+            sha: null,
           });
         }
       } else if (change.type === 'MOVE_ITEM') {
-        // delete old path
         const fullPath = `public/docs/${normalizedPath}`;
         if (existingPaths.has(fullPath)) {
           tree.push({
@@ -104,7 +105,6 @@ export const handler: Handler = async (event) => {
             sha: null,
           });
         }
-        // we assume content is provided for the new path
         if (change.content !== undefined) {
           const { data: mdBlob } = await octokit.rest.git.createBlob({
             owner,
@@ -120,7 +120,6 @@ export const handler: Handler = async (event) => {
           });
         }
       } else if (change.content !== undefined) {
-        // Create or update file
         const { data: mdBlob } = await octokit.rest.git.createBlob({
           owner,
           repo,
@@ -136,6 +135,7 @@ export const handler: Handler = async (event) => {
       }
     }
 
+    console.log("Creating new tree...");
     // 3. Create a new Tree extending the base branch
     const { data: newTree } = await octokit.rest.git.createTree({
       owner,
@@ -144,8 +144,9 @@ export const handler: Handler = async (event) => {
       tree,
     });
 
+    console.log("Creating commit...");
     // 4. Create a single Commit
-    let finalCommitMessage = commitMessage || `Update workspace workspace`;
+    let finalCommitMessage = commitMessage || `Update workspace`;
     if (authorName) {
       finalCommitMessage += `\n\nSubmitted by: ${authorName}`;
     }
@@ -158,6 +159,7 @@ export const handler: Handler = async (event) => {
       parents: [baseSha],
     });
 
+    console.log(`Creating branch: ${branchName}...`);
     // 5. Create new branch pointing to the new commit
     const timestamp = Date.now();
     const branchName = `editor-workspace-${timestamp}`;
@@ -168,6 +170,7 @@ export const handler: Handler = async (event) => {
       sha: newCommit.sha,
     });
 
+    console.log("Creating Pull Request...");
     // 6. Create Pull Request
     const { data: pr } = await octokit.rest.pulls.create({
       owner,
@@ -178,22 +181,14 @@ export const handler: Handler = async (event) => {
       body: `Automated PR generated from workspace staging area.\n\nChanges included:\n${changes.map((c: any) => `- ${c.type}: ${c.path}`).join('\n')}\n\nPlease review the changes before merging.`,
     });
 
+    console.log("Pull Request created successfully:", pr.html_url);
     return {
-      statusCode: 200,
-      body: JSON.stringify({ 
-        message: "Pull Request created successfully",
-        prUrl: pr.html_url,
-        prNumber: pr.number
-      }),
+      message: "Pull Request created successfully",
+      prUrl: pr.html_url,
+      prNumber: pr.number
     };
   } catch (error: any) {
-    console.error("Error creating PR:", error);
-    return {
-      statusCode: 500,
-      body: JSON.stringify({ 
-        error: "Failed to create Pull Request", 
-        details: error.message 
-      }),
-    };
+    console.error("=== ERROR in submitpr ===", error);
+    throw new HttpsError("internal", error.message || "Failed to create Pull Request");
   }
-};
+});
