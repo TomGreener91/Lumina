@@ -13,9 +13,11 @@
   },
   "dependencies": {
     "@octokit/rest": "^22.0.1",
+    "@types/netlify-identity-widget": "^1.9.7",
     "gray-matter": "^4.0.3",
     "lucide-react": "^0.563.0",
     "mermaid": "^11.4.1",
+    "netlify-identity-widget": "^2.0.3",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
     "react-router-dom": "^7.13.0"

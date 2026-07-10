@@ -2,6 +2,7 @@ import React from 'react';
 import { HashRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { DocProvider } from './contexts/DocContext';
 import { WorkspaceProvider } from './contexts/WorkspaceContext';
+import { AuthProvider } from './contexts/AuthContext';
 import { MainLayout } from './components/Layout/MainLayout';
 import { DocRenderer } from './components/Doc/DocRenderer';
 import { HomePage } from './components/Home/HomePage';
@@ -10,8 +11,9 @@ import { TagSearchPage } from './components/Search/TagSearchPage';
 
 const App = () => {
   return (
-    <WorkspaceProvider>
-      <DocProvider>
+    <AuthProvider>
+      <WorkspaceProvider>
+        <DocProvider>
         <HashRouter>
           <Routes>
             {/* Main App Layout */}
@@ -29,8 +31,9 @@ const App = () => {
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </HashRouter>
-      </DocProvider>
-    </WorkspaceProvider>
+        </DocProvider>
+      </WorkspaceProvider>
+    </AuthProvider>
   );
 };
 

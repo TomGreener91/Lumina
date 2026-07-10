@@ -4,9 +4,10 @@ import { Outlet, useLocation, NavLink, Link } from 'react-router-dom';
 import { Sidebar } from './Sidebar';
 import { SearchModal } from '../Search/SearchModal';
 import { PublishModal } from '../Workspace/PublishModal';
-import { Menu, Search, Github, Bell, FileText, Moon, Sun, ChevronRight, Save } from 'lucide-react';
+import { Menu, Search, Github, Bell, FileText, Moon, Sun, ChevronRight, Save, User } from 'lucide-react';
 import { useDocs } from '../../contexts/DocContext';
 import { useWorkspace } from '../../contexts/WorkspaceContext';
+import { useAuth } from '../../contexts/AuthContext';
 import { navigationTree as baseNavigationTree } from '../../data/navigation';
 import { docRegistry } from '../../data/registry';
 import { findActiveRoot } from '../../utils/navigation';
@@ -16,6 +17,7 @@ export const MainLayout = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [isPublishModalOpen, setIsPublishModalOpen] = useState(false);
   const { setIsSearchOpen } = useDocs();
+  const { user, login, logout, isReady } = useAuth();
   const location = useLocation();
   
   const [theme, setTheme] = useState(() => {
@@ -121,6 +123,19 @@ export const MainLayout = () => {
                 </button>
                 
                 <div className="flex items-center gap-1 sm:gap-2">
+                     {isReady && (
+                       <button 
+                         onClick={user ? logout : login} 
+                         className={`p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors ${user ? 'text-brand-500' : 'text-slate-400'}`}
+                         title={user ? `Logged in as ${user.email} (Click to logout)` : "Log in"}
+                       >
+                         {user && user.user_metadata?.avatar_url ? (
+                           <img src={user.user_metadata.avatar_url} alt="Profile" className="w-5 h-5 rounded-full" />
+                         ) : (
+                           <User className="w-5 h-5" />
+                         )}
+                       </button>
+                     )}
                      <button onClick={toggleTheme} className="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors text-slate-400">
                         {theme === 'dark' ? <Sun className="w-5 h-5 text-amber-400" /> : <Moon className="w-5 h-5" />}
                      </button>
