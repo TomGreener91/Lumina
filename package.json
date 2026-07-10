@@ -6,7 +6,7 @@
   "scripts": {
     "setup": "npm install && cd functions && npm install",
     "dev": "vite",
-    "dev:firebase": "concurrently \"npm run dev\" \"npm run build --prefix functions && firebase emulators:start --only functions\"",
+    "dev:firebase": "npm run build --prefix functions && firebase emulators:start --only functions",
     "deploy:all": "npm install --prefix functions && npm run build --prefix functions && npm run build && firebase deploy",
     "prebuild": "node scripts/generate-registry.js",
     "build": "vite build",

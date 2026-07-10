@@ -12,6 +12,8 @@ export const submitpr = onCall({ cors: true }, async (request) => {
     throw new HttpsError("unauthenticated", "You must be logged in to submit a PR.");
   }
 
+  try {
+
     console.log("Validating inputs...");
     const { changes, assetsData, authorName, commitMessage } = request.data;
 
@@ -159,10 +161,10 @@ export const submitpr = onCall({ cors: true }, async (request) => {
       parents: [baseSha],
     });
 
-    console.log(`Creating branch: ${branchName}...`);
     // 5. Create new branch pointing to the new commit
     const timestamp = Date.now();
     const branchName = `editor-workspace-${timestamp}`;
+    console.log(`Creating branch: ${branchName}...`);
     await octokit.rest.git.createRef({
       owner,
       repo,
