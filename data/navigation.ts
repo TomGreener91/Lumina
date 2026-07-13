@@ -23,64 +23,29 @@ export const navigationTree: NavItem[] = [
         "icon": "FileText",
         "children": [
           {
-            "title": "Interactive Features",
-            "path": "markdown-showcase-interactive",
-            "filePath": "lumina-guide/markdown-guidance/interactive.md",
-            "icon": "Zap"
-          },
-          {
-            "title": "Media & Visuals",
-            "path": "markdown-showcase-media",
-            "filePath": "lumina-guide/markdown-guidance/media.md",
-            "icon": "Image"
-          },
-          {
-            "title": "Showcase Overview",
-            "path": "markdown-showcase-overview",
+            "title": "Guidance Overview",
+            "path": "markdown-guidance-overview",
             "filePath": "lumina-guide/markdown-guidance/overview.md",
             "icon": "FileCode",
             "color": "blue"
           },
           {
+            "title": "Interactive Features",
+            "path": "markdown-guidance-interactive",
+            "filePath": "lumina-guide/markdown-guidance/interactive.md",
+            "icon": "Zap"
+          },
+          {
+            "title": "Media & Visuals",
+            "path": "markdown-guidance-media",
+            "filePath": "lumina-guide/markdown-guidance/media.md",
+            "icon": "Image"
+          },
+          {
             "title": "Technical Reference",
-            "path": "markdown-showcase-technical",
+            "path": "markdown-guidance-technical",
             "filePath": "lumina-guide/markdown-guidance/technical.md",
             "icon": "Code"
-          }
-        ]
-      },
-      {
-        "title": "Onboarding",
-        "dirPath": "lumina-guide/onboarding",
-        "icon": "Users",
-        "children": [
-          {
-            "title": "Development",
-            "path": "team-dev",
-            "filePath": "lumina-guide/onboarding/dev.md",
-            "icon": "Code",
-            "color": "emerald"
-          },
-          {
-            "title": "Motion & Animation",
-            "path": "team-motion",
-            "filePath": "lumina-guide/onboarding/motion.md",
-            "icon": "Zap",
-            "color": "purple"
-          },
-          {
-            "title": "User Experience",
-            "path": "team-ux",
-            "filePath": "lumina-guide/onboarding/ux.md",
-            "icon": "Users",
-            "color": "cyan"
-          },
-          {
-            "title": "Visual Design",
-            "path": "team-vis",
-            "filePath": "lumina-guide/onboarding/vis.md",
-            "icon": "Layout",
-            "color": "blue"
           }
         ]
       },
@@ -111,6 +76,154 @@ export const navigationTree: NavItem[] = [
         "title": "The Comprehensive Guide to Lumina",
         "path": "comprehensive-guide",
         "filePath": "lumina-guide/comprehensive-guide.md"
+      }
+    ]
+  },
+  {
+    "title": "Onboarding",
+    "dirPath": "onboarding",
+    "icon": "Users",
+    "order": 2,
+    "children": [
+      {
+        "title": "Creative",
+        "dirPath": "onboarding/creative",
+        "icon": "Sparkles",
+        "children": [
+          {
+            "title": "Intro to Creative",
+            "path": "creative-intro",
+            "filePath": "onboarding/creative/intro.md",
+            "icon": "Sparkles",
+            "color": "rose"
+          },
+          {
+            "title": "Key Documents",
+            "path": "creative-documents",
+            "filePath": "onboarding/creative/documents.md",
+            "icon": "FileText",
+            "color": "rose"
+          },
+          {
+            "title": "Meet the Team",
+            "path": "creative-team",
+            "filePath": "onboarding/creative/team.md",
+            "icon": "Users",
+            "color": "rose"
+          }
+        ]
+      },
+      {
+        "title": "Development",
+        "dirPath": "onboarding/dev",
+        "icon": "Code",
+        "children": [
+          {
+            "title": "Intro to Development",
+            "path": "dev-intro",
+            "filePath": "onboarding/dev/intro.md",
+            "icon": "Code",
+            "color": "emerald"
+          },
+          {
+            "title": "Key Documents",
+            "path": "dev-documents",
+            "filePath": "onboarding/dev/documents.md",
+            "icon": "FileText",
+            "color": "emerald"
+          },
+          {
+            "title": "Meet the Team",
+            "path": "dev-team",
+            "filePath": "onboarding/dev/team.md",
+            "icon": "Users",
+            "color": "emerald"
+          }
+        ]
+      },
+      {
+        "title": "Motion",
+        "dirPath": "onboarding/motion",
+        "icon": "Zap",
+        "children": [
+          {
+            "title": "Intro to Motion",
+            "path": "motion-intro",
+            "filePath": "onboarding/motion/intro.md",
+            "icon": "Zap",
+            "color": "purple"
+          },
+          {
+            "title": "Key Documents",
+            "path": "motion-documents",
+            "filePath": "onboarding/motion/documents.md",
+            "icon": "FileText",
+            "color": "purple"
+          },
+          {
+            "title": "Meet the Team",
+            "path": "motion-team",
+            "filePath": "onboarding/motion/team.md",
+            "icon": "Users",
+            "color": "purple"
+          }
+        ]
+      },
+      {
+        "title": "User Experience",
+        "dirPath": "onboarding/ux",
+        "icon": "Users",
+        "children": [
+          {
+            "title": "Intro to UX",
+            "path": "ux-intro",
+            "filePath": "onboarding/ux/intro.md",
+            "icon": "Users",
+            "color": "cyan"
+          },
+          {
+            "title": "Key Documents",
+            "path": "ux-documents",
+            "filePath": "onboarding/ux/documents.md",
+            "icon": "FileText",
+            "color": "cyan"
+          },
+          {
+            "title": "Meet the Team",
+            "path": "ux-team",
+            "filePath": "onboarding/ux/team.md",
+            "icon": "Users",
+            "color": "cyan"
+          }
+        ]
+      },
+      {
+        "title": "Visualisation",
+        "dirPath": "onboarding/visualisation",
+        "icon": "Layout",
+        "children": [
+          {
+            "title": "Intro to Visualisation",
+            "path": "vis-intro",
+            "filePath": "onboarding/visualisation/intro.md",
+            "icon": "Layout",
+            "color": "blue"
+          },
+          {
+            "title": "Key Documents",
+            "path": "vis-documents",
+            "filePath": "onboarding/visualisation/documents.md",
+            "icon": "FileText",
+            "color": "blue"
+          },
+          {
+            "title": "Meet the Team",
+            "path": "vis-team",
+            "filePath": "onboarding/visualisation/team.md",
+            "icon": "Users",
+            "color": "blue"
+          }
+        ]
       }
     ]
   },

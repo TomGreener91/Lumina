@@ -84,9 +84,9 @@ export const docRegistry: DocMetadata[] = [
     ]
   },
   {
-    "id": "markdown-showcase-interactive",
+    "id": "markdown-guidance-interactive",
     "title": "Interactive Features",
-    "category": "Markdown Showcase",
+    "category": "Markdown Guidance",
     "fileName": "lumina-guide/markdown-guidance/interactive.md",
     "tags": [
       "markdown",
@@ -97,9 +97,9 @@ export const docRegistry: DocMetadata[] = [
     "icon": "Zap"
   },
   {
-    "id": "markdown-showcase-media",
+    "id": "markdown-guidance-media",
     "title": "Media & Visuals",
-    "category": "Markdown Showcase",
+    "category": "Markdown Guidance",
     "fileName": "lumina-guide/markdown-guidance/media.md",
     "summary": "Standards for images, videos, and figures.",
     "icon": "Image",
@@ -110,9 +110,9 @@ export const docRegistry: DocMetadata[] = [
     "lastUpdated": "2023-12-18"
   },
   {
-    "id": "markdown-showcase-overview",
-    "title": "Showcase Overview",
-    "category": "Markdown Showcase",
+    "id": "markdown-guidance-overview",
+    "title": "Guidance Overview",
+    "category": "Markdown Guidance",
     "fileName": "lumina-guide/markdown-guidance/overview.md",
     "summary": "A guide to writing effective documentation.",
     "icon": "FileCode",
@@ -124,9 +124,9 @@ export const docRegistry: DocMetadata[] = [
     "lastUpdated": "2023-12-15"
   },
   {
-    "id": "markdown-showcase-technical",
+    "id": "markdown-guidance-technical",
     "title": "Technical Reference",
-    "category": "Markdown Showcase",
+    "category": "Markdown Guidance",
     "fileName": "lumina-guide/markdown-guidance/technical.md",
     "summary": "Building Props Tables and specialized Code Blocks.",
     "icon": "Code",
@@ -135,65 +135,6 @@ export const docRegistry: DocMetadata[] = [
       "technical"
     ],
     "lastUpdated": "2023-12-17"
-  },
-  {
-    "id": "team-dev",
-    "title": "Development",
-    "category": "Onboarding",
-    "fileName": "lumina-guide/onboarding/dev.md",
-    "summary": "Overview of the engineering team, current tech stack, and coding philosophy.",
-    "icon": "Code",
-    "color": "emerald",
-    "tags": [
-      "dev",
-      "engineering",
-      "code"
-    ]
-  },
-  {
-    "id": "team-motion",
-    "title": "Motion & Animation",
-    "category": "Onboarding",
-    "fileName": "lumina-guide/onboarding/motion.md",
-    "tags": [
-      "motion",
-      "animation",
-      "video"
-    ],
-    "lastUpdated": "2024-05-21",
-    "summary": "Our motion principles and the team behind cinematic storytelling.",
-    "icon": "Zap",
-    "color": "purple"
-  },
-  {
-    "id": "team-ux",
-    "title": "User Experience",
-    "category": "Onboarding",
-    "fileName": "lumina-guide/onboarding/ux.md",
-    "tags": [
-      "ux",
-      "research",
-      "prototyping"
-    ],
-    "lastUpdated": "2024-05-20",
-    "summary": "The UX team structure, research methods, and wireframing standards.",
-    "icon": "Users",
-    "color": "cyan"
-  },
-  {
-    "id": "team-vis",
-    "title": "Visual Design",
-    "category": "Onboarding",
-    "fileName": "lumina-guide/onboarding/vis.md",
-    "tags": [
-      "design",
-      "visual",
-      "team"
-    ],
-    "lastUpdated": "2024-05-22",
-    "summary": "Introduction to the Visual Design team, members, and creative direction.",
-    "icon": "Layout",
-    "color": "blue"
   },
   {
     "id": "comprehensive-guide",
@@ -274,6 +215,207 @@ export const docRegistry: DocMetadata[] = [
     "tags": [
       "onboarding",
       "philosophy"
+    ]
+  },
+  {
+    "id": "creative-documents",
+    "title": "Key Documents",
+    "category": "Onboarding",
+    "fileName": "onboarding/creative/documents.md",
+    "summary": "Important guidelines and standards for creative.",
+    "icon": "FileText",
+    "color": "rose",
+    "tags": [
+      "creative",
+      "documents"
+    ]
+  },
+  {
+    "id": "creative-intro",
+    "title": "Intro to Creative",
+    "category": "Onboarding",
+    "fileName": "onboarding/creative/intro.md",
+    "summary": "Introduction to the Creative department.",
+    "icon": "Sparkles",
+    "color": "rose",
+    "tags": [
+      "creative",
+      "design"
+    ]
+  },
+  {
+    "id": "creative-team",
+    "title": "Meet the Team",
+    "category": "Onboarding",
+    "fileName": "onboarding/creative/team.md",
+    "summary": "The members of the Creative team.",
+    "icon": "Users",
+    "color": "rose",
+    "tags": [
+      "creative",
+      "team"
+    ]
+  },
+  {
+    "id": "dev-documents",
+    "title": "Key Documents",
+    "category": "Onboarding",
+    "fileName": "onboarding/dev/documents.md",
+    "summary": "Important guidelines and standards for development.",
+    "icon": "FileText",
+    "color": "emerald",
+    "tags": [
+      "dev",
+      "engineering",
+      "documents"
+    ]
+  },
+  {
+    "id": "dev-intro",
+    "title": "Intro to Development",
+    "category": "Onboarding",
+    "fileName": "onboarding/dev/intro.md",
+    "summary": "Overview of the engineering team, current tech stack, and coding philosophy.",
+    "icon": "Code",
+    "color": "emerald",
+    "tags": [
+      "dev",
+      "engineering",
+      "code"
+    ]
+  },
+  {
+    "id": "dev-team",
+    "title": "Meet the Team",
+    "category": "Onboarding",
+    "fileName": "onboarding/dev/team.md",
+    "summary": "The members of the Development team.",
+    "icon": "Users",
+    "color": "emerald",
+    "tags": [
+      "dev",
+      "engineering",
+      "team"
+    ]
+  },
+  {
+    "id": "motion-documents",
+    "title": "Key Documents",
+    "category": "Onboarding",
+    "fileName": "onboarding/motion/documents.md",
+    "summary": "Important guidelines and software for motion.",
+    "icon": "FileText",
+    "color": "purple",
+    "tags": [
+      "motion",
+      "documents"
+    ]
+  },
+  {
+    "id": "motion-intro",
+    "title": "Intro to Motion",
+    "category": "Onboarding",
+    "fileName": "onboarding/motion/intro.md",
+    "summary": "Our motion principles and the team behind cinematic storytelling.",
+    "icon": "Zap",
+    "color": "purple",
+    "tags": [
+      "motion",
+      "animation",
+      "video"
+    ]
+  },
+  {
+    "id": "motion-team",
+    "title": "Meet the Team",
+    "category": "Onboarding",
+    "fileName": "onboarding/motion/team.md",
+    "summary": "The members of the Motion team.",
+    "icon": "Users",
+    "color": "purple",
+    "tags": [
+      "motion",
+      "team"
+    ]
+  },
+  {
+    "id": "ux-documents",
+    "title": "Key Documents",
+    "category": "Onboarding",
+    "fileName": "onboarding/ux/documents.md",
+    "summary": "Important guidelines and software for UX.",
+    "icon": "FileText",
+    "color": "cyan",
+    "tags": [
+      "ux",
+      "documents"
+    ]
+  },
+  {
+    "id": "ux-intro",
+    "title": "Intro to UX",
+    "category": "Onboarding",
+    "fileName": "onboarding/ux/intro.md",
+    "summary": "The UX team structure, research methods, and wireframing standards.",
+    "icon": "Users",
+    "color": "cyan",
+    "tags": [
+      "ux",
+      "research",
+      "prototyping"
+    ]
+  },
+  {
+    "id": "ux-team",
+    "title": "Meet the Team",
+    "category": "Onboarding",
+    "fileName": "onboarding/ux/team.md",
+    "summary": "The members of the UX team.",
+    "icon": "Users",
+    "color": "cyan",
+    "tags": [
+      "ux",
+      "team"
+    ]
+  },
+  {
+    "id": "vis-documents",
+    "title": "Key Documents",
+    "category": "Onboarding",
+    "fileName": "onboarding/visualisation/documents.md",
+    "summary": "Important guidelines and standards for visualisation.",
+    "icon": "FileText",
+    "color": "blue",
+    "tags": [
+      "design",
+      "documents"
+    ]
+  },
+  {
+    "id": "vis-intro",
+    "title": "Intro to Visualisation",
+    "category": "Onboarding",
+    "fileName": "onboarding/visualisation/intro.md",
+    "summary": "Introduction to the Visualisation team and creative direction.",
+    "icon": "Layout",
+    "color": "blue",
+    "tags": [
+      "design",
+      "visual",
+      "team"
+    ]
+  },
+  {
+    "id": "vis-team",
+    "title": "Meet the Team",
+    "category": "Onboarding",
+    "fileName": "onboarding/visualisation/team.md",
+    "summary": "The members of the Visualisation team.",
+    "icon": "Users",
+    "color": "blue",
+    "tags": [
+      "design",
+      "team"
     ]
   },
   {

@@ -1,8 +1,7 @@
-
 import { docRegistry } from '../data/registry';
 import { navigationTree as initialTree } from '../data/navigation';
 import { searchIndex } from '../data/search-index';
-import { DocPage, DocManifestItem, SearchResult, PullRequest, NavItem, DocMetadata, DocSection, DocTocItem } from '../types';
+import { DocPage, DocManifestItem, SearchResult, NavItem, DocMetadata, DocSection, DocTocItem } from '../types';
 
 const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
@@ -184,89 +183,4 @@ export const DocService = {
         .slice(0, 8);
   },
 
-  async submitChangeRequest(
-    docId: string, 
-    newContent: string, 
-    summary: string, 
-    pinned: boolean, 
-    icon?: string, 
-    color?: string,
-    assetsData?: {name: string, content: string}[],
-    authorName?: string,
-    commitMessage?: string
-  ): Promise<PullRequest> {
-    const docMeta = registry.find(d => d.id === docId);
-    if (!docMeta) {
-        throw new Error("Document metadata not found");
-    }
-
-    const response = await fetch('/.netlify/functions/submit-pr', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({
-        docId,
-        fileName: docMeta.fileName,
-        newContent,
-        summary,
-        pinned,
-        icon,
-        color,
-        assetsData,
-        authorName,
-        commitMessage
-      })
-    });
-
-    if (!response.ok) {
-      const errorData = await response.json().catch(() => ({}));
-      throw new Error(`Failed to submit PR: ${errorData.error || response.statusText}`);
-    }
-
-    const data = await response.json();
-    console.log("PR Created:", data);
-
-    // Update local state for immediate feedback
-    docMeta.pinned = pinned;
-    docMeta.lastUpdated = new Date().toISOString().split('T')[0];
-    if (icon !== undefined) docMeta.icon = icon;
-    if (color) docMeta.color = color;
-
-    // Update Navigation Tree Icons/Colors
-    const updateNode = (nodes: NavItem[]) => {
-      for (const node of nodes) {
-        if (node.path === docId) {
-          if (icon !== undefined) node.icon = icon;
-          if (color) node.color = color;
-          return;
-        }
-        if (node.children) updateNode(node.children);
-      }
-    };
-    updateNode(currentTree);
-
-    return {
-      id: data.prNumber?.toString() || Math.random().toString(36).substr(2, 9),
-      docId,
-      status: 'open',
-      title: summary,
-      timestamp: new Date()
-    };
-  },
-
-  async uploadAsset(file: File): Promise<string> {
-    await delay(1500);
-    return URL.createObjectURL(file);
-  },
-
-  async createNode(type: 'file' | 'folder', title: string, parent: string): Promise<void> {
-    await delay(800);
-    console.debug(`Node created: ${type} "${title}" under parent "${parent}"`);
-  },
-
-  async moveNode(id: string, target: string): Promise<void> {
-    await delay(800);
-    console.debug(`Node ${id} moved to ${target}`);
-  }
 };

@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useMemo, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { AutoLinkText } from '../../utils/autoLinker';
 import { 
   Info, Lightbulb, AlertTriangle, AlertCircle, Sparkles, 
@@ -340,20 +341,38 @@ export const MarkdownRenderer: React.FC<{
         parts.push(<InlineCallout key={start} type={type} message={message}>{visibleText}</InlineCallout>);
       } else if (fullMatch.startsWith('[') && fullMatch.includes('](')) {
         const linkText = match[4];
-        const linkUrl = match[5];
+        let linkUrl = match[5];
         const isExternal = linkUrl.startsWith('http');
         
-        parts.push(
-          <a 
-            key={start} 
-            href={linkUrl} 
-            target={isExternal ? "_blank" : undefined}
-            rel={isExternal ? "noopener noreferrer" : undefined}
-            className="text-brand-600 dark:text-brand-400 hover:underline decoration-brand-400/30 underline-offset-4"
-          >
-            {linkText}
-          </a>
-        );
+        if (isExternal) {
+          parts.push(
+            <a 
+              key={start} 
+              href={linkUrl} 
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-brand-600 dark:text-brand-400 hover:underline decoration-brand-400/30 underline-offset-4"
+            >
+              {linkText}
+            </a>
+          );
+        } else {
+          if (!linkUrl.startsWith('#')) {
+            linkUrl = linkUrl.replace(/\.md(#.*)?$/, '$1');
+            if (!linkUrl.startsWith('/')) {
+              linkUrl = `/docs/${linkUrl}`;
+            }
+          }
+          parts.push(
+            <Link 
+              key={start} 
+              to={linkUrl} 
+              className="text-brand-600 dark:text-brand-400 hover:underline decoration-brand-400/30 underline-offset-4"
+            >
+              {linkText}
+            </Link>
+          );
+        }
       } else if (match[6]) {
         const innerMatch = match[6];
         if (innerMatch.startsWith('~~')) {

@@ -40,7 +40,7 @@ Lumina is built for the community.
 ### Live Editor
 Every page has an **Edit this page** button at the bottom of the TOC. This opens our visual Markdown editor, featuring:
 - **Real-time Preview**: See how your documentation looks as you type.
-- **Content Wizards**: Use the toolbar to insert complex elements like [Mermaid diagrams](/docs/markdown-guidance-interactive) or [Props Tables](/docs/markdown-guidance-technical) without writing JSON manually.
+- **Content Wizards**: Use the toolbar to insert complex elements like [Interactive Features](markdown-guidance-interactive.md) or [Props Tables](markdown-guidance-technical.md) without writing JSON manually.
 
 ### Prototyping Structure
 Use the **Structure Manager** (gear icon in the sidebar) to experiment with moving pages or creating new folder hierarchies. Note that in this environment, physical file changes must still be committed to the repository.

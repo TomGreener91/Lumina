@@ -30,44 +30,24 @@ export const searchIndex = [
     "content": "## CI/CD\r\nAutomated pipelines."
   },
   {
-    "id": "markdown-showcase-interactive",
+    "id": "markdown-guidance-interactive",
     "title": "Interactive Features",
     "content": "## Block Callouts (Admonitions)\r\nUse block callouts for highlighting important information. We support five distinct types.\r\n\r\n> [!NOTE]\r\n> This is a standard note. It's perfect for neutral, supplementary information.\r\n\r\n> [!TIP]\r\n> This is a tip! Use it to suggest better workflows or shortcuts.\r\n\r\n> [!IMPORTANT]\r\n> This indicates critical information that users must not miss.\r\n\r\n> [!WARNING]\r\n> Use warnings to inform users of potential pitfalls or \"gotchas\".\r\n\r\n> [!CAUTION]\r\n> Use caution for actions that might result in data loss or system failure.\r\n\r\n## Inline Callouts (Tooltips)\r\nHover over the underlined text to see supplementary information without interrupting the reading flow.\r\n\r\n- Check the [deployment strategy]{!IMPORTANT: Always use blue-green deployments for production to ensure zero downtime} before proceeding.\r\n- The [state management]{!TIP: We recommend using Pinia over Vuex for all new projects} should be centralized.\r\n- Review [lifecycle methods]{!NOTE: C# scripts use Awake() and Start() for initialization} in Unity.\r\n- Beware of [recursion]{!WARNING: Infinite recursion will lead to a stack overflow} in your logic.\r\n- Avoid [hard resets]{!CAUTION: Hard resetting a branch will delete all uncommitted changes} unless necessary.\r\n\r\n## Tabbed Content\r\nTabs are perfect for showing multiple ways to do something, like different languages or platforms.\r\n\r\n```tabs\r\n[React]\r\nUse standard hooks for state management.\r\n```tsx\r\nconst [state, setState] = useState(0);\r\n```\r\n\r\n[Vue.js]\r\nUse the composition API with `ref` or `reactive`.\r\n```javascript\r\nconst state = ref(0);\r\n```\r\n```\r\n\r\n## Mermaid Diagrams\r\nLumina renders Mermaid syntax into sharp, themed SVG diagrams.\r\n\r\n### Flowchart\r\n```mermaid\r\ngraph TD\r\n  A[User Action] --> B{Valid?}\r\n  B -->|Yes| C[Process Update]\r\n  B -->|No| D[Show Error]\r\n  C --> E[Sync State]\r\n  E --> F[Update View]\r\n  F --> G[End]\r\n```\r\n\r\n### Sequence Diagram\r\nPerfect for documenting API calls or multi-actor interactions.\r\n\r\n```mermaid\r\nsequenceDiagram\r\n    participant Client\r\n    participant API\r\n    participant DB\r\n    Client->>API: GET /v1/user/profile\r\n    API->>DB: Fetch user metadata\r\n    DB-->>API: User Data (JSON)\r\n    API-->>Client: 200 OK (Profile Data)\r\n```\r\n\r\n### Gantt Chart\r\nVisualizing project timelines and roadmaps directly in docs.\r\n\r\n```mermaid\r\ngantt\r\n    title Lumina Platform Roadmap\r\n    dateFormat  YYYY-MM-DD\r\n    section Core Development\r\n    Markdown Engine    :a1, 2023-10-01, 30d\r\n    Auto-Linker        :after a1, 20d\r\n    section Interactive Features\r\n    Mermaid Support    :2023-11-15, 15d\r\n    Tabbed Content     :12d\r\n```"
   },
   {
-    "id": "markdown-showcase-media",
+    "id": "markdown-guidance-media",
     "title": "Media & Visuals",
     "content": "## Images\r\nLumina handles standard Markdown images with automatic figure wrapping and alt-text captions.\r\n\r\n![A scenic mountain view](https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=1200)\r\n\r\n## Videos\r\nLumina supports video embedding with standard controls. Simply point to a direct video link.\r\n\r\n![Lumina Platform Demo](https://www.w3schools.com/html/mov_bbb.mp4)\r\n\r\n## Figure Handling\r\nNote how both images and videos are wrapped in a `figure` tag with a caption pulled from the alt-text. On hover, a type badge appears in the top right corner."
   },
   {
-    "id": "markdown-showcase-overview",
-    "title": "Showcase Overview",
-    "content": "Welcome to the Lumina Markdown Showcase. This document demonstrates our engine's ability to handle standard GFM (GitHub Flavored Markdown) alongside our specialized technical extensions.\r\n\r\n## 1. Typography\r\nDocumentation relies on visual hierarchy and emphasis to guide the reader through complex technical specifications.\r\n\r\n### Text Emphasis\r\n- **Bold Text**: Use `**text**` to create strong emphasis.\r\n- *Italic Text*: Use `*text*` or `_text_` for subtle emphasis or terms.\r\n- **_Combined Emphasis_**: Nested styles like `**_text_**` are fully supported.\r\n- ~~Strikethrough~~: Use `~~text~~` to indicate deprecated or removed content.\r\n\r\n### Inline Code\r\nUse backticks to denote `const variables = \"inline\";` or shell commands like `npm install`. This provides a clear visual distinction from standard prose.\r\n\r\n\r\n## 2. Lists & Hierarchy\r\nStructured data is essential for step-by-step guides and feature breakdowns.\r\n\r\n### Unordered Lists\r\n- **Main Category**\r\n  - Sub-category for deep nesting\r\n    - Tertiary levels for extreme detail\r\n  - Back to the second level\r\n- Another top-level item\r\n\r\n### Ordered Lists (Steps)\r\n1. **Prepare Environment**: Ensure all prerequisites are met.\r\n2. **Execute Command**: Run the installation script.\r\n3. **Verify Status**: Check the output for success logs.\r\n   1. *Optional*: Run the extended test suite.\r\n   2. *Optional*: Synchronize with the remote registry.\r\n\r\n\r\n## 3. Hyperlinks & Navigation\r\nLumina handles links in two distinct ways to maximize efficiency and control.\r\n\r\n### Auto-linking (Wiki-style)\r\nLumina scans your text for known terms from the **Glossary** or **Architecture** documentation. If a term matches a page title in our manifest, it is automatically transformed into a smart link without manual tagging.\r\n\r\n### Manual Hyperlinks\r\nStandard Markdown links allow you to point to specific resources or external sites directly within your prose. \r\n\r\nYou can create [links within text](https://google.com) easily.\r\n- **Internal Manual**: [View Installation Guide](/docs/installation)\r\n- **External Resource**: [GitHub Repository](https://github.com) (Opens in a new tab)\r\n\r\n\r\n## 4. Blockquotes\r\nUse blockquotes to pull out specific quotes or create manual callouts for legacy content.\r\n\r\n> \"Lumina represents a shift in how engineering teams manage knowledge, moving from static files to a truly interconnected knowledge graph.\"\r\n> — *Engineering Lead at Lumina*\r\n\r\n> This is a multi-line blockquote.\r\n> It maintains its vertical border and styling across line breaks, ensuring that large chunks of quoted text are clearly differentiated from the main content."
+    "id": "markdown-guidance-overview",
+    "title": "Guidance Overview",
+    "content": "Welcome to the Lumina Markdown Showcase. This document demonstrates our engine's ability to handle standard GFM (GitHub Flavored Markdown) alongside our specialized technical extensions.\r\n\r\n## 1. Typography\r\nDocumentation relies on visual hierarchy and emphasis to guide the reader through complex technical specifications.\r\n\r\n### Text Emphasis\r\n- **Bold Text**: Use `**text**` to create strong emphasis.\r\n- *Italic Text*: Use `*text*` or `_text_` for subtle emphasis or terms.\r\n- **_Combined Emphasis_**: Nested styles like `**_text_**` are fully supported.\r\n- ~~Strikethrough~~: Use `~~text~~` to indicate deprecated or removed content.\r\n\r\n### Inline Code\r\nUse backticks to denote `const variables = \"inline\";` or shell commands like `npm install`. This provides a clear visual distinction from standard prose.\r\n\r\n\r\n## 2. Lists & Hierarchy\r\nStructured data is essential for step-by-step guides and feature breakdowns.\r\n\r\n### Unordered Lists\r\n- **Main Category**\r\n  - Sub-category for deep nesting\r\n    - Tertiary levels for extreme detail\r\n  - Back to the second level\r\n- Another top-level item\r\n\r\n### Ordered Lists (Steps)\r\n1. **Prepare Environment**: Ensure all prerequisites are met.\r\n2. **Execute Command**: Run the installation script.\r\n3. **Verify Status**: Check the output for success logs.\r\n   1. *Optional*: Run the extended test suite.\r\n   2. *Optional*: Synchronize with the remote registry.\r\n\r\n\r\n## 3. Hyperlinks & Navigation\r\nLumina handles links in two distinct ways to maximize efficiency and control.\r\n\r\n### Auto-linking (Wiki-style)\r\nLumina scans your text for known terms from the **Glossary** or **Architecture** documentation. If a term matches a page title in our manifest, it is automatically transformed into a smart link without manual tagging.\r\n\r\n### Manual Hyperlinks\r\nStandard Markdown links allow you to point to specific resources or external sites directly within your prose. \r\n\r\nYou can create [links within text](https://google.com) easily.\r\n- **Internal Manual**: [View Installation Guide](/docs/installation)\r\n- **External Resource**: [GitHub Repository](https://github.com) (Opens in a new tab)\r\n\r\n### Doc ID Linking\r\nInstead of using full paths for internal documents, you can use their specific Document ID directly in the link. This ensures that links remain valid even if the underlying file is moved to a new folder. \r\n- **Doc ID only**: `[Interactive Features](markdown-guidance-interactive)`\r\n- **Doc ID with Extension**: `[Props Table](markdown-guidance-technical.md)` \r\n\r\nLumina automatically resolves these to the correct internal route and enables instant navigation without page reloads.\r\n\r\n\r\n## 4. Blockquotes\r\nUse blockquotes to pull out specific quotes or create manual callouts for legacy content.\r\n\r\n> \"Lumina represents a shift in how engineering teams manage knowledge, moving from static files to a truly interconnected knowledge graph.\"\r\n> — *Engineering Lead at Lumina*\r\n\r\n> This is a multi-line blockquote.\r\n> It maintains its vertical border and styling across line breaks, ensuring that large chunks of quoted text are clearly differentiated from the main content."
   },
   {
-    "id": "markdown-showcase-technical",
+    "id": "markdown-guidance-technical",
     "title": "Technical Reference",
     "content": "## Interactive Props Table\r\nLumina provides a structured way to document components or API parameters. Hover over the types to see their unique color coding.\r\n\r\n```props\r\n[\r\n  { \r\n    \"name\": \"id\", \r\n    \"type\": \"string\", \r\n    \"required\": true, \r\n    \"description\": \"Unique identifier for the element.\" \r\n  },\r\n  { \r\n    \"name\": \"count\", \r\n    \"type\": \"number\", \r\n    \"default\": 0, \r\n    \"description\": \"The number of items to display.\" \r\n  },\r\n  { \r\n    \"name\": \"isVisible\", \r\n    \"type\": \"boolean\", \r\n    \"default\": true, \r\n    \"description\": \"Whether the component is rendered to the DOM.\" \r\n  },\r\n  { \r\n    \"name\": \"config\", \r\n    \"type\": \"object\", \r\n    \"description\": \"A nested configuration object for advanced settings.\" \r\n  },\r\n  { \r\n    \"name\": \"items\", \r\n    \"type\": \"array\", \r\n    \"description\": \"A list of strings to be rendered as children.\" \r\n  },\r\n  { \r\n    \"name\": \"onClick\", \r\n    \"type\": \"function\", \r\n    \"description\": \"Callback triggered when the user interacts with the component.\" \r\n  }\r\n]\r\n```\r\n\r\n## Advanced Code Blocks\r\nLumina supports syntax highlighting and special blocks like the folder structure visualizer.\r\n\r\n### Folder Structure\r\n```folder\r\nProjectRoot/\r\n  src/\r\n    components/\r\n      Button.tsx\r\n    services/\r\n      DocService.ts\r\n    App.tsx\r\n```\r\n\r\n### Standard Code Blocks\r\n```typescript\r\ninterface User {\r\n  id: string;\r\n  name: string;\r\n}\r\n\r\nconst greet = (user: User) => {\r\n  console.log(`Hello, ${user.name}!`);\r\n};\r\n```"
-  },
-  {
-    "id": "team-dev",
-    "title": "Development",
-    "content": "## Team Overview\r\nThe Development team builds the core infrastructure and interactive experiences. We value clean code, unidirectional data flow, and high-performance rendering.\r\n\r\n## Members\r\n- **John Developer** — Senior Engineer\r\n- **Li Wei** — Fullstack Developer\r\n- **Raj Patel** — Unity Developer\r\n\r\n## Key Guidance\r\n- **Web Standards**: Review our [Vue.js Standards](/docs/vue-js) and [React Standards](/docs/react-standards).\r\n- **Unity Engineering**: See the [C# Coding Standards](/docs/unity-coding-standards).\r\n- **API Implementation**: Follow the [API Guidelines](/docs/api-guidelines)."
-  },
-  {
-    "id": "team-motion",
-    "title": "Motion & Animation",
-    "content": "## Team Overview\r\nThe Motion team brings static designs to life. We focus on cinematic storytelling, interface micro-interactions, and high-fidelity 3D animations.\r\n\r\n## Members\r\n- **James Vance** — Motion Lead\r\n- **Elena Rodriguez** — 3D Generalist\r\n- **Toby Miller** — Animator\r\n\r\n## Key Guidance\r\n- **Software**: We primarily use [Adobe Creative Cloud](/docs/software-adobe) (After Effects) and [Unity](/docs/software-unity).\r\n- **Unity Animation**: Refer to our [Advanced Patterns](/docs/unity-advanced-patterns) for optimization techniques."
-  },
-  {
-    "id": "team-ux",
-    "title": "User Experience",
-    "content": "## Team Overview\r\nThe UX team ensures that our products are usable, accessible, and delightful. We conduct research, build prototypes, and define the user journey from discovery to completion.\r\n\r\n## Members\r\n- **Sasha Ivanov** — UX Lead\r\n- **Chloe Baker** — UX Researcher\r\n- **Daniel Kim** — Interaction Designer\r\n\r\n## Key Guidance\r\n- **Process**: Our workflow is documented in the [Project Lifecycle](/docs/glossary-lifecycle).\r\n- **Prototyping**: We primarily use [Figma](/docs/software-figma) for wireframing and interactive mocks."
-  },
-  {
-    "id": "team-vis",
-    "title": "Visual Design",
-    "content": "## Team Overview\r\nThe Visual Design team at Lumina is responsible for the aesthetic identity and brand consistency across all digital and physical touchpoints. We transform complex concepts into intuitive visual narratives.\r\n\r\n## Members\r\n- **Alex Rivers** — Creative Director\r\n- **Sarah Chen** — Lead UI Designer\r\n- **Morgan Smith** — Senior Visual Designer\r\n\r\n## Key Guidance\r\n- **Design System**: Explore our [Principles](/docs/principles) and [UI Components](/docs/components).\r\n- **Asset Standards**: Follow the [Naming Conventions](/docs/unity-project-standards) for production files."
   },
   {
     "id": "comprehensive-guide",
@@ -87,7 +67,7 @@ export const searchIndex = [
   {
     "id": "how-to-use",
     "title": "How to Use",
-    "content": "## Navigation & Discovery\r\nLumina is designed for speed and interconnectivity. Here is how you can find what you need quickly.\r\n\r\n### Global Search\r\nPress `Cmd + K` (Mac) or `Ctrl + K` (Windows) at any time to open the global search modal. You can search for page titles, specific sections, or tags.\r\n\r\n### Intelligent Sidebar\r\nThe sidebar on the left reflects the project hierarchy.\r\n- **Root Sections**: Use the top navigation bar to switch between major areas like *Software* or *Standards*.\r\n- **Sub-folders**: Click the chevron icons to expand or collapse nested documentation.\r\n\r\n## Reading Features\r\nDocumentation in Lumina is more than just static text.\r\n\r\n### The Auto-Linker\r\nLumina automatically identifies key technical terms. If you see a term that looks like a button (e.g., **Architecture** or **Data Flow**), clicking it will take you directly to its definition or source documentation.\r\n\r\n### Glossary Tooltips\r\nIn addition to page links, Lumina integrates a dynamic glossary engine. When standard industry terms like Live Data, Semi-Live Data, or Component are mentioned anywhere in the documentation, they will feature a subtle dotted underline. Hovering over these terms instantly reveals a custom tooltip containing their full definition!\r\n\r\n### Table of Contents (TOC)\r\nOn larger screens, the right-hand panel shows the current page's structure.\r\n- **Scroll Tracking**: The TOC automatically highlights the section you are currently reading.\r\n- **Deep Anchors**: Click any heading in the TOC to jump directly to that section.\r\n\r\n## Contributing Content\r\nLumina is built for the community.\r\n\r\n### Live Editor\r\nEvery page has an **Edit this page** button at the bottom of the TOC. This opens our visual Markdown editor, featuring:\r\n- **Real-time Preview**: See how your documentation looks as you type.\r\n- **Content Wizards**: Use the toolbar to insert complex elements like [Mermaid diagrams](/docs/markdown-guidance-interactive) or [Props Tables](/docs/markdown-guidance-technical) without writing JSON manually.\r\n\r\n### Prototyping Structure\r\nUse the **Structure Manager** (gear icon in the sidebar) to experiment with moving pages or creating new folder hierarchies. Note that in this environment, physical file changes must still be committed to the repository."
+    "content": "## Navigation & Discovery\r\nLumina is designed for speed and interconnectivity. Here is how you can find what you need quickly.\r\n\r\n### Global Search\r\nPress `Cmd + K` (Mac) or `Ctrl + K` (Windows) at any time to open the global search modal. You can search for page titles, specific sections, or tags.\r\n\r\n### Intelligent Sidebar\r\nThe sidebar on the left reflects the project hierarchy.\r\n- **Root Sections**: Use the top navigation bar to switch between major areas like *Software* or *Standards*.\r\n- **Sub-folders**: Click the chevron icons to expand or collapse nested documentation.\r\n\r\n## Reading Features\r\nDocumentation in Lumina is more than just static text.\r\n\r\n### The Auto-Linker\r\nLumina automatically identifies key technical terms. If you see a term that looks like a button (e.g., **Architecture** or **Data Flow**), clicking it will take you directly to its definition or source documentation.\r\n\r\n### Glossary Tooltips\r\nIn addition to page links, Lumina integrates a dynamic glossary engine. When standard industry terms like Live Data, Semi-Live Data, or Component are mentioned anywhere in the documentation, they will feature a subtle dotted underline. Hovering over these terms instantly reveals a custom tooltip containing their full definition!\r\n\r\n### Table of Contents (TOC)\r\nOn larger screens, the right-hand panel shows the current page's structure.\r\n- **Scroll Tracking**: The TOC automatically highlights the section you are currently reading.\r\n- **Deep Anchors**: Click any heading in the TOC to jump directly to that section.\r\n\r\n## Contributing Content\r\nLumina is built for the community.\r\n\r\n### Live Editor\r\nEvery page has an **Edit this page** button at the bottom of the TOC. This opens our visual Markdown editor, featuring:\r\n- **Real-time Preview**: See how your documentation looks as you type.\r\n- **Content Wizards**: Use the toolbar to insert complex elements like [Interactive Features](markdown-guidance-interactive.md) or [Props Tables](markdown-guidance-technical.md) without writing JSON manually.\r\n\r\n### Prototyping Structure\r\nUse the **Structure Manager** (gear icon in the sidebar) to experiment with moving pages or creating new folder hierarchies. Note that in this environment, physical file changes must still be committed to the repository."
   },
   {
     "id": "installation",
@@ -98,6 +78,81 @@ export const searchIndex = [
     "id": "introduction",
     "title": "Introduction",
     "content": "## Welcome to Lumina\r\nLumina is a next-generation documentation platform designed to make technical knowledge accessible. Unlike traditional static site generators, Lumina features an intelligent Auto-Linker that connects concepts automatically.\r\n\r\n## Philosophy\r\nWe believe that documentation should be living. When you read about Data Flow, you should be able to instantly jump to the definition of API Guidelines without manual linking."
+  },
+  {
+    "id": "creative-documents",
+    "title": "Key Documents",
+    "content": "## Key Guidance\n- **Brand Voice**: Review our [Brand Voice Guidelines](/docs/brand-voice).\n- **Campaigns**: See the [Campaign Strategy](/docs/campaign-strategy)."
+  },
+  {
+    "id": "creative-intro",
+    "title": "Intro to Creative",
+    "content": "## Team Overview\nThe Creative team envisions the broader narratives, writing copy, shaping campaigns, and defining the voice of the product."
+  },
+  {
+    "id": "creative-team",
+    "title": "Meet the Team",
+    "content": "## Members\n- **Jordan Lee** — Creative Lead\n- **Sam Taylor** — Copywriter\n- **Casey Smith** — Brand Strategist"
+  },
+  {
+    "id": "dev-documents",
+    "title": "Key Documents",
+    "content": "## Key Guidance\n- **Web Standards**: Review our [Vue.js Standards](/docs/vue-js) and [React Standards](/docs/react-standards).\n- **Unity Engineering**: See the [C# Coding Standards](/docs/unity-coding-standards).\n- **API Implementation**: Follow the [API Guidelines](/docs/api-guidelines)."
+  },
+  {
+    "id": "dev-intro",
+    "title": "Intro to Development",
+    "content": "## Team Overview\nThe Development team builds the core infrastructure and interactive experiences. We value clean code, unidirectional data flow, and high-performance rendering."
+  },
+  {
+    "id": "dev-team",
+    "title": "Meet the Team",
+    "content": "## Members\n- **John Developer** — Senior Engineer\n- **Li Wei** — Fullstack Developer\n- **Raj Patel** — Unity Developer"
+  },
+  {
+    "id": "motion-documents",
+    "title": "Key Documents",
+    "content": "## Key Guidance\n- **Software**: We primarily use [Adobe Creative Cloud](/docs/software-adobe) (After Effects) and [Unity](/docs/software-unity).\n- **Unity Animation**: Refer to our [Advanced Patterns](/docs/unity-advanced-patterns) for optimization techniques."
+  },
+  {
+    "id": "motion-intro",
+    "title": "Intro to Motion",
+    "content": "## Team Overview\nThe Motion team brings static designs to life. We focus on cinematic storytelling, interface micro-interactions, and high-fidelity 3D animations."
+  },
+  {
+    "id": "motion-team",
+    "title": "Meet the Team",
+    "content": "## Members\n- **James Vance** — Motion Lead\n- **Elena Rodriguez** — 3D Generalist\n- **Toby Miller** — Animator"
+  },
+  {
+    "id": "ux-documents",
+    "title": "Key Documents",
+    "content": "## Key Guidance\n- **Process**: Our workflow is documented in the [Project Lifecycle](/docs/glossary-lifecycle).\n- **Prototyping**: We primarily use [Figma](/docs/software-figma) for wireframing and interactive mocks."
+  },
+  {
+    "id": "ux-intro",
+    "title": "Intro to UX",
+    "content": "## Team Overview\nThe UX team ensures that our products are usable, accessible, and delightful. We conduct research, build prototypes, and define the user journey from discovery to completion."
+  },
+  {
+    "id": "ux-team",
+    "title": "Meet the Team",
+    "content": "## Members\n- **Sasha Ivanov** — UX Lead\n- **Chloe Baker** — UX Researcher\n- **Daniel Kim** — Interaction Designer"
+  },
+  {
+    "id": "vis-documents",
+    "title": "Key Documents",
+    "content": "## Key Guidance\n- **Design System**: Explore our [Principles](/docs/principles) and [UI Components](/docs/components).\n- **Asset Standards**: Follow the [Naming Conventions](/docs/unity-project-standards) for production files."
+  },
+  {
+    "id": "vis-intro",
+    "title": "Intro to Visualisation",
+    "content": "## Team Overview\nThe Visualisation team at Lumina is responsible for the aesthetic identity and brand consistency across all digital and physical touchpoints. We transform complex concepts into intuitive visual narratives."
+  },
+  {
+    "id": "vis-team",
+    "title": "Meet the Team",
+    "content": "## Members\n- **Alex Rivers** — Creative Director\n- **Sarah Chen** — Lead UI Designer\n- **Morgan Smith** — Senior Visual Designer"
   },
   {
     "id": "glossary-data-viz",

@@ -5,8 +5,8 @@ tags:
 lastUpdated: '2023-12-16'
 summary: 'Callouts, Tabs, and Mermaid Diagrams.'
 title: Interactive Features
-id: markdown-showcase-interactive
-category: Markdown Showcase
+id: markdown-guidance-interactive
+category: Markdown Guidance
 icon: Zap
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: Technical Reference
-id: markdown-showcase-technical
-category: Markdown Showcase
+id: markdown-guidance-technical
+category: Markdown Guidance
 summary: Building Props Tables and specialized Code Blocks.
 icon: Code
 tags:

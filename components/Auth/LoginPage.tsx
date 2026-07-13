@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate, useLocation, Navigate } from 'react-router-dom';
-import { FileText } from 'lucide-react';
-import { signInWithEmailAndPassword } from 'firebase/auth';
+import { LuminaLogo } from '../Shared/LuminaLogo';
+import { signInWithEmailAndPassword, sendPasswordResetEmail } from 'firebase/auth';
 import { auth } from '../../services/firebase';
 import { useAuth } from '../../contexts/AuthContext';
 
@@ -9,6 +9,7 @@ export const LoginPage = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+  const [message, setMessage] = useState('');
   const [loading, setLoading] = useState(false);
   
   const { user, isReady } = useAuth();
@@ -20,6 +21,25 @@ export const LoginPage = () => {
     const from = location.state?.from?.pathname || '/';
     return <Navigate to={from} replace />;
   }
+
+  const handleResetPassword = async () => {
+    if (!email) {
+      setError('Please enter your email address to reset your password.');
+      return;
+    }
+    setError('');
+    setMessage('');
+    setLoading(true);
+    
+    try {
+      await sendPasswordResetEmail(auth, email);
+      setMessage('Password reset email sent! Check your inbox.');
+    } catch (err: any) {
+      setError(err.message || 'Failed to send reset email.');
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -44,8 +64,8 @@ export const LoginPage = () => {
       <div className="w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 p-8">
         
         <div className="flex flex-col items-center justify-center mb-8">
-          <div className="w-12 h-12 bg-brand-600 rounded-xl flex items-center justify-center mb-4 shadow-lg shadow-brand-500/30">
-            <FileText className="text-white w-6 h-6" />
+          <div className="w-12 h-12 bg-gradient-to-br from-amber-400 to-orange-500 rounded-xl flex items-center justify-center mb-4 shadow-lg shadow-amber-500/30">
+            <LuminaLogo className="text-white w-6 h-6" />
           </div>
           <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
             Welcome to Lumina
@@ -59,6 +79,11 @@ export const LoginPage = () => {
           {error && (
             <div className="p-4 rounded-lg bg-red-50 text-red-600 dark:bg-red-500/10 dark:text-red-400 text-sm border border-red-100 dark:border-red-500/20">
               {error}
+            </div>
+          )}
+          {message && (
+            <div className="p-4 rounded-lg bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-400 text-sm border border-emerald-100 dark:border-emerald-500/20">
+              {message}
             </div>
           )}
           
@@ -84,6 +109,14 @@ export const LoginPage = () => {
               className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500/50 focus:border-brand-500 text-slate-900 dark:text-slate-100 transition-colors"
               placeholder="••••••••"
             />
+            <button
+              type="button"
+              onClick={handleResetPassword}
+              disabled={loading || !isReady}
+              className="text-sm text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300 self-end transition-colors"
+            >
+              Forgot Password?
+            </button>
           </div>
           
           <button 

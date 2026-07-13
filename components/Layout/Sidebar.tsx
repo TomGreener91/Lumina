@@ -262,17 +262,6 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose, items, title,
           </nav>
         </div>
 
-        <div className="flex-none p-4 border-t border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50">
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-800 flex items-center justify-center text-xs font-bold text-slate-600 dark:text-slate-400">
-              JD
-            </div>
-            <div className="flex-1 min-w-0">
-              <p className="text-sm font-medium text-slate-900 dark:text-slate-200 truncate">John Developer</p>
-              <p className="text-xs text-slate-500 dark:text-slate-600 truncate">Senior Engineer</p>
-            </div>
-          </div>
-        </div>
       </aside>
     </>
   );

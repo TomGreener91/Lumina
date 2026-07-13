@@ -1,7 +1,7 @@
 ---
 title: Media & Visuals
-id: markdown-showcase-media
-category: Markdown Showcase
+id: markdown-guidance-media
+category: Markdown Guidance
 summary: 'Standards for images, videos, and figures.'
 icon: Image
 tags:

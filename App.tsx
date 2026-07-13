@@ -10,6 +10,7 @@ import { DocEditor } from './components/Doc/DocEditor';
 import { TagSearchPage } from './components/Search/TagSearchPage';
 import { LoginPage } from './components/Auth/LoginPage';
 import { ProtectedRoute } from './components/Auth/ProtectedRoute';
+import { ProfilePage } from './components/Auth/ProfilePage';
 
 const App = () => {
   return (
@@ -26,6 +27,7 @@ const App = () => {
               <Route path="docs/:docId" element={<DocRenderer />} />
               <Route path="tags" element={<TagSearchPage />} />
               <Route path="tags/:tag" element={<TagSearchPage />} />
+              <Route path="profile" element={<ProfilePage />} />
             </Route>
             
             {/* Editor Layout (Full Screen) */}

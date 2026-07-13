@@ -1,7 +1,7 @@
 ---
-title: Showcase Overview
-id: markdown-showcase-overview
-category: Markdown Showcase
+title: Guidance Overview
+id: markdown-guidance-overview
+category: Markdown Guidance
 summary: A guide to writing effective documentation.
 icon: FileCode
 color: blue
@@ -56,6 +56,13 @@ Standard Markdown links allow you to point to specific resources or external sit
 You can create [links within text](https://google.com) easily.
 - **Internal Manual**: [View Installation Guide](/docs/installation)
 - **External Resource**: [GitHub Repository](https://github.com) (Opens in a new tab)
+
+### Doc ID Linking
+Instead of using full paths for internal documents, you can use their specific Document ID directly in the link. This ensures that links remain valid even if the underlying file is moved to a new folder. 
+- **Doc ID only**: `[Interactive Features](markdown-guidance-interactive)`
+- **Doc ID with Extension**: `[Props Table](markdown-guidance-technical.md)` 
+
+Lumina automatically resolves these to the correct internal route and enables instant navigation without page reloads.
 
 
 ## 4. Blockquotes
