@@ -7,6 +7,7 @@ icon: HelpCircle
 order: 1
 color: blue
 tags: ["guide", "help", "navigation"]
+lastUpdated: '2026-07-13'
 ---
 
 ## Navigation & Discovery
@@ -14,6 +15,8 @@ Lumina is designed for speed and interconnectivity. Here is how you can find wha
 
 ### Global Search
 Press `Cmd + K` (Mac) or `Ctrl + K` (Windows) at any time to open the global search modal. You can search for page titles, specific sections, or tags.
+
+update to my page
 
 ### Intelligent Sidebar
 The sidebar on the left reflects the project hierarchy.
