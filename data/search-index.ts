@@ -82,77 +82,77 @@ export const searchIndex = [
   {
     "id": "creative-documents",
     "title": "Key Documents",
-    "content": "## Key Guidance\n- **Brand Voice**: Review our [Brand Voice Guidelines](/docs/brand-voice).\n- **Campaigns**: See the [Campaign Strategy](/docs/campaign-strategy)."
+    "content": "## Key Guidance\r\n- **Brand Voice**: Review our [Brand Voice Guidelines](/docs/brand-voice).\r\n- **Campaigns**: See the [Campaign Strategy](/docs/campaign-strategy)."
   },
   {
     "id": "creative-intro",
     "title": "Intro to Creative",
-    "content": "## Team Overview\nThe Creative team envisions the broader narratives, writing copy, shaping campaigns, and defining the voice of the product."
+    "content": "## Team Overview\r\nThe Creative team envisions the broader narratives, writing copy, shaping campaigns, and defining the voice of the product."
   },
   {
     "id": "creative-team",
     "title": "Meet the Team",
-    "content": "## Members\n- **Jordan Lee** — Creative Lead\n- **Sam Taylor** — Copywriter\n- **Casey Smith** — Brand Strategist"
+    "content": "## Members\r\n- **Jordan Lee** — Creative Lead\r\n- **Sam Taylor** — Copywriter\r\n- **Casey Smith** — Brand Strategist"
   },
   {
     "id": "dev-documents",
     "title": "Key Documents",
-    "content": "## Key Guidance\n- **Web Standards**: Review our [Vue.js Standards](/docs/vue-js) and [React Standards](/docs/react-standards).\n- **Unity Engineering**: See the [C# Coding Standards](/docs/unity-coding-standards).\n- **API Implementation**: Follow the [API Guidelines](/docs/api-guidelines)."
+    "content": "## Key Guidance\r\n- **Web Standards**: Review our [Vue.js Standards](/docs/vue-js) and [React Standards](/docs/react-standards).\r\n- **Unity Engineering**: See the [C# Coding Standards](/docs/unity-coding-standards).\r\n- **API Implementation**: Follow the [API Guidelines](/docs/api-guidelines)."
   },
   {
     "id": "dev-intro",
     "title": "Intro to Development",
-    "content": "## Team Overview\nThe Development team builds the core infrastructure and interactive experiences. We value clean code, unidirectional data flow, and high-performance rendering."
+    "content": "## Team Overview\r\nThe Development team builds the core infrastructure and interactive experiences. We value clean code, unidirectional data flow, and high-performance rendering."
   },
   {
     "id": "dev-team",
     "title": "Meet the Team",
-    "content": "## Members\n- **John Developer** — Senior Engineer\n- **Li Wei** — Fullstack Developer\n- **Raj Patel** — Unity Developer"
+    "content": "## Members\r\n- **John Developer** — Senior Engineer\r\n- **Li Wei** — Fullstack Developer\r\n- **Raj Patel** — Unity Developer"
   },
   {
     "id": "motion-documents",
     "title": "Key Documents",
-    "content": "## Key Guidance\n- **Software**: We primarily use [Adobe Creative Cloud](/docs/software-adobe) (After Effects) and [Unity](/docs/software-unity).\n- **Unity Animation**: Refer to our [Advanced Patterns](/docs/unity-advanced-patterns) for optimization techniques."
+    "content": "## Key Guidance\r\n- **Software**: We primarily use [Adobe Creative Cloud](/docs/software-adobe) (After Effects) and [Unity](/docs/software-unity).\r\n- **Unity Animation**: Refer to our [Advanced Patterns](/docs/unity-advanced-patterns) for optimization techniques."
   },
   {
     "id": "motion-intro",
     "title": "Intro to Motion",
-    "content": "## Team Overview\nThe Motion team brings static designs to life. We focus on cinematic storytelling, interface micro-interactions, and high-fidelity 3D animations."
+    "content": "## Team Overview\r\nThe Motion team brings static designs to life. We focus on cinematic storytelling, interface micro-interactions, and high-fidelity 3D animations."
   },
   {
     "id": "motion-team",
     "title": "Meet the Team",
-    "content": "## Members\n- **James Vance** — Motion Lead\n- **Elena Rodriguez** — 3D Generalist\n- **Toby Miller** — Animator"
+    "content": "## Members\r\n- **James Vance** — Motion Lead\r\n- **Elena Rodriguez** — 3D Generalist\r\n- **Toby Miller** — Animator"
   },
   {
     "id": "ux-documents",
     "title": "Key Documents",
-    "content": "## Key Guidance\n- **Process**: Our workflow is documented in the [Project Lifecycle](/docs/glossary-lifecycle).\n- **Prototyping**: We primarily use [Figma](/docs/software-figma) for wireframing and interactive mocks."
+    "content": "## Key Guidance\r\n- **Process**: Our workflow is documented in the [Project Lifecycle](/docs/glossary-lifecycle).\r\n- **Prototyping**: We primarily use [Figma](/docs/software-figma) for wireframing and interactive mocks."
   },
   {
     "id": "ux-intro",
     "title": "Intro to UX",
-    "content": "## Team Overview\nThe UX team ensures that our products are usable, accessible, and delightful. We conduct research, build prototypes, and define the user journey from discovery to completion."
+    "content": "## Team Overview\r\nThe UX team ensures that our products are usable, accessible, and delightful. We conduct research, build prototypes, and define the user journey from discovery to completion."
   },
   {
     "id": "ux-team",
     "title": "Meet the Team",
-    "content": "## Members\n- **Sasha Ivanov** — UX Lead\n- **Chloe Baker** — UX Researcher\n- **Daniel Kim** — Interaction Designer"
+    "content": "## Members\r\n- **Sasha Ivanov** — UX Lead\r\n- **Chloe Baker** — UX Researcher\r\n- **Daniel Kim** — Interaction Designer"
   },
   {
     "id": "vis-documents",
     "title": "Key Documents",
-    "content": "## Key Guidance\n- **Design System**: Explore our [Principles](/docs/principles) and [UI Components](/docs/components).\n- **Asset Standards**: Follow the [Naming Conventions](/docs/unity-project-standards) for production files."
+    "content": "## Key Guidance\r\n- **Design System**: Explore our [Principles](/docs/principles) and [UI Components](/docs/components).\r\n- **Asset Standards**: Follow the [Naming Conventions](/docs/unity-project-standards) for production files."
   },
   {
     "id": "vis-intro",
     "title": "Intro to Visualisation",
-    "content": "## Team Overview\nThe Visualisation team at Lumina is responsible for the aesthetic identity and brand consistency across all digital and physical touchpoints. We transform complex concepts into intuitive visual narratives."
+    "content": "## Team Overview\r\nThe Visualisation team at Lumina is responsible for the aesthetic identity and brand consistency across all digital and physical touchpoints. We transform complex concepts into intuitive visual narratives."
   },
   {
     "id": "vis-team",
     "title": "Meet the Team",
-    "content": "## Members\n- **Alex Rivers** — Creative Director\n- **Sarah Chen** — Lead UI Designer\n- **Morgan Smith** — Senior Visual Designer"
+    "content": "## Members\r\n- **Alex Rivers** — Creative Director\r\n- **Sarah Chen** — Lead UI Designer\r\n- **Morgan Smith** — Senior Visual Designer"
   },
   {
     "id": "glossary-data-viz",
