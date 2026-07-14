@@ -1,5 +1,8 @@
 {
   "projects": {
-    "default": "lumina-development-7830d"
-  }
+    "default": "lumina-development-7830d",
+    "lumina-production": "lumina-dev-a31e8"
+  },
+  "targets": {},
+  "etags": {}
 }

@@ -3,13 +3,13 @@ import { getAuth } from "firebase/auth";
 import { getFunctions, connectFunctionsEmulator } from "firebase/functions";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyCzkVSnClqgejC6YSJ34-fNeyexd-MU-Fs",
-  authDomain: "lumina-development-7830d.firebaseapp.com",
-  projectId: "lumina-development-7830d",
-  storageBucket: "lumina-development-7830d.firebasestorage.app",
-  messagingSenderId: "849502595105",
-  appId: "1:849502595105:web:5c8c76e001a61284095b60",
-  measurementId: "G-14J5WY9X5G"
+  apiKey: "AIzaSyDU7cvmtOIH0Qyy4h3CGviv_h0cRrIvnYI",
+  authDomain: "lumina-dev-a31e8.firebaseapp.com",
+  projectId: "lumina-dev-a31e8",
+  storageBucket: "lumina-dev-a31e8.firebasestorage.app",
+  messagingSenderId: "807709823726",
+  appId: "1:807709823726:web:9abc2d8989b7f263b5d9ff",
+  measurementId: "G-6CT686H5DH"
 };
 
 const app = initializeApp(firebaseConfig);
