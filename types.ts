@@ -24,6 +24,7 @@ export interface DocMetadata {
   icon?: string; // Icon name for the section/page
   color?: string; // Color theme for the section
   order?: number;
+  section?: string; // Logical navigation section (e.g. standards/unity)
 }
 
 // 2. THE CONTENT (Fetched on demand)

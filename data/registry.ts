@@ -84,59 +84,6 @@ export const docRegistry: DocMetadata[] = [
     ]
   },
   {
-    "id": "markdown-guidance-interactive",
-    "title": "Interactive Features",
-    "category": "Markdown Guidance",
-    "fileName": "lumina-guide/markdown-guidance/interactive.md",
-    "tags": [
-      "markdown",
-      "interactive"
-    ],
-    "lastUpdated": "2023-12-16",
-    "summary": "Callouts, Tabs, and Mermaid Diagrams.",
-    "icon": "Zap"
-  },
-  {
-    "id": "markdown-guidance-media",
-    "title": "Media & Visuals",
-    "category": "Markdown Guidance",
-    "fileName": "lumina-guide/markdown-guidance/media.md",
-    "summary": "Standards for images, videos, and figures.",
-    "icon": "Image",
-    "tags": [
-      "markdown",
-      "media"
-    ],
-    "lastUpdated": "2023-12-18"
-  },
-  {
-    "id": "markdown-guidance-overview",
-    "title": "Guidance Overview",
-    "category": "Markdown Guidance",
-    "fileName": "lumina-guide/markdown-guidance/overview.md",
-    "summary": "A guide to writing effective documentation.",
-    "icon": "FileCode",
-    "color": "blue",
-    "tags": [
-      "markdown",
-      "guide"
-    ],
-    "lastUpdated": "2023-12-15"
-  },
-  {
-    "id": "markdown-guidance-technical",
-    "title": "Technical Reference",
-    "category": "Markdown Guidance",
-    "fileName": "lumina-guide/markdown-guidance/technical.md",
-    "summary": "Building Props Tables and specialized Code Blocks.",
-    "icon": "Code",
-    "tags": [
-      "markdown",
-      "technical"
-    ],
-    "lastUpdated": "2023-12-17"
-  },
-  {
     "id": "comprehensive-guide",
     "title": "The Comprehensive Guide to Lumina",
     "category": "Lumina Guide",
@@ -216,6 +163,59 @@ export const docRegistry: DocMetadata[] = [
       "onboarding",
       "philosophy"
     ]
+  },
+  {
+    "id": "markdown-guidance-interactive",
+    "title": "Interactive Features",
+    "category": "Markdown Guidance",
+    "fileName": "lumina-guide/markdown-guidance/interactive.md",
+    "tags": [
+      "markdown",
+      "interactive"
+    ],
+    "lastUpdated": "2023-12-16",
+    "summary": "Callouts, Tabs, and Mermaid Diagrams.",
+    "icon": "Zap"
+  },
+  {
+    "id": "markdown-guidance-media",
+    "title": "Media & Visuals",
+    "category": "Markdown Guidance",
+    "fileName": "lumina-guide/markdown-guidance/media.md",
+    "summary": "Standards for images, videos, and figures.",
+    "icon": "Image",
+    "tags": [
+      "markdown",
+      "media"
+    ],
+    "lastUpdated": "2023-12-18"
+  },
+  {
+    "id": "markdown-guidance-overview",
+    "title": "Guidance Overview",
+    "category": "Markdown Guidance",
+    "fileName": "lumina-guide/markdown-guidance/overview.md",
+    "summary": "A guide to writing effective documentation.",
+    "icon": "FileCode",
+    "color": "blue",
+    "tags": [
+      "markdown",
+      "guide"
+    ],
+    "lastUpdated": "2023-12-15"
+  },
+  {
+    "id": "markdown-guidance-technical",
+    "title": "Technical Reference",
+    "category": "Markdown Guidance",
+    "fileName": "lumina-guide/markdown-guidance/technical.md",
+    "summary": "Building Props Tables and specialized Code Blocks.",
+    "icon": "Code",
+    "tags": [
+      "markdown",
+      "technical"
+    ],
+    "lastUpdated": "2023-12-17"
   },
   {
     "id": "creative-documents",
@@ -637,6 +637,33 @@ export const docRegistry: DocMetadata[] = [
     "color": "blue"
   },
   {
+    "id": "api-guidelines",
+    "title": "API Guidelines",
+    "category": "Standards",
+    "fileName": "standards/api-guidelines.md",
+    "summary": "RESTful practices, error codes, and JSON standards.",
+    "pinned": true,
+    "lastUpdated": "2023-11-20",
+    "icon": "Cloud",
+    "tags": [
+      "backend",
+      "api"
+    ]
+  },
+  {
+    "id": "backend-standards",
+    "title": "Backend Standards",
+    "category": "Standards",
+    "fileName": "standards/backend-standards.md",
+    "summary": "C# & .NET 8 service requirements.",
+    "lastUpdated": "2023-10-30",
+    "icon": "Code",
+    "tags": [
+      "backend",
+      "csharp"
+    ]
+  },
+  {
     "id": "buttons",
     "title": "Buttons",
     "category": "Components",
@@ -700,33 +727,6 @@ export const docRegistry: DocMetadata[] = [
     "tags": [
       "frontend",
       "vue"
-    ]
-  },
-  {
-    "id": "api-guidelines",
-    "title": "API Guidelines",
-    "category": "Standards",
-    "fileName": "standards/api-guidelines.md",
-    "summary": "RESTful practices, error codes, and JSON standards.",
-    "pinned": true,
-    "lastUpdated": "2023-11-20",
-    "icon": "Cloud",
-    "tags": [
-      "backend",
-      "api"
-    ]
-  },
-  {
-    "id": "backend-standards",
-    "title": "Backend Standards",
-    "category": "Standards",
-    "fileName": "standards/backend-standards.md",
-    "summary": "C# & .NET 8 service requirements.",
-    "lastUpdated": "2023-10-30",
-    "icon": "Code",
-    "tags": [
-      "backend",
-      "csharp"
     ]
   },
   {
