@@ -12,27 +12,23 @@ const GLOSSARY_DIR = path.join(__dirname, '../public/docs/reference/glossary');
 const OUTPUT_FILE = path.join(__dirname, '../data/docs.ts');
 const SEARCH_INDEX_FILE = path.join(__dirname, '../data/search-index.ts');
 
-function extractGlossaryTerms() {
-    if (!fs.existsSync(GLOSSARY_DIR)) return [];
-    
+function extractGlossaryTerms(rawDocs = []) {
     const terms = [];
-    const files = fs.readdirSync(GLOSSARY_DIR).filter(f => f.endsWith('.md') && f !== 'folder.md');
     
-    for (const file of files) {
-        const fullPath = path.join(GLOSSARY_DIR, file);
-        const fileContent = fs.readFileSync(fullPath, 'utf-8');
-        const { data, content } = matter(fileContent);
-        const pathId = data.id || file.replace('.md', '');
-        
-        // Match `## Term Name` or `### Term Name` followed by its description
+    // Find all docs in the reference/glossary section
+    const glossaryDocs = rawDocs.filter(d => 
+        d.section === 'reference/glossary' || 
+        (d.category === 'Reference' && d.id && d.id.startsWith('glossary-'))
+    );
+
+    for (const doc of glossaryDocs) {
+        const pathId = doc.id;
         const regex = /^#{2,3}\s+(.+)\r?\n([\s\S]*?)(?=\r?\n^#|$)/gm;
         let match;
-        while ((match = regex.exec(content)) !== null) {
+        while ((match = regex.exec(doc.content || '')) !== null) {
             const termName = match[1].trim();
             const description = match[2].trim();
             
-            // Skip overview or category headers if they don't have descriptions, 
-            // but the regex enforces some non-empty description. We just want to make sure it's valid.
             if (termName && description && description.length > 10) {
                 terms.push({
                     term: termName,
@@ -126,6 +122,7 @@ function ingestDocs(dir, parentPath = '') {
                 path: id,
                 filePath: relativePath.replace(/\\/g, '/'),
                 section: targetSection,
+                content: content,
                 icon: data.icon,
                 color: data.color,
                 order: data.order
@@ -249,7 +246,7 @@ const { docs, reg, searchIndex } = ingestDocs(DOCS_DIR);
 const nav = buildNavTree(docs);
 
 console.log('Extracting glossary terms...');
-const glossaryTerms = extractGlossaryTerms();
+const glossaryTerms = extractGlossaryTerms(docs);
 
 const NAV_FILE = path.join(__dirname, '../data/navigation.ts');
 const REGISTRY_FILE = path.join(__dirname, '../data/registry.ts');

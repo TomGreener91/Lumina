@@ -12,37 +12,37 @@ export const navigationTree: NavItem[] = [
       {
         "title": "Analytics Integration",
         "path": "analytics",
-        "filePath": "core-concepts/analytics.md",
+        "filePath": "analytics.md",
         "icon": "Activity"
       },
       {
         "title": "Architecture",
         "path": "architecture",
-        "filePath": "core-concepts/architecture.md",
+        "filePath": "architecture.md",
         "icon": "Server"
       },
       {
         "title": "Cloud Infrastructure",
         "path": "cloud",
-        "filePath": "core-concepts/cloud.md",
+        "filePath": "cloud.md",
         "icon": "Cloud"
       },
       {
         "title": "Data Flow",
         "path": "data-flow",
-        "filePath": "core-concepts/data-flow.md",
+        "filePath": "data-flow.md",
         "icon": "Activity"
       },
       {
         "title": "Database Schema",
         "path": "database",
-        "filePath": "core-concepts/database.md",
+        "filePath": "database.md",
         "icon": "Database"
       },
       {
         "title": "Deployment Strategies",
         "path": "deployment",
-        "filePath": "core-concepts/deployment.md",
+        "filePath": "deployment.md",
         "icon": "Box"
       }
     ]
@@ -64,26 +64,26 @@ export const navigationTree: NavItem[] = [
           {
             "title": "Guidance Overview",
             "path": "markdown-guidance-overview",
-            "filePath": "lumina-guide/markdown-guidance/overview.md",
+            "filePath": "markdown-guidance-overview.md",
             "icon": "FileCode",
             "color": "blue"
           },
           {
             "title": "Interactive Features",
             "path": "markdown-guidance-interactive",
-            "filePath": "lumina-guide/markdown-guidance/interactive.md",
+            "filePath": "markdown-guidance-interactive.md",
             "icon": "Zap"
           },
           {
             "title": "Media & Visuals",
             "path": "markdown-guidance-media",
-            "filePath": "lumina-guide/markdown-guidance/media.md",
+            "filePath": "markdown-guidance-media.md",
             "icon": "Image"
           },
           {
             "title": "Technical Reference",
             "path": "markdown-guidance-technical",
-            "filePath": "lumina-guide/markdown-guidance/technical.md",
+            "filePath": "markdown-guidance-technical.md",
             "icon": "Code"
           }
         ]
@@ -91,7 +91,7 @@ export const navigationTree: NavItem[] = [
       {
         "title": "How to Use",
         "path": "how-to-use",
-        "filePath": "lumina-guide/how-to-use.md",
+        "filePath": "how-to-use.md",
         "icon": "HelpCircle",
         "color": "blue",
         "order": 1
@@ -99,30 +99,30 @@ export const navigationTree: NavItem[] = [
       {
         "title": "Contributing",
         "path": "contributing",
-        "filePath": "lumina-guide/contributing.md",
+        "filePath": "contributing.md",
         "icon": "GitPullRequest",
         "color": "cyan"
       },
       {
         "title": "Hierarchy Feature Demo",
         "path": "demo-hierarchy",
-        "filePath": "lumina-guide/demo-hierarchy.md",
+        "filePath": "demo-hierarchy.md",
         "icon": "List"
       },
       {
         "title": "Installation",
         "path": "installation",
-        "filePath": "lumina-guide/installation.md"
+        "filePath": "installation.md"
       },
       {
         "title": "Introduction",
         "path": "introduction",
-        "filePath": "lumina-guide/introduction.md"
+        "filePath": "introduction.md"
       },
       {
         "title": "The Comprehensive Guide to Lumina",
         "path": "comprehensive-guide",
-        "filePath": "lumina-guide/comprehensive-guide.md"
+        "filePath": "comprehensive-guide.md"
       }
     ]
   },
@@ -143,21 +143,21 @@ export const navigationTree: NavItem[] = [
           {
             "title": "Intro to Creative",
             "path": "creative-intro",
-            "filePath": "onboarding/creative/intro.md",
+            "filePath": "creative-intro.md",
             "icon": "Sparkles",
             "color": "rose"
           },
           {
             "title": "Key Documents",
             "path": "creative-documents",
-            "filePath": "onboarding/creative/documents.md",
+            "filePath": "creative-documents.md",
             "icon": "FileText",
             "color": "rose"
           },
           {
             "title": "Meet the Team",
             "path": "creative-team",
-            "filePath": "onboarding/creative/team.md",
+            "filePath": "creative-team.md",
             "icon": "Users",
             "color": "rose"
           }
@@ -173,21 +173,21 @@ export const navigationTree: NavItem[] = [
           {
             "title": "Intro to Development",
             "path": "dev-intro",
-            "filePath": "onboarding/dev/intro.md",
+            "filePath": "dev-intro.md",
             "icon": "Code",
             "color": "emerald"
           },
           {
             "title": "Key Documents",
             "path": "dev-documents",
-            "filePath": "onboarding/dev/documents.md",
+            "filePath": "dev-documents.md",
             "icon": "FileText",
             "color": "emerald"
           },
           {
             "title": "Meet the Team",
             "path": "dev-team",
-            "filePath": "onboarding/dev/team.md",
+            "filePath": "dev-team.md",
             "icon": "Users",
             "color": "emerald"
           }
@@ -203,21 +203,21 @@ export const navigationTree: NavItem[] = [
           {
             "title": "Intro to Motion",
             "path": "motion-intro",
-            "filePath": "onboarding/motion/intro.md",
+            "filePath": "motion-intro.md",
             "icon": "Zap",
             "color": "purple"
           },
           {
             "title": "Key Documents",
             "path": "motion-documents",
-            "filePath": "onboarding/motion/documents.md",
+            "filePath": "motion-documents.md",
             "icon": "FileText",
             "color": "purple"
           },
           {
             "title": "Meet the Team",
             "path": "motion-team",
-            "filePath": "onboarding/motion/team.md",
+            "filePath": "motion-team.md",
             "icon": "Users",
             "color": "purple"
           }
@@ -233,21 +233,21 @@ export const navigationTree: NavItem[] = [
           {
             "title": "Intro to UX",
             "path": "ux-intro",
-            "filePath": "onboarding/ux/intro.md",
+            "filePath": "ux-intro.md",
             "icon": "Users",
             "color": "cyan"
           },
           {
             "title": "Key Documents",
             "path": "ux-documents",
-            "filePath": "onboarding/ux/documents.md",
+            "filePath": "ux-documents.md",
             "icon": "FileText",
             "color": "cyan"
           },
           {
             "title": "Meet the Team",
             "path": "ux-team",
-            "filePath": "onboarding/ux/team.md",
+            "filePath": "ux-team.md",
             "icon": "Users",
             "color": "cyan"
           }
@@ -263,21 +263,21 @@ export const navigationTree: NavItem[] = [
           {
             "title": "Intro to Visualisation",
             "path": "vis-intro",
-            "filePath": "onboarding/visualisation/intro.md",
+            "filePath": "vis-intro.md",
             "icon": "Layout",
             "color": "blue"
           },
           {
             "title": "Key Documents",
             "path": "vis-documents",
-            "filePath": "onboarding/visualisation/documents.md",
+            "filePath": "vis-documents.md",
             "icon": "FileText",
             "color": "blue"
           },
           {
             "title": "Meet the Team",
             "path": "vis-team",
-            "filePath": "onboarding/visualisation/team.md",
+            "filePath": "vis-team.md",
             "icon": "Users",
             "color": "blue"
           }
@@ -302,28 +302,28 @@ export const navigationTree: NavItem[] = [
           {
             "title": "Data & Visualization",
             "path": "glossary-data-viz",
-            "filePath": "reference/glossary/data-viz.md",
+            "filePath": "glossary-data-viz.md",
             "icon": "Database",
             "color": "purple"
           },
           {
             "title": "General Terminology",
             "path": "glossary-terminology",
-            "filePath": "reference/glossary/terminology.md",
+            "filePath": "glossary-terminology.md",
             "icon": "Info",
             "color": "slate"
           },
           {
             "title": "Platforms & Components",
             "path": "glossary-platforms",
-            "filePath": "reference/glossary/platforms.md",
+            "filePath": "glossary-platforms.md",
             "icon": "Layout",
             "color": "blue"
           },
           {
             "title": "Project Lifecycle",
             "path": "glossary-lifecycle",
-            "filePath": "reference/glossary/lifecycle.md",
+            "filePath": "glossary-lifecycle.md",
             "icon": "Activity",
             "color": "emerald"
           }
@@ -348,14 +348,14 @@ export const navigationTree: NavItem[] = [
           {
             "title": "3DS Max",
             "path": "software-3dsmax",
-            "filePath": "software/3d/3dsmax.md",
+            "filePath": "software-3dsmax.md",
             "icon": "Box",
             "color": "blue"
           },
           {
             "title": "Blender",
             "path": "software-blender",
-            "filePath": "software/3d/blender.md",
+            "filePath": "software-blender.md",
             "icon": "Zap",
             "color": "amber"
           }
@@ -371,14 +371,14 @@ export const navigationTree: NavItem[] = [
           {
             "title": "Adobe Creative Cloud",
             "path": "software-adobe",
-            "filePath": "software/creative/adobe.md",
+            "filePath": "software-adobe.md",
             "icon": "Image",
             "color": "rose"
           },
           {
             "title": "Figma",
             "path": "software-figma",
-            "filePath": "software/creative/figma.md",
+            "filePath": "software-figma.md",
             "icon": "Grid",
             "color": "purple"
           }
@@ -401,28 +401,28 @@ export const navigationTree: NavItem[] = [
               {
                 "title": "Advanced Patterns",
                 "path": "unity-advanced-patterns",
-                "filePath": "software/engines/unity/advanced-patterns.md",
+                "filePath": "unity-advanced-patterns.md",
                 "icon": "Zap",
                 "color": "teal"
               },
               {
                 "title": "Asset Standards",
                 "path": "unity-project-standards",
-                "filePath": "software/engines/unity/project-standards.md",
+                "filePath": "unity-project-standards.md",
                 "icon": "LayoutGrid",
                 "color": "teal"
               },
               {
                 "title": "C# Coding Standards",
                 "path": "unity-coding-standards",
-                "filePath": "software/engines/unity/coding-standards.md",
+                "filePath": "unity-coding-standards.md",
                 "icon": "Code",
                 "color": "teal"
               },
               {
                 "title": "Project Organization",
                 "path": "unity-folder-structure",
-                "filePath": "software/engines/unity/folder-structure.md",
+                "filePath": "unity-folder-structure.md",
                 "icon": "Folder",
                 "color": "teal"
               }
@@ -431,7 +431,7 @@ export const navigationTree: NavItem[] = [
           {
             "title": "Unreal Engine",
             "path": "software-unreal",
-            "filePath": "software/engines/unreal.md",
+            "filePath": "software-unreal.md",
             "icon": "Rocket",
             "color": "slate"
           }
@@ -447,14 +447,14 @@ export const navigationTree: NavItem[] = [
           {
             "title": "Deadline",
             "path": "software-deadline",
-            "filePath": "software/pipeline/deadline.md",
+            "filePath": "software-deadline.md",
             "icon": "Timer",
             "color": "emerald"
           },
           {
             "title": "VS Code",
             "path": "software-vscode",
-            "filePath": "software/pipeline/vscode.md",
+            "filePath": "software-vscode.md",
             "icon": "FileCode",
             "color": "blue"
           }
@@ -494,14 +494,14 @@ export const navigationTree: NavItem[] = [
               {
                 "title": "Buttons",
                 "path": "buttons",
-                "filePath": "standards/design-system/components/buttons.md",
+                "filePath": "buttons.md",
                 "icon": "Zap",
                 "color": "amber"
               },
               {
                 "title": "Inputs & Forms",
                 "path": "inputs",
-                "filePath": "standards/design-system/components/inputs.md",
+                "filePath": "inputs.md",
                 "icon": "Terminal",
                 "color": "blue"
               }
@@ -510,7 +510,7 @@ export const navigationTree: NavItem[] = [
           {
             "title": "Design Principles",
             "path": "principles",
-            "filePath": "standards/design-system/principles.md",
+            "filePath": "principles.md",
             "icon": "BookOpen",
             "color": "rose"
           }
@@ -526,43 +526,43 @@ export const navigationTree: NavItem[] = [
           {
             "title": "React Standards",
             "path": "react-standards",
-            "filePath": "standards/frontend/react-standards.md"
+            "filePath": "react-standards.md"
           },
           {
             "title": "Vue.js Standards",
             "path": "vue-js",
-            "filePath": "standards/frontend/vue-js.md"
+            "filePath": "vue-js.md"
           }
         ]
       },
       {
         "title": "API Guidelines",
         "path": "api-guidelines",
-        "filePath": "standards/api-guidelines.md",
+        "filePath": "api-guidelines.md",
         "icon": "Cloud"
       },
       {
         "title": "Backend Standards",
         "path": "backend-standards",
-        "filePath": "standards/backend-standards.md",
+        "filePath": "backend-standards.md",
         "icon": "Code"
       },
       {
         "title": "Mobile Development",
         "path": "mobile",
-        "filePath": "standards/mobile.md",
+        "filePath": "mobile.md",
         "icon": "Smartphone"
       },
       {
         "title": "Security Protocols",
         "path": "security",
-        "filePath": "standards/security.md",
+        "filePath": "security.md",
         "icon": "Lock"
       },
       {
         "title": "Testing Frameworks",
         "path": "testing",
-        "filePath": "standards/testing.md",
+        "filePath": "testing.md",
         "icon": "Zap"
       }
     ]

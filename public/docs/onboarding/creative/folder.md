@@ -1,4 +1,0 @@
----
-title: Creative
-icon: Sparkles
----
