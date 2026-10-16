@@ -17,19 +17,19 @@ interface TreeNodeProps {
   onItemClick?: () => void;
 }
 
+// Recursive resolver to find the first valid path in a hierarchy
+const getResolvedPath = (node: NavItem): string | undefined => {
+  if (!node.children || node.children.length === 0) return node.path;
+  for (const child of node.children) {
+    const resolved = getResolvedPath(child);
+    if (resolved) return resolved;
+  }
+  return node.path;
+};
+
 const TreeNode: React.FC<TreeNodeProps> = ({ item, depth = 0, onItemClick }) => {
   const location = useLocation();
   const { manifest } = useDocs();
-  
-  // Recursive resolver to find the first valid path in a hierarchy
-  const getResolvedPath = (node: NavItem): string | undefined => {
-    if (!node.children || node.children.length === 0) return node.path;
-    for (const child of node.children) {
-      const resolved = getResolvedPath(child);
-      if (resolved) return resolved;
-    }
-    return node.path;
-  };
 
   const resolvedPath = getResolvedPath(item);
   
