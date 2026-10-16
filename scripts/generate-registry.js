@@ -60,90 +60,60 @@ function humanize(str) {
     return str.replace(/[-_]/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
 }
 
-function getFolderMetadata(dirName, relativePath, fullPath) {
-    const normalizedPath = relativePath.replace(/\\/g, '/');
+function getFolderMeta(relPath) {
+    const normalizedPath = relPath.replace(/\\/g, '/');
+    const baseName = normalizedPath.split('/').pop() || '';
     
     // Default fallback
     let meta = {
-        title: humanize(dirName),
+        title: humanize(baseName),
         icon: 'Folder',
         color: 'slate',
         order: 9999
     };
 
-    // 1. Check taxonomy.json
     if (taxonomy[normalizedPath]) {
         meta = { ...meta, ...taxonomy[normalizedPath] };
-    }
-
-    // 2. Check legacy folder.md for backward compatibility
-    const indexPath = path.join(fullPath, 'folder.md');
-    if (fs.existsSync(indexPath)) {
-        try {
-            const fileContent = fs.readFileSync(indexPath, 'utf-8');
-            const { data } = matter(fileContent);
-            meta = { ...meta, ...data };
-        } catch (e) {
-            console.warn(`Warning: Failed to parse ${indexPath}`);
-        }
     }
 
     return meta;
 }
 
-function scanDirectory(dir, parentPath = '') {
+function ingestDocs(dir, parentPath = '') {
     if (!fs.existsSync(dir)) {
         console.warn(`Directory not found: ${dir}`);
-        return { nav: [], reg: [], searchIndex: [] };
+        return { docs: [], reg: [], searchIndex: [] };
     }
 
     const items = fs.readdirSync(dir, { withFileTypes: true });
-    let navItems = [];
+    let docs = [];
     let registryItems = [];
     let searchIndexItems = [];
-
-    // Sort items: directories first, then files
-    items.sort((a, b) => {
-        if (a.isDirectory() && !b.isDirectory()) return -1;
-        if (!a.isDirectory() && b.isDirectory()) return 1;
-        return a.name.localeCompare(b.name);
-    });
 
     for (const item of items) {
         const fullPath = path.join(dir, item.name);
         const relativePath = path.join(parentPath, item.name);
-        
+
         if (item.isDirectory()) {
-            // Recursive scan
-            const { nav, reg, searchIndex } = scanDirectory(fullPath, relativePath);
-            
-            const folderMeta = getFolderMetadata(item.name, relativePath, fullPath);
-
-            registryItems.push(...reg);
-            searchIndexItems.push(...searchIndex);
-
-            navItems.push({
-                title: folderMeta.title,
-                dirPath: relativePath.replace(/\\/g, '/'),
-                icon: folderMeta.icon,
-                color: folderMeta.color,
-                order: folderMeta.order,
-                children: nav
-            });
-
+            const nested = ingestDocs(fullPath, relativePath);
+            docs.push(...nested.docs);
+            registryItems.push(...nested.reg);
+            searchIndexItems.push(...nested.searchIndex);
         } else if (item.name.endsWith('.md') && item.name !== 'folder.md') {
             const fileContent = fs.readFileSync(fullPath, 'utf-8').trim();
             const { data, content } = matter(fileContent);
-            
             const id = data.id || item.name.replace('.md', '');
-            
-            registryItems.push({
+            const normalizedParent = parentPath.replace(/\\/g, '/');
+            const targetSection = (data.section !== undefined ? data.section : normalizedParent).replace(/\\/g, '/').trim();
+
+            const regItem = {
                 id: id,
                 title: data.title || id,
                 category: data.category || (parentPath.split(path.sep).pop() || 'Doc'),
                 fileName: relativePath.replace(/\\/g, '/'),
                 ...data
-            });
+            };
+            registryItems.push(regItem);
 
             searchIndexItems.push({
                 id: id,
@@ -151,10 +121,11 @@ function scanDirectory(dir, parentPath = '') {
                 content: content.trim().substring(0, 10000)
             });
 
-            navItems.push({
+            docs.push({
                 title: data.title || id,
                 path: id,
                 filePath: relativePath.replace(/\\/g, '/'),
+                section: targetSection,
                 icon: data.icon,
                 color: data.color,
                 order: data.order
@@ -162,26 +133,120 @@ function scanDirectory(dir, parentPath = '') {
         }
     }
 
-    // Sort nav items based on 'order' field, falling back to directories first, then alphabetical
-    navItems.sort((a, b) => {
-        const orderA = a.order !== undefined ? a.order : 9999;
-        const orderB = b.order !== undefined ? b.order : 9999;
-        if (orderA !== orderB) return orderA - orderB;
-        
-        const isDirA = a.children !== undefined;
-        const isDirB = b.children !== undefined;
-        if (isDirA && !isDirB) return -1;
-        if (!isDirA && isDirB) return 1;
+    return { docs, reg: registryItems, searchIndex: searchIndexItems };
+}
 
-        return (a.title || '').localeCompare(b.title || '');
-    });
+function buildNavTree(docs) {
+    const root = [];
+    const nodeMap = new Map();
 
-    return { nav: navItems, reg: registryItems, searchIndex: searchIndexItems };
+    // 1. Initialize all folders from taxonomy.json
+    const taxKeys = Object.keys(taxonomy).sort((a, b) => a.split('/').length - b.split('/').length);
+    for (const key of taxKeys) {
+        const meta = getFolderMeta(key);
+        const node = {
+            title: meta.title,
+            dirPath: key,
+            icon: meta.icon,
+            color: meta.color,
+            order: meta.order,
+            children: []
+        };
+        nodeMap.set(key, node);
+
+        const parts = key.split('/');
+        if (parts.length === 1) {
+            root.push(node);
+        } else {
+            const parentKey = parts.slice(0, -1).join('/');
+            const parentNode = nodeMap.get(parentKey);
+            if (parentNode) {
+                parentNode.children.push(node);
+            } else {
+                root.push(node);
+            }
+        }
+    }
+
+    // 2. Slot docs into their designated sections
+    for (const doc of docs) {
+        const docItem = {
+            title: doc.title,
+            path: doc.path,
+            filePath: doc.filePath,
+            icon: doc.icon,
+            color: doc.color,
+            order: doc.order
+        };
+
+        if (!doc.section) {
+            root.push(docItem);
+            continue;
+        }
+
+        let targetFolder = nodeMap.get(doc.section);
+        if (!targetFolder) {
+            // Dynamic folder creation with fallback if not explicitly in taxonomy.json
+            const parts = doc.section.split('/');
+            let accumulated = '';
+            let currentParent = null;
+
+            for (const part of parts) {
+                accumulated = accumulated ? `${accumulated}/${part}` : part;
+                let existing = nodeMap.get(accumulated);
+                if (!existing) {
+                    const meta = getFolderMeta(accumulated);
+                    existing = {
+                        title: meta.title,
+                        dirPath: accumulated,
+                        icon: meta.icon,
+                        color: meta.color,
+                        order: meta.order,
+                        children: []
+                    };
+                    nodeMap.set(accumulated, existing);
+                    if (currentParent) {
+                        currentParent.children.push(existing);
+                    } else {
+                        root.push(existing);
+                    }
+                }
+                currentParent = existing;
+            }
+            targetFolder = currentParent;
+        }
+
+        targetFolder.children.push(docItem);
+    }
+
+    // 3. Recursive sort: by order, directories first, alphabetical fallback
+    function sortNodes(nodes) {
+        nodes.sort((a, b) => {
+            const orderA = a.order !== undefined ? a.order : 9999;
+            const orderB = b.order !== undefined ? b.order : 9999;
+            if (orderA !== orderB) return orderA - orderB;
+
+            const isDirA = a.children !== undefined;
+            const isDirB = b.children !== undefined;
+            if (isDirA && !isDirB) return -1;
+            if (!isDirA && isDirB) return 1;
+
+            return (a.title || '').localeCompare(b.title || '');
+        });
+
+        for (const n of nodes) {
+            if (n.children) sortNodes(n.children);
+        }
+    }
+
+    sortNodes(root);
+    return root;
 }
 
 // Execute
 console.log('Scanning documentation in:', DOCS_DIR);
-const { nav, reg, searchIndex } = scanDirectory(DOCS_DIR);
+const { docs, reg, searchIndex } = ingestDocs(DOCS_DIR);
+const nav = buildNavTree(docs);
 
 console.log('Extracting glossary terms...');
 const glossaryTerms = extractGlossaryTerms();

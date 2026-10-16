@@ -52,7 +52,7 @@ export const navigationTree: NavItem[] = [
     "dirPath": "lumina-guide",
     "icon": "BookOpen",
     "color": "blue",
-    "order": 1,
+    "order": 2,
     "children": [
       {
         "title": "Markdown Guidance",
@@ -131,7 +131,7 @@ export const navigationTree: NavItem[] = [
     "dirPath": "onboarding",
     "icon": "Users",
     "color": "amber",
-    "order": 2,
+    "order": 3,
     "children": [
       {
         "title": "Creative",
@@ -339,9 +339,9 @@ export const navigationTree: NavItem[] = [
     "order": 5,
     "children": [
       {
-        "title": "3d",
+        "title": "3D",
         "dirPath": "software/3d",
-        "icon": "Folder",
+        "icon": "Box",
         "color": "indigo",
         "order": 1,
         "children": [
@@ -364,7 +364,7 @@ export const navigationTree: NavItem[] = [
       {
         "title": "Creative",
         "dirPath": "software/creative",
-        "icon": "Folder",
+        "icon": "Palette",
         "color": "indigo",
         "order": 2,
         "children": [
@@ -387,7 +387,7 @@ export const navigationTree: NavItem[] = [
       {
         "title": "Engines",
         "dirPath": "software/engines",
-        "icon": "Folder",
+        "icon": "Gamepad2",
         "color": "teal",
         "order": 3,
         "children": [
@@ -440,7 +440,7 @@ export const navigationTree: NavItem[] = [
       {
         "title": "Pipeline",
         "dirPath": "software/pipeline",
-        "icon": "Folder",
+        "icon": "GitBranch",
         "color": "indigo",
         "order": 4,
         "children": [
