@@ -46,6 +46,51 @@ function extractGlossaryTerms() {
     return terms;
 }
 
+const TAXONOMY_FILE = path.join(__dirname, '../data/taxonomy.json');
+let taxonomy = {};
+if (fs.existsSync(TAXONOMY_FILE)) {
+    try {
+        taxonomy = JSON.parse(fs.readFileSync(TAXONOMY_FILE, 'utf-8'));
+    } catch (err) {
+        console.warn('Warning: Could not parse data/taxonomy.json:', err.message);
+    }
+}
+
+function humanize(str) {
+    return str.replace(/[-_]/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+}
+
+function getFolderMetadata(dirName, relativePath, fullPath) {
+    const normalizedPath = relativePath.replace(/\\/g, '/');
+    
+    // Default fallback
+    let meta = {
+        title: humanize(dirName),
+        icon: 'Folder',
+        color: 'slate',
+        order: 9999
+    };
+
+    // 1. Check taxonomy.json
+    if (taxonomy[normalizedPath]) {
+        meta = { ...meta, ...taxonomy[normalizedPath] };
+    }
+
+    // 2. Check legacy folder.md for backward compatibility
+    const indexPath = path.join(fullPath, 'folder.md');
+    if (fs.existsSync(indexPath)) {
+        try {
+            const fileContent = fs.readFileSync(indexPath, 'utf-8');
+            const { data } = matter(fileContent);
+            meta = { ...meta, ...data };
+        } catch (e) {
+            console.warn(`Warning: Failed to parse ${indexPath}`);
+        }
+    }
+
+    return meta;
+}
+
 function scanDirectory(dir, parentPath = '') {
     if (!fs.existsSync(dir)) {
         console.warn(`Directory not found: ${dir}`);
@@ -72,15 +117,7 @@ function scanDirectory(dir, parentPath = '') {
             // Recursive scan
             const { nav, reg, searchIndex } = scanDirectory(fullPath, relativePath);
             
-            // Check for folder.md to get folder metadata
-            const indexPath = path.join(fullPath, 'folder.md');
-            let folderMeta = { title: item.name, icon: 'Folder' };
-            
-            if (fs.existsSync(indexPath)) {
-                const fileContent = fs.readFileSync(indexPath, 'utf-8');
-                const { data } = matter(fileContent);
-                folderMeta = { ...folderMeta, ...data };
-            }
+            const folderMeta = getFolderMetadata(item.name, relativePath, fullPath);
 
             registryItems.push(...reg);
             searchIndexItems.push(...searchIndex);
