@@ -1,16 +1,23 @@
 import { onCall, HttpsError } from "firebase-functions/v2/https";
 import { setGlobalOptions } from "firebase-functions/v2";
-import { Octokit } from "@octokit/rest";
+import { assertCanEdit } from "./admin";
+
+export {
+  syncUserClaims,
+  completePasswordReset,
+  adminListUsers,
+  adminCreateUser,
+  adminUpdateUser,
+  adminForcePasswordReset,
+  adminDeleteUser,
+} from "./admin";
 
 // Set region to London
 setGlobalOptions({ region: "europe-west2" });
 
 export const submitpr = onCall({ cors: true }, async (request) => {
   console.log("=== Function Triggered ===");
-  // Ensure the user is authenticated
-  if (!request.auth) {
-    throw new HttpsError("unauthenticated", "You must be logged in to submit a PR.");
-  }
+  await assertCanEdit(request);
 
   try {
 
@@ -31,6 +38,7 @@ export const submitpr = onCall({ cors: true }, async (request) => {
     }
 
     console.log("Initializing Octokit...");
+    const { Octokit } = require("@octokit/rest") as typeof import("@octokit/rest");
     const octokit = new Octokit({ auth: GITHUB_PAT });
     const owner = GITHUB_OWNER;
     const repo = GITHUB_REPO;
@@ -191,6 +199,9 @@ export const submitpr = onCall({ cors: true }, async (request) => {
     };
   } catch (error: any) {
     console.error("=== ERROR in submitpr ===", error);
+    if (error instanceof HttpsError) {
+      throw error;
+    }
     throw new HttpsError("internal", error.message || "Failed to create Pull Request");
   }
 });

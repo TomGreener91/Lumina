@@ -11,6 +11,8 @@ import { TagSearchPage } from './components/Search/TagSearchPage';
 import { LoginPage } from './components/Auth/LoginPage';
 import { ProtectedRoute } from './components/Auth/ProtectedRoute';
 import { ProfilePage } from './components/Auth/ProfilePage';
+import { ForcePasswordChangePage } from './components/Auth/ForcePasswordChangePage';
+import { AdminPanelPage } from './components/Admin/AdminPanelPage';
 
 const App = () => {
   return (
@@ -20,6 +22,14 @@ const App = () => {
         <HashRouter>
           <Routes>
             <Route path="/login" element={<LoginPage />} />
+            <Route
+              path="/change-password"
+              element={
+                <ProtectedRoute allowDuringPasswordReset>
+                  <ForcePasswordChangePage />
+                </ProtectedRoute>
+              }
+            />
             
             {/* Main App Layout */}
             <Route path="/" element={<ProtectedRoute><MainLayout /></ProtectedRoute>}>
@@ -28,10 +38,25 @@ const App = () => {
               <Route path="tags" element={<TagSearchPage />} />
               <Route path="tags/:tag" element={<TagSearchPage />} />
               <Route path="profile" element={<ProfilePage />} />
+              <Route
+                path="admin"
+                element={
+                  <ProtectedRoute requiredRole="admin">
+                    <AdminPanelPage />
+                  </ProtectedRoute>
+                }
+              />
             </Route>
             
             {/* Editor Layout (Full Screen) */}
-            <Route path="/edit/:docId" element={<ProtectedRoute><DocEditor /></ProtectedRoute>} />
+            <Route
+              path="/edit/:docId"
+              element={
+                <ProtectedRoute requiredRole="editor">
+                  <DocEditor />
+                </ProtectedRoute>
+              }
+            />
             
             {/* Fallback */}
             <Route path="*" element={<Navigate to="/" replace />} />

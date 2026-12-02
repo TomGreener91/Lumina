@@ -1,0 +1,71 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// This security rules file assumes the following Cloud Firestore
+// (Standard edition) data structure:
+//
+// Collection: users
+// Document ID: {uid} (Firebase Auth UID)
+// Access Pattern:
+//   - All writes (create, update, delete) and admin user listings
+//     are performed exclusively server-side via firebase-admin in
+//     Cloud Functions (or directly in the Firebase Console).
+//   - Clients may only read/subscribe (`get`) to their own document.
+// Fields (server-managed):
+//   - email: string (required) - User email address (PII)
+//   - displayName: string (required) - User display name
+//   - role: string (required, enum: 'admin' | 'editor' | 'viewer') - RBAC role
+//   - mustChangePassword: bool (required) - Forces password change on login
+//   - disabled: bool (required) - Account disabled status
+//   - createdAt: timestamp (required, immutable) - Creation server timestamp
+//   - updatedAt: timestamp (required) - Last modification server timestamp
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the request is from an authenticated Firebase Auth user.
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if the authenticated user's UID matches the target userId.
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // User role & account status documents (contains PII: email, displayName)
+    match /users/{uid} {
+      // Authenticated users may only get/subscribe to their own role document.
+      allow get: if isOwner(uid);
+
+      // Clients cannot enumerate/list users; admins list users via Cloud Functions (Admin SDK).
+      allow list: if false;
+
+      // All writes are performed server-side by firebase-admin Cloud Functions or Firebase Console
+      // so clients can never tamper with roles, disabled status, or escalate privileges.
+      allow create, update, delete: if false;
+    }
+
+    // ===============================================================
+    // Default Catch-All Deny
+    // ===============================================================
+
+    // Explicitly deny all reads and writes for every other document and subcollection path.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

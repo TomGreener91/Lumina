@@ -74,3 +74,18 @@ export interface PullRequest {
   title: string;
   timestamp: Date;
 }
+
+export type UserRole = 'admin' | 'editor' | 'viewer';
+
+export interface AdminUserRecord {
+  uid: string;
+  email: string;
+  displayName: string;
+  photoURL?: string;
+  role: UserRole;
+  disabled: boolean;
+  mustChangePassword: boolean;
+  createdAt?: string;
+  lastSignInAt?: string;
+}
+

@@ -5,13 +5,15 @@
   "type": "module",
   "scripts": {
     "setup": "npm install && cd functions && npm install",
-    "dev": "vite",
-    "dev:firebase": "npm run build --prefix functions && firebase emulators:start --only functions",
+    "dev": "concurrently -n \"VITE,FIREBASE\" -c \"cyan,yellow\" \"npm run dev:vite\" \"npm run dev:firebase\"",
+    "dev:vite": "vite",
+    "dev:firebase": "node scripts/dev-firebase.mjs",
     "deploy:all": "npm install --prefix functions && npm run build --prefix functions && npm run build && firebase deploy",
     "prebuild": "node scripts/generate-registry.js",
     "build": "vite build",
     "lint": "tsc --noEmit",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "grant-admin": "node functions/scripts/grant-admin.cjs"
   },
   "dependencies": {
     "@octokit/rest": "^22.0.1",

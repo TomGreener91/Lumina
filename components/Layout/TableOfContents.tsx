@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { DocPage } from '../../types';
 import { Edit, AlertCircle } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../../contexts/AuthContext';
 
 interface TableOfContentsProps {
   doc: DocPage;
@@ -12,6 +13,7 @@ interface TableOfContentsProps {
 export const TableOfContents: React.FC<TableOfContentsProps> = ({ doc, scrollContainer }) => {
   const [activeId, setActiveId] = useState<string>('');
   const navigate = useNavigate();
+  const { canEdit } = useAuth();
 
   useEffect(() => {
     const container = scrollContainer.current;
@@ -94,15 +96,17 @@ export const TableOfContents: React.FC<TableOfContentsProps> = ({ doc, scrollCon
 
       {/* Persistent Bottom Action Buttons */}
       <div className="flex-none mt-6 pt-6 border-t border-slate-100 dark:border-slate-800 space-y-4">
-          <button 
-            onClick={() => navigate(`/edit/${doc.id}`)}
-            className="flex items-center gap-2.5 text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors group w-full text-left"
-          >
-              <div className="p-1.5 rounded-md bg-slate-50 dark:bg-slate-900 group-hover:bg-brand-50 dark:group-hover:bg-brand-900/20 transition-colors">
-                <Edit className="w-3.5 h-3.5 group-hover:text-brand-600 transition-colors" />
-              </div>
-              Edit this page
-          </button>
+          {canEdit && (
+            <button 
+              onClick={() => navigate(`/edit/${doc.id}`)}
+              className="flex items-center gap-2.5 text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors group w-full text-left"
+            >
+                <div className="p-1.5 rounded-md bg-slate-50 dark:bg-slate-900 group-hover:bg-brand-50 dark:group-hover:bg-brand-900/20 transition-colors">
+                  <Edit className="w-3.5 h-3.5 group-hover:text-brand-600 transition-colors" />
+                </div>
+                Edit this page
+            </button>
+          )}
           <button className="flex items-center gap-2.5 text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-red-500 transition-colors group w-full text-left">
               <div className="p-1.5 rounded-md bg-slate-50 dark:bg-slate-900 group-hover:bg-red-50 dark:group-hover:bg-red-900/20 transition-colors">
                 <AlertCircle className="w-3.5 h-3.5 group-hover:text-red-500 transition-colors" />

@@ -9,6 +9,7 @@ import { getIconComponent, getColorClass } from '../../utils/iconMap';
 import { navigationTree as baseNavigationTree } from '../../data/navigation';
 import { useDocs } from '../../contexts/DocContext';
 import { useWorkspace } from '../../contexts/WorkspaceContext';
+import { useAuth } from '../../contexts/AuthContext';
 import { patchNavigationTree } from '../../utils/treePatcher';
 
 interface TreeNodeProps {
@@ -150,6 +151,7 @@ interface SidebarProps {
 export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose, items, title, rootPath, originalRootPath }) => {
   const [isManagerOpen, setIsManagerOpen] = useState(false);
   const { stagedChanges } = useWorkspace();
+  const { canEdit } = useAuth();
   
   const navigationTree = React.useMemo(() => {
     return patchNavigationTree(baseNavigationTree, stagedChanges);
@@ -163,11 +165,13 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose, items, title,
 
   return (
     <>
-      <StructureManagerModal 
-        isOpen={isManagerOpen} 
-        onClose={() => setIsManagerOpen(false)}
-        onUpdate={handleUpdate}
-      />
+      {canEdit && (
+        <StructureManagerModal 
+          isOpen={isManagerOpen} 
+          onClose={() => setIsManagerOpen(false)}
+          onUpdate={handleUpdate}
+        />
+      )}
 
       {/* Mobile Overlay */}
       <div 
@@ -246,13 +250,15 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose, items, title,
                 ) : (
                   <p className="text-xs font-bold text-brand-600 dark:text-brand-500 uppercase tracking-wider">{title}</p>
                 )}
-                <button 
-                  onClick={() => setIsManagerOpen(true)}
-                  className="p-1 hover:bg-slate-100 dark:hover:bg-slate-800 rounded text-slate-400 dark:text-slate-600 hover:text-slate-600 transition-colors"
-                  title="Edit Structure"
-                >
-                    <Settings2 className="w-3.5 h-3.5" />
-                </button>
+                {canEdit && (
+                  <button 
+                    onClick={() => setIsManagerOpen(true)}
+                    className="p-1 hover:bg-slate-100 dark:hover:bg-slate-800 rounded text-slate-400 dark:text-slate-600 hover:text-slate-600 transition-colors"
+                    title="Edit Structure"
+                  >
+                      <Settings2 className="w-3.5 h-3.5" />
+                  </button>
+                )}
              </div>
           )}
           <nav className="space-y-0.5">

@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { updateProfile, updatePassword } from 'firebase/auth';
-import { User, Image as ImageIcon, Lock, LogOut } from 'lucide-react';
+import { User, Image as ImageIcon, Lock, LogOut, Shield } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 
 export const ProfilePage = () => {
-  const { user, logout } = useAuth();
+  const { user, role, isAdmin, logout } = useAuth();
   const navigate = useNavigate();
 
   const [photoURL, setPhotoURL] = useState(user?.photoURL || '');
@@ -64,22 +64,34 @@ export const ProfilePage = () => {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-8 py-8 sm:py-12">
-      <div className="mb-8 flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold text-slate-900 dark:text-white">Your Profile</h1>
-          <p className="text-slate-500 dark:text-slate-400 mt-2">
-            Manage your account settings and preferences.
-          </p>
+    <div className="h-full overflow-y-auto custom-scrollbar">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 py-8 sm:py-12">
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h1 className="text-3xl font-bold text-slate-900 dark:text-white">Your Profile</h1>
+            <p className="text-slate-500 dark:text-slate-400 mt-2">
+              Manage your account settings and preferences.
+            </p>
+          </div>
+          <div className="flex items-center gap-3">
+            {isAdmin && (
+              <Link
+                to="/admin"
+                className="flex items-center gap-2 px-4 py-2 bg-brand-50 text-brand-700 dark:bg-brand-500/10 dark:text-brand-400 hover:bg-brand-100 dark:hover:bg-brand-500/20 rounded-lg transition-colors font-medium border border-brand-200 dark:border-brand-500/20"
+              >
+                <Shield className="w-4 h-4" />
+                Admin Panel
+              </Link>
+            )}
+            <button
+              onClick={handleLogout}
+              className="flex items-center gap-2 px-4 py-2 text-red-600 hover:bg-red-50 dark:hover:bg-red-500/10 rounded-lg transition-colors font-medium"
+            >
+              <LogOut className="w-4 h-4" />
+              Sign Out
+            </button>
+          </div>
         </div>
-        <button
-          onClick={handleLogout}
-          className="flex items-center gap-2 px-4 py-2 text-red-600 hover:bg-red-50 dark:hover:bg-red-500/10 rounded-lg transition-colors font-medium"
-        >
-          <LogOut className="w-4 h-4" />
-          Sign Out
-        </button>
-      </div>
 
       {error && (
         <div className="mb-6 p-4 rounded-lg bg-red-50 text-red-600 dark:bg-red-500/10 dark:text-red-400 border border-red-100 dark:border-red-500/20">
@@ -105,7 +117,19 @@ export const ProfilePage = () => {
             </div>
             <div>
               <p className="font-medium text-slate-900 dark:text-white truncate">{user.email}</p>
-              <p className="text-sm text-slate-500">Lumina User</p>
+              <div className="mt-1 flex items-center gap-2">
+                <span
+                  className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold capitalize ${
+                    role === 'admin'
+                      ? 'bg-purple-100 text-purple-700 dark:bg-purple-500/15 dark:text-purple-300'
+                      : role === 'editor'
+                      ? 'bg-brand-100 text-brand-700 dark:bg-brand-500/15 dark:text-brand-300'
+                      : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
+                  }`}
+                >
+                  {role}
+                </span>
+              </div>
             </div>
           </div>
 
@@ -182,6 +206,7 @@ export const ProfilePage = () => {
             </button>
           </form>
         </div>
+      </div>
       </div>
     </div>
   );

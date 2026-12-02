@@ -4,7 +4,7 @@ import { Outlet, useLocation, NavLink, Link, useNavigate } from 'react-router-do
 import { Sidebar } from './Sidebar';
 import { SearchModal } from '../Search/SearchModal';
 import { PublishModal } from '../Workspace/PublishModal';
-import { Menu, Search, Github, Bell, Moon, Sun, ChevronRight, Save, User } from 'lucide-react';
+import { Menu, Search, Github, Bell, Moon, Sun, ChevronRight, Save, User, Shield } from 'lucide-react';
 import { useDocs } from '../../contexts/DocContext';
 import { useWorkspace } from '../../contexts/WorkspaceContext';
 import { useAuth } from '../../contexts/AuthContext';
@@ -19,7 +19,7 @@ export const MainLayout = () => {
   const [isPublishModalOpen, setIsPublishModalOpen] = useState(false);
   const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
   const { setIsSearchOpen } = useDocs();
-  const { user, logout, isReady } = useAuth();
+  const { user, role, isAdmin, canEdit, logout, isReady } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
   
@@ -27,7 +27,11 @@ export const MainLayout = () => {
     return localStorage.theme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   });
 
-  const isFullWidthPage = location.pathname === '/' || location.pathname === '/home' || location.pathname === '/profile';
+  const isFullWidthPage =
+    location.pathname === '/' ||
+    location.pathname === '/home' ||
+    location.pathname === '/profile' ||
+    location.pathname === '/admin';
 
   useEffect(() => {
     const root = window.document.documentElement;
@@ -60,7 +64,7 @@ export const MainLayout = () => {
   return (
     <div className="h-screen bg-white dark:bg-slate-950 flex flex-col overflow-hidden">
       <SearchModal />
-      <PublishModal isOpen={isPublishModalOpen} onClose={() => setIsPublishModalOpen(false)} />
+      {canEdit && <PublishModal isOpen={isPublishModalOpen} onClose={() => setIsPublishModalOpen(false)} />}
 
       <header className="flex-none z-40 w-full bg-white/80 dark:bg-slate-950/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
          <div className="flex items-center h-14 sm:h-16 px-4 lg:px-8 max-w-[1920px] mx-auto">
@@ -107,7 +111,7 @@ export const MainLayout = () => {
             <div className="flex-1"></div>
 
             <div className="flex items-center gap-1 sm:gap-4">
-                {stagedChanges.length > 0 && (
+                {canEdit && stagedChanges.length > 0 && (
                   <button 
                       onClick={() => setIsPublishModalOpen(true)}
                       className="hidden sm:flex items-center gap-2 px-3 py-1.5 bg-brand-50 text-brand-600 dark:bg-brand-500/10 dark:text-brand-400 rounded-md hover:bg-brand-100 dark:hover:bg-brand-500/20 transition-all font-semibold text-sm"
@@ -143,11 +147,28 @@ export const MainLayout = () => {
                          {isProfileMenuOpen && (
                            <>
                              <div className="fixed inset-0 z-40" onClick={() => setIsProfileMenuOpen(false)}></div>
-                             <div className="absolute right-0 mt-2 w-48 bg-white dark:bg-slate-900 rounded-xl shadow-xl border border-slate-200 dark:border-slate-800 py-1 z-50 overflow-hidden">
+                             <div className="absolute right-0 mt-2 w-52 bg-white dark:bg-slate-900 rounded-xl shadow-xl border border-slate-200 dark:border-slate-800 py-1 z-50 overflow-hidden">
                                <div className="px-4 py-2 border-b border-slate-100 dark:border-slate-800">
-                                 <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Account</p>
+                                 <div className="flex items-center justify-between gap-2">
+                                   <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Account</p>
+                                   <span className="px-1.5 py-0.5 text-[10px] font-semibold uppercase rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                                     {role}
+                                   </span>
+                                 </div>
                                  <p className="text-sm font-medium text-slate-900 dark:text-white truncate mt-0.5">{user.email}</p>
                                </div>
+                               {isAdmin && (
+                                 <button
+                                   onClick={() => {
+                                     setIsProfileMenuOpen(false);
+                                     navigate('/admin');
+                                   }}
+                                   className="flex items-center gap-2 w-full text-left px-4 py-2 text-sm text-brand-700 dark:text-brand-400 font-medium hover:bg-brand-50 dark:hover:bg-brand-500/10 transition-colors"
+                                 >
+                                   <Shield className="w-4 h-4" />
+                                   Admin Panel
+                                 </button>
+                               )}
                                <button
                                  onClick={() => {
                                    setIsProfileMenuOpen(false);
