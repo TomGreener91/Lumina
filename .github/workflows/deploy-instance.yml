@@ -73,7 +73,7 @@ on:
         description: 'Upstream Lumina repository (owner/repo)'
         required: false
         type: string
-        default: 'Reddevildragg/Lumina-'
+        default: 'TomGreener91/Lumina'
       lumina_ref:
         description: 'Lumina git ref to deploy (defaults to the ref this workflow was called with)'
         required: false
