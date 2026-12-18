@@ -102,12 +102,19 @@ function ingestDocs(dir, parentPath = '') {
             const normalizedParent = parentPath.replace(/\\/g, '/');
             const targetSection = (data.section !== undefined ? data.section : normalizedParent).replace(/\\/g, '/').trim();
 
+            const normalizedTags = Array.isArray(data.tags)
+                ? data.tags.map(t => String(t).trim()).filter(Boolean)
+                : typeof data.tags === 'string'
+                    ? data.tags.split(',').map(t => t.trim()).filter(Boolean)
+                    : [];
+
             const regItem = {
                 id: id,
                 title: data.title || id,
                 category: data.category || (parentPath.split(path.sep).pop() || 'Doc'),
                 fileName: relativePath.replace(/\\/g, '/'),
-                ...data
+                ...data,
+                tags: normalizedTags
             };
             registryItems.push(regItem);
 
