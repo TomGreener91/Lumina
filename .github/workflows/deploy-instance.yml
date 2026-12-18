@@ -157,7 +157,7 @@ jobs:
           EOF
           npm ci --prefix functions
           npm run build --prefix functions
-          npx firebase-tools deploy --only functions,firestore --project "${{ inputs.project_id }}" --non-interactive --force
+          npx firebase-tools deploy --only functions,firestore:rules --project "${{ inputs.project_id }}" --non-interactive --force
 
       - name: Deploy Firebase Hosting (PR preview)
         if: github.event_name == 'pull_request'
