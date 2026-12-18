@@ -13,6 +13,7 @@ import { docRegistry } from '../../data/registry';
 import { findActiveRoot } from '../../utils/navigation';
 import { patchNavigationTree } from '../../utils/treePatcher';
 import { LuminaLogo } from '../Shared/LuminaLogo';
+import { AppFooter } from './AppFooter';
 
 export const MainLayout = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -217,6 +218,8 @@ export const MainLayout = () => {
             <Outlet />
         </main>
       </div>
+
+      <AppFooter />
     </div>
   );
 };
