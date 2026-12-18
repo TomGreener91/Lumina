@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { AutoLinkText } from '../../utils/autoLinker';
 import { 
   Info, Lightbulb, AlertTriangle, AlertCircle, Sparkles, 
-  Folder, File, Asterisk, Maximize2, X
+  Folder, File, Asterisk, Maximize2, X, Copy, Check
 } from 'lucide-react';
 import { MediaRenderer } from './MediaRenderer';
 import mermaid from 'mermaid';
@@ -288,6 +288,53 @@ const TabContainer: React.FC<{ content: string, parseContent: (c: string) => Rea
   );
 };
 
+const CodeBlock: React.FC<{ content: string; language?: string }> = ({ content, language }) => {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(content);
+    } catch {
+      const textarea = document.createElement('textarea');
+      textarea.value = content;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+    }
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 2000);
+  };
+
+  return (
+    <div className="relative my-6 rounded-xl bg-slate-900 border border-slate-800 shadow-lg overflow-hidden group">
+      <div className="flex items-center justify-between px-4 py-2 bg-slate-950/60 border-b border-slate-800/80">
+        <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-400 select-none">
+          {language || 'code'}
+        </span>
+        <button
+          type="button"
+          onClick={handleCopy}
+          aria-label={copied ? 'Copied to clipboard' : 'Copy code to clipboard'}
+          className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-all ${
+            copied
+              ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
+              : 'bg-slate-800/80 text-slate-300 border border-slate-700/70 hover:bg-slate-700 hover:text-white'
+          }`}
+        >
+          {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+          <span>{copied ? 'Copied' : 'Copy'}</span>
+        </button>
+      </div>
+      <pre className="p-5 overflow-x-auto custom-scrollbar">
+        <code className="text-sm font-mono text-slate-300 leading-relaxed block">{content}</code>
+      </pre>
+    </div>
+  );
+};
+
 const FolderStructure: React.FC<{ content: string }> = ({ content }) => {
   const lines = content.split('\n').filter(l => l.trim().length > 0);
   return (
@@ -405,6 +452,7 @@ export const MarkdownRenderer: React.FC<{
     let isOrderedList = false;
     let isCodeBlock = false, isFolderBlock = false, isTabsBlock = false, isMermaidBlock = false, isPropsBlock = false;
     let innerCodeBlockOpen = false;
+    let codeLanguage = '';
     let codeContent: string[] = [], blockquoteContent: string[] = [], tableRows: string[] = [];
 
     const flushList = (key: number) => {
@@ -429,8 +477,8 @@ export const MarkdownRenderer: React.FC<{
       else if (isTabsBlock) elements.push(<TabContainer key={`tabs-${key}`} content={codeContent.join('\n')} parseContent={renderContent} />);
       else if (isMermaidBlock) elements.push(<MermaidDiagram key={`mermaid-${key}`} content={codeContent.join('\n')} />);
       else if (isPropsBlock) elements.push(<PropsTable key={`props-${key}`} content={codeContent.join('\n')} />);
-      else elements.push(<div key={`code-${key}`} className="relative my-6 group"><pre className="p-6 rounded-xl bg-slate-900 overflow-x-auto border border-slate-800 shadow-lg custom-scrollbar"><code className="text-sm font-mono text-slate-300 leading-relaxed block">{codeContent.join('\n')}</code></pre></div>);
-      codeContent = []; isCodeBlock = isFolderBlock = isTabsBlock = isMermaidBlock = isPropsBlock = innerCodeBlockOpen = false;
+      else elements.push(<CodeBlock key={`code-${key}`} content={codeContent.join('\n')} language={codeLanguage} />);
+      codeContent = []; codeLanguage = ''; isCodeBlock = isFolderBlock = isTabsBlock = isMermaidBlock = isPropsBlock = innerCodeBlockOpen = false;
     };
 
     const flushBlockquote = (key: number) => {
@@ -469,7 +517,7 @@ export const MarkdownRenderer: React.FC<{
             else if (trimmed === '```tabs') isTabsBlock = true;
             else if (trimmed === '```mermaid') isMermaidBlock = true;
             else if (trimmed === '```props') isPropsBlock = true;
-            else isCodeBlock = true;
+            else { isCodeBlock = true; codeLanguage = trimmed.slice(3).trim(); }
           }
         }
         return;
