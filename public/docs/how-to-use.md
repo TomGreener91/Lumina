@@ -23,17 +23,17 @@ Press `Cmd + K` (Mac) or `Ctrl + K` (Windows) at any time to open the global sea
 
 ### Intelligent Sidebar
 The sidebar on the left reflects the project hierarchy.
-- **Root Sections**: Use the top navigation bar to switch between major areas like *Software* or *Standards*.
+- **Root Sections**: Use the top navigation bar or sidebar to switch between major areas like *Lumina Guide*, *Example Section*, or *Reference*.
 - **Sub-folders**: Click the chevron icons to expand or collapse nested documentation.
 
 ## Reading Features
 Documentation in Lumina is more than just static text.
 
 ### The Auto-Linker
-Lumina automatically identifies key technical terms. If you see a term that looks like a button (e.g., **Architecture** or **Data Flow**), clicking it will take you directly to its definition or source documentation.
+Lumina automatically identifies key technical terms. If you see a term that looks like a button (e.g., **Example Architecture** or **Example Overview**), clicking it will take you directly to its definition or source documentation.
 
 ### Glossary Tooltips
-In addition to page links, Lumina integrates a dynamic glossary engine. When standard industry terms like Live Data, Semi-Live Data, or Component are mentioned anywhere in the documentation, they will feature a subtle dotted underline. Hovering over these terms instantly reveals a custom tooltip containing their full definition!
+In addition to page links, Lumina integrates a dynamic glossary engine. When terms defined in **Example Glossary**—such as Frontmatter, Taxonomy, or Markdown—are mentioned anywhere in the documentation, they will feature a subtle dotted underline. Hovering over these terms instantly reveals a custom tooltip containing their full definition!
 
 ### Table of Contents (TOC)
 On larger screens, the right-hand panel shows the current page's structure.

@@ -10,7 +10,7 @@ tags:
 section: lumina-guide
 ---
 ## Prerequisites
-Before starting, ensure you have Node.js installed. You will also need a basic understanding of Architecture concepts.
+Before starting, ensure you have Node.js installed. You can also explore **Example Overview** to see how pages and sections are structured.
 
 ## Quick Setup
-Run `npm install @lumina/core` to get started. This will pull in all necessary dependencies for the Frontend and Backend.
+Run `npm install` in the project root to install all dependencies for the application.

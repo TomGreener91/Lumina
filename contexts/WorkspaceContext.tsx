@@ -114,6 +114,11 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     setIsPublishing(true);
     
     try {
+      if (import.meta.env.VITE_DEMO_MODE === 'true') {
+        clearStaging();
+        return { simulated: true };
+      }
+
       // Map pending changes to what submit-pr expects
       const payloadChanges = stagedChanges.map(change => {
         return {

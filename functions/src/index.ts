@@ -31,6 +31,14 @@ export const submitpr = onCall({ cors: true }, async (request) => {
 
     console.log(`Processing ${changes.length} changes and ${assetsData?.length || 0} assets`);
 
+    if (process.env.DEMO_MODE === 'true') {
+      console.log("DEMO_MODE is enabled: skipping GitHub PR creation.");
+      return {
+        simulated: true,
+        message: "In live production, this would submit a pull request to GitHub."
+      };
+    }
+
     const { GITHUB_PAT, GITHUB_OWNER, GITHUB_REPO, GITHUB_BASE_BRANCH } = process.env;
 
     if (!GITHUB_PAT || !GITHUB_OWNER || !GITHUB_REPO) {

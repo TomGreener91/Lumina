@@ -49,7 +49,7 @@ Structured data is essential for step-by-step guides and feature breakdowns.
 Lumina handles links in two distinct ways to maximize efficiency and control.
 
 ### Auto-linking (Wiki-style)
-Lumina scans your text for known terms from the **Glossary** or **Architecture** documentation. If a term matches a page title in our manifest, it is automatically transformed into a smart link without manual tagging.
+Lumina scans your text for known terms from the **Example Glossary** or **Example Architecture** documentation. If a term matches a page title in our manifest, it is automatically transformed into a smart link without manual tagging.
 
 ### Manual Hyperlinks
 Standard Markdown links allow you to point to specific resources or external sites directly within your prose. 

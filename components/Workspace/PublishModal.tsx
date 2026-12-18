@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useWorkspace } from '../../contexts/WorkspaceContext';
 import { useAuth } from '../../contexts/AuthContext';
-import { X, GitPullRequest, Loader2, CheckCircle2 } from 'lucide-react';
+import { X, GitPullRequest, Loader2, CheckCircle2, Info } from 'lucide-react';
 
 interface PublishModalProps {
   isOpen: boolean;
@@ -14,7 +14,9 @@ export const PublishModal: React.FC<PublishModalProps> = ({ isOpen, onClose }) =
   const [commitMessage, setCommitMessage] = useState('Workspace structure update');
   const [publishError, setPublishError] = useState('');
   const [publishSuccess, setPublishSuccess] = useState(false);
+  const [isSimulated, setIsSimulated] = useState(false);
   const [prUrl, setPrUrl] = useState('');
+  const isDemoMode = import.meta.env.VITE_DEMO_MODE === 'true';
 
   if (!isOpen) return null;
 
@@ -22,7 +24,9 @@ export const PublishModal: React.FC<PublishModalProps> = ({ isOpen, onClose }) =
     setPublishError('');
     try {
       const res = await publishAll(commitMessage, user?.email || 'Authenticated User');
-      if (res && res.prUrl) {
+      if (res && res.simulated) {
+        setIsSimulated(true);
+      } else if (res && res.prUrl) {
         setPrUrl(res.prUrl);
       }
       setPublishSuccess(true);
@@ -50,16 +54,26 @@ export const PublishModal: React.FC<PublishModalProps> = ({ isOpen, onClose }) =
               {publishError}
             </div>
           )}
+          {isDemoMode && !publishSuccess && (
+            <div className="p-4 bg-amber-50 dark:bg-amber-950/30 text-amber-800 dark:text-amber-300 text-sm rounded-lg border border-amber-200 dark:border-amber-800/50 flex items-start gap-2.5">
+              <Info className="w-4 h-4 mt-0.5 shrink-0" />
+              <span>Demo Mode is active. You can edit and stage changes, but publishing is simulated and will not create a GitHub pull request.</span>
+            </div>
+          )}
           {publishSuccess ? (
             <div className="flex flex-col items-center justify-center py-8 text-center space-y-4">
               <div className="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center">
                 <CheckCircle2 className="w-8 h-8" />
               </div>
-              <h2 className="text-xl font-bold text-slate-800 dark:text-white">Publish Successful!</h2>
+              <h2 className="text-xl font-bold text-slate-800 dark:text-white">
+                {isSimulated ? 'Demo Mode — Publish Simulated' : 'Publish Successful!'}
+              </h2>
               <p className="text-slate-600 dark:text-slate-400">
-                Your combined pull request has been created on GitHub.
+                {isSimulated
+                  ? 'In live production, this would submit a pull request to GitHub with your staged changes.'
+                  : 'Your combined pull request has been created on GitHub.'}
               </p>
-              {prUrl && (
+              {!isSimulated && prUrl && (
                 <a href={prUrl} target="_blank" rel="noopener noreferrer" className="text-brand-600 font-semibold hover:underline mt-2 inline-block">
                   View Pull Request on GitHub
                 </a>

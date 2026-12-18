@@ -20,6 +20,8 @@ jobs:
         run: npm install
 
       - name: Build
+        env:
+          VITE_DEMO_MODE: ${{ vars.DEMO_MODE || 'false' }}
         run: npm run build
 
       - name: Create functions/.env file
@@ -29,6 +31,7 @@ jobs:
           echo "GITHUB_REPO=${{ vars.GH_REPO }}" >> functions/.env
           echo "GITHUB_BASE_BRANCH=main" >> functions/.env
           echo "ADMIN_EMAILS=${{ vars.ADMIN_EMAILS }}" >> functions/.env
+          echo "DEMO_MODE=${{ vars.DEMO_MODE || 'false' }}" >> functions/.env
 
       - name: Deploy Cloud Functions
         run: |

@@ -1,23 +1,13 @@
 {
-  "core-concepts": {
-    "title": "Core Concepts",
-    "id": "core-concepts",
-    "category": "Root",
-    "summary": "Deep dive into architecture and patterns.",
-    "icon": "Layers",
-    "color": "purple",
-    "order": 1,
-    "tags": ["theory", "architecture"]
-  },
   "lumina-guide": {
     "title": "Lumina Guide",
     "id": "lumina-guide",
     "category": "Root",
-    "summary": "Comprehensive guide and community information for Lumina.",
+    "summary": "Core guides and Markdown reference for using the Lumina documentation platform.",
     "icon": "BookOpen",
-    "order": 2,
+    "order": 1,
     "color": "blue",
-    "tags": ["guide", "onboarding", "community"]
+    "tags": ["guide", "lumina"]
   },
   "lumina-guide/markdown-guidance": {
     "title": "Markdown Guidance",
@@ -25,164 +15,40 @@
     "color": "blue",
     "order": 1
   },
-  "onboarding": {
-    "title": "Onboarding",
-    "icon": "Users",
-    "color": "amber",
-    "order": 3
-  },
-  "onboarding/creative": {
-    "title": "Creative",
-    "icon": "Sparkles",
-    "color": "amber",
-    "order": 1
-  },
-  "onboarding/dev": {
-    "title": "Development",
-    "icon": "Code",
-    "color": "blue",
-    "order": 2
-  },
-  "onboarding/motion": {
-    "title": "Motion",
-    "icon": "Zap",
+  "example-section": {
+    "title": "Example Section",
+    "id": "example-section",
+    "category": "Root",
+    "summary": "Generic example documents demonstrating folders, diagrams, and cross-linking.",
+    "icon": "Layers",
     "color": "purple",
-    "order": 3
+    "order": 2,
+    "tags": ["example"]
   },
-  "onboarding/ux": {
-    "title": "User Experience",
-    "icon": "Users",
-    "color": "emerald",
-    "order": 4
-  },
-  "onboarding/visualisation": {
-    "title": "Visualisation",
-    "icon": "Layout",
-    "color": "teal",
-    "order": 5
+  "example-section/nested-topic": {
+    "title": "Nested Topic",
+    "icon": "Folder",
+    "color": "indigo",
+    "order": 1
   },
   "reference": {
     "title": "Reference",
     "id": "reference",
     "category": "Root",
-    "summary": "Glossary and reference materials.",
+    "summary": "Example glossary and reference materials.",
     "icon": "BookOpen",
     "color": "amber",
-    "order": 4,
+    "order": 3,
     "tags": ["reference"]
   },
   "reference/glossary": {
     "title": "Glossary",
     "id": "glossary",
     "category": "Reference",
-    "summary": "Key terms and definitions used in the system.",
+    "summary": "Sample terms and definitions used by the glossary tooltip engine.",
     "icon": "BookOpen",
     "color": "amber",
     "order": 1,
     "tags": ["reference", "definitions"]
-  },
-  "software": {
-    "title": "Software",
-    "id": "software",
-    "category": "Root",
-    "summary": "The primary tools and software stack utilized across Lumina teams.",
-    "icon": "Cpu",
-    "color": "indigo",
-    "order": 5
-  },
-  "software/3d": {
-    "title": "3D",
-    "id": "3d",
-    "category": "Directory",
-    "summary": "Documentation for 3D tools",
-    "icon": "Box",
-    "color": "indigo",
-    "order": 1
-  },
-  "software/creative": {
-    "title": "Creative",
-    "id": "creative",
-    "category": "Directory",
-    "summary": "Documentation for Creative tools",
-    "icon": "Palette",
-    "color": "indigo",
-    "order": 2
-  },
-  "software/engines": {
-    "title": "Engines",
-    "id": "engines",
-    "category": "Directory",
-    "summary": "Documentation for Real-time Engines",
-    "icon": "Gamepad2",
-    "color": "teal",
-    "order": 3
-  },
-  "software/engines/unity": {
-    "title": "Unity Development",
-    "id": "unity-development",
-    "category": "Standards",
-    "summary": "The master guide for building game experiences at Lumina.",
-    "icon": "Gamepad2",
-    "color": "teal",
-    "order": 1
-  },
-  "software/pipeline": {
-    "title": "Pipeline",
-    "id": "pipeline",
-    "category": "Directory",
-    "summary": "Documentation for Pipeline and infrastructure tools",
-    "icon": "GitBranch",
-    "color": "indigo",
-    "order": 4
-  },
-  "standards": {
-    "title": "Engineering Standards",
-    "id": "standards",
-    "category": "Root",
-    "summary": "Strict guidelines for Frontend and Backend development.",
-    "icon": "ShieldCheck",
-    "color": "emerald",
-    "order": 6,
-    "tags": ["guidelines", "best-practices"]
-  },
-  "standards/360-viewer": {
-    "title": "360 Viewer",
-    "id": "360-viewer",
-    "category": "Frameworks",
-    "summary": "Implementation and standards for our 360 interactive viewing framework.",
-    "icon": "Globe",
-    "color": "cyan",
-    "order": 1,
-    "tags": ["framework", "360", "interactive"]
-  },
-  "standards/design-system": {
-    "title": "Design System",
-    "id": "design-system",
-    "category": "Standards",
-    "summary": "Our unified visual design language, component library, and reusable templates.",
-    "icon": "Puzzle",
-    "color": "rose",
-    "order": 2,
-    "tags": ["design", "ui", "ux"]
-  },
-  "standards/design-system/components": {
-    "title": "UI Components",
-    "id": "components",
-    "category": "Design System",
-    "summary": "Reusable React and Vue components.",
-    "icon": "Box",
-    "color": "indigo",
-    "order": 1,
-    "tags": ["ui", "library"]
-  },
-  "standards/frontend": {
-    "title": "Frontend Standards",
-    "id": "frontend",
-    "category": "Standards",
-    "summary": "UI Engineering standards and stack definitions.",
-    "icon": "Layout",
-    "color": "indigo",
-    "order": 3,
-    "tags": ["frontend", "ui", "guidelines"]
   }
 }
