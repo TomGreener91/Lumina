@@ -750,3 +750,36 @@ export const adminDeleteUser = onCall(CALLABLE_OPTIONS, async (request) => {
     mapFirebaseAuthError(error, "Failed to delete user.");
   }
 });
+
+export const demoLogin = onCall(CALLABLE_OPTIONS, async () => {
+  if (process.env.DEMO_MODE !== "true") {
+    throw new HttpsError("permission-denied", "Demo login is disabled.");
+  }
+
+  const demoUid = process.env.DEMO_USER_UID?.trim();
+  if (!demoUid) {
+    throw new HttpsError("failed-precondition", "Demo user is not configured.");
+  }
+
+  try {
+    const userRecord = await getAdminAuth().getUser(demoUid);
+    if (userRecord.disabled) {
+      throw new HttpsError("permission-denied", "Demo user is disabled.");
+    }
+
+    const userSnap = await getAdminDb().collection(USERS_COLLECTION).doc(demoUid).get();
+    const docData = userSnap.exists ? userSnap.data() : undefined;
+    const effectiveRole = resolveRoleFromDoc(userRecord.email || "", docData);
+    if (userRecord.customClaims?.role === "admin" || effectiveRole === "admin") {
+      throw new HttpsError("permission-denied", "Demo login cannot be used for an admin account.");
+    }
+
+    const token = await getAdminAuth().createCustomToken(userRecord.uid);
+    return { token };
+  } catch (error: any) {
+    if (error instanceof HttpsError) {
+      throw error;
+    }
+    mapFirebaseAuthError(error, "Failed to create demo login token.");
+  }
+});

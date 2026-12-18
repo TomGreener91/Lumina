@@ -32,6 +32,7 @@ jobs:
           echo "GITHUB_BASE_BRANCH=main" >> functions/.env
           echo "ADMIN_EMAILS=${{ vars.ADMIN_EMAILS }}" >> functions/.env
           echo "DEMO_MODE=${{ vars.DEMO_MODE || 'false' }}" >> functions/.env
+          echo "DEMO_USER_UID=${{ vars.DEMO_USER_UID }}" >> functions/.env
 
       - name: Deploy Cloud Functions
         run: |

@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { useNavigate, useLocation, Navigate } from 'react-router-dom';
 import { LuminaLogo } from '../Shared/LuminaLogo';
-import { signInWithEmailAndPassword, sendPasswordResetEmail } from 'firebase/auth';
+import { signInWithEmailAndPassword, signInWithCustomToken, sendPasswordResetEmail } from 'firebase/auth';
 import { auth } from '../../services/firebase';
+import { demoLogin } from '../../services/adminService';
 import { useAuth } from '../../contexts/AuthContext';
 
 export const LoginPage = () => {
@@ -15,6 +16,7 @@ export const LoginPage = () => {
   const { user, isReady } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
+  const isDemoMode = import.meta.env.VITE_DEMO_MODE === 'true';
 
   // If already logged in, redirect to where they came from or home
   if (isReady && user) {
@@ -54,6 +56,22 @@ export const LoginPage = () => {
       navigate(from, { replace: true });
     } catch (err: any) {
       setError(err.message || 'An error occurred during authentication.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleDemoLogin = async () => {
+    setError('');
+    setMessage('');
+    setLoading(true);
+    try {
+      const token = await demoLogin();
+      await signInWithCustomToken(auth, token);
+      const from = location.state?.from?.pathname || '/';
+      navigate(from, { replace: true });
+    } catch (err: any) {
+      setError(err.message || 'Demo login failed.');
     } finally {
       setLoading(false);
     }
@@ -127,6 +145,22 @@ export const LoginPage = () => {
             {loading ? 'Processing...' : 'Sign In'}
           </button>
         </form>
+
+        {isDemoMode && (
+          <div className="mt-6 pt-6 border-t border-slate-200 dark:border-slate-800">
+            <button
+              type="button"
+              onClick={handleDemoLogin}
+              disabled={loading || !isReady}
+              className="w-full py-2.5 px-4 bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/40 dark:hover:bg-amber-950/60 text-amber-800 dark:text-amber-300 font-semibold rounded-lg border border-amber-200 dark:border-amber-800/60 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              {loading ? 'Signing in...' : 'Demo Login (Editor)'}
+            </button>
+            <p className="text-xs text-center text-slate-500 dark:text-slate-400 mt-2">
+              Try editing and staging changes without creating real pull requests.
+            </p>
+          </div>
+        )}
       </div>
     </div>
   );

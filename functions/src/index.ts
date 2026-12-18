@@ -10,6 +10,7 @@ export {
   adminUpdateUser,
   adminForcePasswordReset,
   adminDeleteUser,
+  demoLogin,
 } from "./admin";
 
 // Set region to London

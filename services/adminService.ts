@@ -37,6 +37,7 @@ const adminCreateUserFn = httpsCallable<CreateAdminUserInput, { user: AdminUserR
 const adminUpdateUserFn = httpsCallable<UpdateAdminUserInput, { user: AdminUserRecord }>(functions, 'adminUpdateUser');
 const adminForcePasswordResetFn = httpsCallable<ForcePasswordResetInput, { user: AdminUserRecord }>(functions, 'adminForcePasswordReset');
 const adminDeleteUserFn = httpsCallable<{ uid: string }, { deletedUid: string }>(functions, 'adminDeleteUser');
+const demoLoginFn = httpsCallable<void, { token: string }>(functions, 'demoLogin');
 
 export async function syncUserClaims(): Promise<SyncClaimsResponse> {
   const response = await syncUserClaimsFn();
@@ -70,6 +71,11 @@ export async function forceAdminPasswordReset(input: ForcePasswordResetInput): P
 
 export async function deleteAdminUser(uid: string): Promise<void> {
   await adminDeleteUserFn({ uid });
+}
+
+export async function demoLogin(): Promise<string> {
+  const response = await demoLoginFn();
+  return response.data.token;
 }
 
 const UPPER = 'ABCDEFGHJKLMNPQRSTUVWXYZ';

@@ -7,6 +7,7 @@ import { useAuth } from '../../contexts/AuthContext';
 export const ProfilePage = () => {
   const { user, role, isAdmin, logout } = useAuth();
   const navigate = useNavigate();
+  const isDemoMode = import.meta.env.VITE_DEMO_MODE === 'true';
 
   const [photoURL, setPhotoURL] = useState(user?.photoURL || '');
   const [newPassword, setNewPassword] = useState('');
@@ -168,7 +169,12 @@ export const ProfilePage = () => {
             <h2 className="text-lg font-bold text-slate-900 dark:text-white">Security</h2>
           </div>
 
-          <form onSubmit={handleUpdatePassword} className="space-y-4">
+          {isDemoMode ? (
+            <div className="p-4 rounded-lg bg-amber-50 dark:bg-amber-950/30 text-amber-800 dark:text-amber-300 text-sm border border-amber-200 dark:border-amber-800/50">
+              Password changes are disabled in Demo Mode.
+            </div>
+          ) : (
+            <form onSubmit={handleUpdatePassword} className="space-y-4">
             <div>
               <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
                 New Password
@@ -204,7 +210,8 @@ export const ProfilePage = () => {
             >
               Update Password
             </button>
-          </form>
+            </form>
+          )}
         </div>
       </div>
       </div>
