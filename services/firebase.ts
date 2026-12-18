@@ -4,13 +4,13 @@ import { getFirestore, connectFirestoreEmulator } from "firebase/firestore";
 import { getFunctions, connectFunctionsEmulator } from "firebase/functions";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyDU7cvmtOIH0Qyy4h3CGviv_h0cRrIvnYI",
-  authDomain: "lumina-dev-a31e8.firebaseapp.com",
-  projectId: "lumina-dev-a31e8",
-  storageBucket: "lumina-dev-a31e8.firebasestorage.app",
-  messagingSenderId: "807709823726",
-  appId: "1:807709823726:web:9abc2d8989b7f263b5d9ff",
-  measurementId: "G-6CT686H5DH"
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || "AIzaSyDU7cvmtOIH0Qyy4h3CGviv_h0cRrIvnYI",
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || "lumina-dev-a31e8.firebaseapp.com",
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || "lumina-dev-a31e8",
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || "lumina-dev-a31e8.firebasestorage.app",
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || "807709823726",
+  appId: import.meta.env.VITE_FIREBASE_APP_ID || "1:807709823726:web:9abc2d8989b7f263b5d9ff",
+  measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID || "G-6CT686H5DH"
 };
 
 const app = initializeApp(firebaseConfig);

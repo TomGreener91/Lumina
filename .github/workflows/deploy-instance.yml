@@ -1,0 +1,180 @@
+name: Deploy Lumina Instance
+
+on:
+  workflow_call:
+    inputs:
+      project_id:
+        description: 'Target Firebase project ID'
+        required: true
+        type: string
+      firebase_api_key:
+        description: 'Firebase Web API key (VITE_FIREBASE_API_KEY)'
+        required: true
+        type: string
+      firebase_auth_domain:
+        description: 'Firebase Auth domain (VITE_FIREBASE_AUTH_DOMAIN)'
+        required: true
+        type: string
+      firebase_storage_bucket:
+        description: 'Firebase Storage bucket (VITE_FIREBASE_STORAGE_BUCKET)'
+        required: false
+        type: string
+        default: ''
+      firebase_messaging_sender_id:
+        description: 'Firebase Messaging sender ID (VITE_FIREBASE_MESSAGING_SENDER_ID)'
+        required: false
+        type: string
+        default: ''
+      firebase_app_id:
+        description: 'Firebase Web App ID (VITE_FIREBASE_APP_ID)'
+        required: true
+        type: string
+      firebase_measurement_id:
+        description: 'Firebase Measurement ID (VITE_FIREBASE_MEASUREMENT_ID)'
+        required: false
+        type: string
+        default: ''
+      demo_mode:
+        description: 'Enable demo mode (VITE_DEMO_MODE / DEMO_MODE)'
+        required: false
+        type: string
+        default: 'false'
+      demo_user_uid:
+        description: 'Demo user UID for functions/.env'
+        required: false
+        type: string
+        default: ''
+      admin_emails:
+        description: 'Comma-separated admin emails for functions/.env'
+        required: false
+        type: string
+        default: ''
+      github_owner:
+        description: 'GitHub owner for doc write-back (defaults to caller repo owner)'
+        required: false
+        type: string
+        default: ''
+      github_repo:
+        description: 'GitHub repo name for doc write-back (defaults to caller repo name)'
+        required: false
+        type: string
+        default: ''
+      github_base_branch:
+        description: 'Target branch for doc write-back'
+        required: false
+        type: string
+        default: 'main'
+      deploy_backend:
+        description: 'Deploy Cloud Functions and Firestore rules/indexes'
+        required: false
+        type: boolean
+        default: true
+      lumina_repo:
+        description: 'Upstream Lumina repository (owner/repo)'
+        required: false
+        type: string
+        default: 'Reddevildragg/Lumina-'
+      lumina_ref:
+        description: 'Lumina git ref to deploy (defaults to the ref this workflow was called with)'
+        required: false
+        type: string
+        default: ''
+    secrets:
+      firebase_service_account:
+        description: 'Firebase service account JSON'
+        required: true
+      gh_pat:
+        description: 'GitHub PAT for Cloud Functions doc write-back'
+        required: false
+
+jobs:
+  deploy:
+    name: Build & Deploy Lumina
+    runs-on: ubuntu-latest
+    steps:
+      - name: Resolve Lumina ref
+        id: resolve
+        shell: bash
+        run: |
+          if [ -n "${{ inputs.lumina_ref }}" ]; then
+            REF="${{ inputs.lumina_ref }}"
+          else
+            REF="${GITHUB_WORKFLOW_REF#*@}"
+          fi
+          echo "ref=${REF}" >> "$GITHUB_OUTPUT"
+          echo "Deploying ${{ inputs.lumina_repo }}@${REF} to ${{ inputs.project_id }}"
+
+      - name: Checkout Lumina core
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ inputs.lumina_repo }}
+          ref: ${{ steps.resolve.outputs.ref }}
+
+      - name: Checkout instance content
+        uses: actions/checkout@v4
+        with:
+          path: _instance
+
+      - name: Overlay instance docs and data
+        shell: bash
+        run: |
+          if [ -d "_instance/public/docs" ]; then
+            rm -rf public/docs
+            cp -r _instance/public/docs public/docs
+          fi
+          if [ -d "_instance/data" ]; then
+            cp -r _instance/data/. data/
+          fi
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build web app
+        env:
+          VITE_FIREBASE_API_KEY: ${{ inputs.firebase_api_key }}
+          VITE_FIREBASE_AUTH_DOMAIN: ${{ inputs.firebase_auth_domain }}
+          VITE_FIREBASE_PROJECT_ID: ${{ inputs.project_id }}
+          VITE_FIREBASE_STORAGE_BUCKET: ${{ inputs.firebase_storage_bucket }}
+          VITE_FIREBASE_MESSAGING_SENDER_ID: ${{ inputs.firebase_messaging_sender_id }}
+          VITE_FIREBASE_APP_ID: ${{ inputs.firebase_app_id }}
+          VITE_FIREBASE_MEASUREMENT_ID: ${{ inputs.firebase_measurement_id }}
+          VITE_DEMO_MODE: ${{ inputs.demo_mode }}
+        run: npm run build
+
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.firebase_service_account }}
+
+      - name: Deploy Cloud Functions & Firestore
+        if: inputs.deploy_backend && github.event_name != 'pull_request'
+        shell: bash
+        run: |
+          OWNER="${{ inputs.github_owner || github.repository_owner }}"
+          REPO="${{ inputs.github_repo || github.event.repository.name }}"
+          cat > functions/.env <<EOF
+          GITHUB_PAT=${{ secrets.gh_pat }}
+          GITHUB_OWNER=${OWNER}
+          GITHUB_REPO=${REPO}
+          GITHUB_BASE_BRANCH=${{ inputs.github_base_branch }}
+          ADMIN_EMAILS=${{ inputs.admin_emails }}
+          DEMO_MODE=${{ inputs.demo_mode }}
+          DEMO_USER_UID=${{ inputs.demo_user_uid }}
+          EOF
+          npm ci --prefix functions
+          npm run build --prefix functions
+          npx firebase-tools deploy --only functions,firestore --project "${{ inputs.project_id }}" --non-interactive --force
+
+      - name: Deploy Firebase Hosting (PR preview)
+        if: github.event_name == 'pull_request'
+        run: npx firebase-tools hosting:channel:deploy "pr-${{ github.event.number }}" --project "${{ inputs.project_id }}" --non-interactive
+
+      - name: Deploy Firebase Hosting (live)
+        if: github.event_name != 'pull_request'
+        run: npx firebase-tools deploy --only hosting --project "${{ inputs.project_id }}" --non-interactive
