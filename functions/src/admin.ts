@@ -1,3 +1,4 @@
+import type { App } from "firebase-admin/app";
 import type { Auth, UserRecord } from "firebase-admin/auth";
 import type { DocumentData, FieldValue as FieldValueType, Firestore } from "firebase-admin/firestore";
 import { CallableRequest, HttpsError, onCall } from "firebase-functions/v2/https";
@@ -6,27 +7,26 @@ let cachedAuth: Auth | null = null;
 let cachedDb: Firestore | null = null;
 let cachedFieldValue: typeof FieldValueType | null = null;
 
-function ensureApp(): void {
+function ensureApp(): App {
   const { getApps, initializeApp } = require("firebase-admin/app") as typeof import("firebase-admin/app");
-  if (getApps().length === 0) {
-    initializeApp();
-  }
+  const defaultApp = getApps().find((app) => app.name === "[DEFAULT]");
+  return defaultApp ?? initializeApp();
 }
 
 function getAdminAuth(): Auth {
   if (!cachedAuth) {
-    ensureApp();
+    const app = ensureApp();
     const { getAuth } = require("firebase-admin/auth") as typeof import("firebase-admin/auth");
-    cachedAuth = getAuth();
+    cachedAuth = getAuth(app);
   }
   return cachedAuth;
 }
 
 function getAdminDb(): Firestore {
   if (!cachedDb) {
-    ensureApp();
+    const app = ensureApp();
     const { getFirestore } = require("firebase-admin/firestore") as typeof import("firebase-admin/firestore");
-    cachedDb = getFirestore();
+    cachedDb = getFirestore(app);
   }
   return cachedDb;
 }
@@ -386,6 +386,7 @@ function mapFirebaseAuthError(error: any, fallbackMessage: string): never {
     throw new HttpsError("not-found", "User not found.");
   }
 
+  console.error("[admin] Unexpected error:", error);
   throw new HttpsError("internal", error?.message || fallbackMessage);
 }
 
