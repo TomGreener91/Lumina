@@ -546,6 +546,7 @@ export const MarkdownRenderer: React.FC<{
           return; 
       }
       if (line.trim().startsWith('|') && line.trim().endsWith('|')) { flushList(idx); flushBlockquote(idx); tableRows.push(line); return; } else { flushTable(idx); }
+      if (/^(?:-\s*){3,}$|^(?:\*\s*){3,}$|^(?:_\s*){3,}$/.test(trimmed)) { flushList(idx); flushBlockquote(idx); elements.push(<hr key={idx} className="my-8 border-0 border-t border-slate-200 dark:border-slate-800" />); return; }
       const listMatch = line.match(/^(\s*)([\-\*]|\d+\.)\s+(.+)$/);
       if (listMatch) { flushBlockquote(idx); const type = /[\-\*]/.test(listMatch[2]) ? 'ul' : 'ol'; if (isOrderedList !== (type === 'ol') && listItems.length > 0) flushList(idx); isOrderedList = type === 'ol'; listItems.push({ text: listMatch[3], depth: Math.floor(listMatch[1].length / 2) }); return; }
       const bqMatch = line.match(/^>\s*(.*)$/);
