@@ -95,7 +95,7 @@ export const AppFooter: React.FC = () => {
 
   return (
     <footer className="flex-none border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-xs text-slate-500 dark:text-slate-400">
-      <div className="max-w-[1920px] mx-auto px-4 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div className="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
         <span className="font-mono">Lumina v{currentVersion}</span>
 
         {updateAvailable && latestRelease && (

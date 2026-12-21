@@ -1,5 +1,5 @@
 import { initializeApp } from "firebase/app";
-import { getAuth } from "firebase/auth";
+import { getAuth, connectAuthEmulator } from "firebase/auth";
 import { getFirestore, connectFirestoreEmulator } from "firebase/firestore";
 import { getFunctions, connectFunctionsEmulator } from "firebase/functions";
 
@@ -18,8 +18,14 @@ export const auth = getAuth(app);
 export const db = getFirestore(app);
 export const functions = getFunctions(app, 'europe-west2');
 
-// Connect to local Functions and Firestore emulators in development
+// Connect to local Functions, Firestore, and (when configured) Auth emulators in development
 if (import.meta.env.DEV) {
-  connectFunctionsEmulator(functions, "127.0.0.1", 5001);
-  connectFirestoreEmulator(db, "127.0.0.1", 8080);
+  const functionsPort = Number(import.meta.env.VITE_FUNCTIONS_EMULATOR_PORT) || 5001;
+  const firestorePort = Number(import.meta.env.VITE_FIRESTORE_EMULATOR_PORT) || 8080;
+  const authPort = Number(import.meta.env.VITE_AUTH_EMULATOR_PORT);
+  connectFunctionsEmulator(functions, "127.0.0.1", functionsPort);
+  connectFirestoreEmulator(db, "127.0.0.1", firestorePort);
+  if (authPort) {
+    connectAuthEmulator(auth, `http://127.0.0.1:${authPort}`, { disableWarnings: true });
+  }
 }

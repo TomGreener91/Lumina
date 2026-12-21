@@ -78,7 +78,7 @@ export const HomePage = () => {
 
   return (
     <div className="h-full overflow-y-auto custom-scrollbar">
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 py-8 sm:py-12 transition-colors duration-300">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 transition-colors duration-300">
         
         {/* Hero Section */}
         <div className="text-center mb-10 sm:mb-16">
@@ -92,7 +92,11 @@ export const HomePage = () => {
         </div>
 
         {/* Main Sections Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-12 sm:mb-16">
+        <div
+          className={`grid grid-cols-1 sm:grid-cols-2 ${
+            navigationTree.length >= 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'
+          } gap-4 sm:gap-6 mb-12 sm:mb-16`}
+        >
           {navigationTree.map((item) => {
             const Icon = getIconComponent(item.icon);
             const colorClass = getColorClass(item.color);
