@@ -1,0 +1,149 @@
+import { existsSync, readFileSync } from 'node:fs';
+import path from 'node:path';
+
+const COLOR_KEYS = [
+  'primary',
+  'secondary',
+  'accent',
+  'success',
+  'warning',
+  'danger',
+  'info',
+  'neutral',
+  'background',
+  'surface',
+  'text',
+  'textMuted',
+] as const;
+const MODE_KEYS = ['background', 'surface', 'text', 'textMuted'] as const;
+const RADII = ['none', 'small', 'default', 'large'] as const;
+const MAX_TEXT = 200;
+const MAX_SVG_BYTES = 64 * 1024;
+
+export type ColorKey = (typeof COLOR_KEYS)[number];
+export type ModeKey = (typeof MODE_KEYS)[number];
+
+export interface Brand {
+  name: string;
+  title: string;
+  tagline: string;
+  description: string;
+  colors: Partial<Record<ColorKey, string>>;
+  dark: Partial<Record<ModeKey, string>>;
+  fonts: { sans?: string; mono?: string };
+  radius: (typeof RADII)[number];
+  icon: string | null;
+  favicon: string | null;
+}
+
+/** Fails the build with the offending setting, so a bad brand never reaches a live site. */
+function fail(at: string, problem: string): never {
+  throw new Error(`branding: ${at} ${problem}`);
+}
+
+/** Rejects non-objects and misspelt keys, which would otherwise be silently ignored. */
+function section(value: unknown, at: string, keys: readonly string[]): Record<string, unknown> {
+  if (value === undefined) return {};
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) {
+    fail(at || 'branding.json', 'must be an object');
+  }
+  for (const key of Object.keys(value)) {
+    if (!keys.includes(key)) fail(at ? `${at}.${key}` : key, 'is not a known setting');
+  }
+  return value as Record<string, unknown>;
+}
+
+function text(value: unknown, at: string, fallback: string): string {
+  if (value === undefined) return fallback;
+  if (typeof value !== 'string' || !value.trim() || value.length > MAX_TEXT) {
+    fail(at, `must be 1 to ${MAX_TEXT} characters`);
+  }
+  return value;
+}
+
+/** Keeps only the keys that were given, each matching the pattern. */
+function matching<K extends string>(
+  value: unknown,
+  at: string,
+  keys: readonly K[],
+  pattern: RegExp,
+  expected: string,
+): Partial<Record<K, string>> {
+  const entries = Object.entries(section(value, at, keys)).map(([key, item]) => {
+    if (typeof item !== 'string' || !pattern.test(item))
+      fail(`${at}.${key}`, `must be ${expected}`);
+    return [key, item];
+  });
+  return Object.fromEntries(entries) as Partial<Record<K, string>>;
+}
+
+function svgUri(svg: string | null, file: string): string | null {
+  if (svg === null) return null;
+  if (!svg.includes('<svg') || Buffer.byteLength(svg) > MAX_SVG_BYTES) {
+    fail(file, 'must be an SVG of at most 64 KB');
+  }
+  return `data:image/svg+xml,${encodeURIComponent(svg)}`;
+}
+
+function parseJson(json: string): unknown {
+  try {
+    return JSON.parse(json.replace(/^\uFEFF/, ''));
+  } catch (error) {
+    fail('branding.json', `is not valid JSON: ${(error as Error).message}`);
+  }
+}
+
+/** Validates an instance's branding files and fills in Lumina's defaults. */
+export function parseBrand(
+  json: string | null,
+  icon: string | null,
+  favicon: string | null,
+): Brand {
+  const root = section(json === null ? {} : parseJson(json), '', [
+    'name',
+    'title',
+    'tagline',
+    'description',
+    'colors',
+    'dark',
+    'fonts',
+    'radius',
+  ]);
+  const name = text(root.name, 'name', 'Lumina');
+  const radius = root.radius ?? 'default';
+  if (!RADII.includes(radius as Brand['radius'])) fail('radius', `must be ${RADII.join(', ')}`);
+  const hex = /^#[0-9a-f]{6}$/i;
+  const iconUri = svgUri(icon, 'icon.svg');
+
+  return {
+    name,
+    title: text(root.title, 'title', `${name} Docs`),
+    tagline: text(root.tagline, 'tagline', 'Sign in to view and edit documentation'),
+    description: text(
+      root.description,
+      'description',
+      `The central knowledge base for technical processes, architecture, and coding standards. Everything you need to build at ${name}.`,
+    ),
+    colors: matching(root.colors, 'colors', COLOR_KEYS, hex, 'a 6-digit hex colour'),
+    dark: matching(root.dark, 'dark', MODE_KEYS, hex, 'a 6-digit hex colour'),
+    fonts: matching(
+      root.fonts,
+      'fonts',
+      ['sans', 'mono'],
+      /^[a-z0-9 ]{1,40}$/i,
+      'a Google Fonts family name',
+    ),
+    radius: radius as Brand['radius'],
+    icon: iconUri,
+    favicon: svgUri(favicon, 'favicon.svg') ?? iconUri,
+  };
+}
+
+/** Reads a branding folder; a missing folder or file leaves the defaults. */
+export function loadBrand(dir: string): Brand {
+  const read = (file: string): string | null => {
+    const full = path.resolve(dir, file);
+    return existsSync(full) ? readFileSync(full, 'utf8') : null;
+  };
+  return parseBrand(read('branding.json'), read('icon.svg'), read('favicon.svg'));
+}

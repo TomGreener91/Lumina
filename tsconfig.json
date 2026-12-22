@@ -1,6 +1,13 @@
 {
   "extends": "@vue/tsconfig/tsconfig.json",
-  "include": ["data/**/*", "src/**/*", "src/**/*.vue", "vite.config.ts"],
+  "include": [
+    "build/**/*",
+    "tests/**/*",
+    "data/**/*",
+    "src/**/*",
+    "src/**/*.vue",
+    "vite.config.ts"
+  ],
   "compilerOptions": {
     "paths": {
       "@/*": ["./src/*"],
