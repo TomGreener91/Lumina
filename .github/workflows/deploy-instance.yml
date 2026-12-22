@@ -113,6 +113,10 @@ jobs:
           if [ -d "_instance/data" ]; then
             cp -r _instance/data/. data/
           fi
+          rm -rf branding
+          if [ -d "_instance/branding" ]; then
+            cp -r _instance/branding branding
+          fi
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
