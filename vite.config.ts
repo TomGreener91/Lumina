@@ -1,16 +1,30 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 import vue from '@vitejs/plugin-vue';
 import tailwindcss from '@tailwindcss/vite';
 import checker from 'vite-plugin-checker';
 import vueDevTools from 'vite-plugin-vue-devtools';
 import csp from '@greener-games/vite-csp';
 import screenSize from '@greener-games/vite-screen-size';
+import { brandHtml, loadBrand } from './build/branding';
 
 const pkg = JSON.parse(readFileSync(path.resolve(__dirname, 'package.json'), 'utf8')) as {
   version: string;
 };
+
+/** Applies the instance's branding folder (or BRANDING_DIR, for local previews). */
+function branding(): Plugin {
+  const brand = loadBrand(process.env.BRANDING_DIR ?? path.resolve(__dirname, 'branding'));
+  const { name, title, tagline, description, icon } = brand;
+  return {
+    name: 'instance-branding',
+    config: () => ({
+      define: { __BRAND__: JSON.stringify({ name, title, tagline, description, icon }) },
+    }),
+    transformIndexHtml: { order: 'post', handler: (html) => brandHtml(html, brand) },
+  };
+}
 
 export default defineConfig({
   define: {
@@ -21,6 +35,7 @@ export default defineConfig({
     host: '0.0.0.0',
   },
   plugins: [
+    branding(),
     vue(),
     tailwindcss(),
     {

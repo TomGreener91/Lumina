@@ -230,3 +230,29 @@ export function brandCss(brand: Brand): string {
     .filter(Boolean)
     .join('\n');
 }
+
+const escapeHtml = (value: string): string =>
+  value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+/** Writes the brand into index.html so it is right on first paint. */
+export function brandHtml(html: string, brand: Brand): string {
+  let out = html.replace(
+    /<title>[^<]*<\/title>/,
+    () => `<title>${escapeHtml(brand.title)}</title>`,
+  );
+  if (brand.favicon) {
+    out = out.replace(/(<link\s+rel="icon"[^>]*?href=")[^"]*(")/, (_match, start, end) =>
+      [start, brand.favicon, end].join(''),
+    );
+  }
+  const fonts = [brand.fonts.sans, brand.fonts.mono].flatMap((family) =>
+    family
+      ? [
+          `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=${family.replace(/ /g, '+')}:wght@400;500;600;700&display=swap" />`,
+        ]
+      : [],
+  );
+  const css = brandCss(brand);
+  const extra = [...fonts, css ? `<style>${css}</style>` : ''].join('');
+  return out.replace('</head>', () => `${extra}</head>`);
+}

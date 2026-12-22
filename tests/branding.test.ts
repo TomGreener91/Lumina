@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { brandCss, loadBrand, parseBrand } from '../build/branding.ts';
+import { brandCss, brandHtml, loadBrand, parseBrand } from '../build/branding.ts';
 
 void test('defaults', () => {
   const b = parseBrand(null, null, null);
@@ -98,4 +98,27 @@ void test('radius and fonts', () => {
   const out = css({ fonts: { sans: 'Source Sans 3', mono: 'JetBrains Mono' } });
   assert.match(out, /--font-sans: 'Source Sans 3', sans-serif;/);
   assert.match(out, /--font-mono: 'JetBrains Mono', monospace;/);
+});
+
+const head =
+  '<head><title>Lumina Docs</title><link\n rel="icon"\n type="image/svg+xml"\n href="data:old"\n /></head>';
+
+void test('escapes the title, including replacement patterns', () => {
+  const out = brandHtml(head, parseBrand('{"title":"A&<B> $&"}', null, null));
+  assert.match(out, /<title>A&amp;&lt;B&gt; \$&amp;<\/title>/);
+});
+
+void test('swaps the favicon only when given', () => {
+  assert.match(brandHtml(head, parseBrand(null, null, null)), /href="data:old"/);
+  assert.match(
+    brandHtml(head, parseBrand(null, '<svg></svg>', null)),
+    /href="data:image\/svg\+xml,%3Csvg/,
+  );
+});
+
+void test('adds fonts and overrides only when set', () => {
+  assert.doesNotMatch(brandHtml(head, parseBrand(null, null, null)), /<style|googleapis/);
+  const out = brandHtml(head, parseBrand('{"fonts":{"sans":"Source Sans 3"}}', null, null));
+  assert.match(out, /fonts\.googleapis\.com\/css2\?family=Source\+Sans\+3:wght@/);
+  assert.match(out, /<style>[^<]*--font-sans[^<]*<\/style><\/head>/);
 });

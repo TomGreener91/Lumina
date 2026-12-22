@@ -8,13 +8,12 @@
         <h1
           class="mb-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:mb-6 sm:text-5xl md:text-6xl dark:text-white"
         >
-          Welcome to <span class="text-brand-600">Lumina Docs</span>
+          Welcome to <span class="text-brand-600">{{ brand.title }}</span>
         </h1>
         <p
           class="mx-auto max-w-2xl px-4 text-lg leading-relaxed text-slate-500 sm:text-xl sm:leading-7 dark:text-slate-400"
         >
-          The central knowledge base for technical processes, architecture, and coding standards.
-          Everything you need to build at Lumina.
+          {{ brand.description }}
         </p>
       </div>
 
@@ -319,6 +318,7 @@
 </template>
 
 <script setup lang="ts">
+  import { brand } from '@/branding';
   import { computed, ref } from 'vue';
   import {
     ArrowRight,

@@ -70,7 +70,8 @@
               Admin Panel
             </h1>
             <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
-              Manage Lumina users, role permissions, account status, and forced password resets.
+              Manage {{ brand.name }} users, role permissions, account status, and forced password
+              resets.
             </p>
           </div>
         </div>
@@ -375,6 +376,7 @@
 </template>
 
 <script setup lang="ts">
+  import { brand } from '@/branding';
   import { computed, onMounted, ref } from 'vue';
   import {
     AlertTriangle,

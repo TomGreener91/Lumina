@@ -6,11 +6,7 @@
       class="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-xl dark:border-slate-800 dark:bg-slate-900"
     >
       <div class="mb-6 flex flex-col items-center justify-center text-center">
-        <div
-          class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-linear-to-br/srgb from-amber-400 to-orange-500 shadow-lg shadow-amber-500/30"
-        >
-          <LuminaLogo class="h-6 w-6 text-white" />
-        </div>
+        <BrandMark size="lg" class="mb-4" />
         <div
           class="mb-3 inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-700 dark:border-amber-500/20 dark:bg-amber-500/10 dark:text-amber-400"
         >
@@ -103,7 +99,7 @@
   import { EmailAuthProvider, reauthenticateWithCredential, updatePassword } from 'firebase/auth';
   import { KeyRound, Loader2, LogOut, ShieldAlert } from 'lucide-vue-next';
   import PasswordInput from '@/components/Auth/PasswordInput.vue';
-  import LuminaLogo from '@/components/Shared/LuminaLogo.vue';
+  import BrandMark from '@/components/Shared/BrandMark.vue';
   import { completePasswordReset } from '@/services/admin.service';
   import { useAuthStore } from '@/stores/auth.store';
   import { errorCode, errorMessage } from '@/utils/errors';

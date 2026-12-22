@@ -22,15 +22,11 @@
         </button>
 
         <RouterLink to="/" class="me-4 flex flex-shrink-0 items-center sm:me-8 lg:me-12">
-          <div
-            class="me-2 flex h-7 w-7 items-center justify-center rounded-lg bg-linear-to-br/srgb from-amber-400 to-orange-500 shadow-lg shadow-amber-500/30"
-          >
-            <LuminaLogo class="h-4 w-4 text-white" />
-          </div>
+          <BrandMark size="sm" class="me-2" />
           <span
             class="hidden bg-linear-to-r/srgb from-slate-900 to-slate-600 bg-clip-text text-lg font-bold text-transparent sm:inline-block dark:from-white dark:to-slate-400"
           >
-            Lumina
+            {{ brand.name }}
           </span>
         </RouterLink>
 
@@ -182,7 +178,8 @@
   import { Menu, Moon, Save, Search, Shield, Sun, User } from 'lucide-vue-next';
   import ProtectedRoute from '@/components/Auth/ProtectedRoute.vue';
   import SearchModal from '@/components/Search/SearchModal.vue';
-  import LuminaLogo from '@/components/Shared/LuminaLogo.vue';
+  import BrandMark from '@/components/Shared/BrandMark.vue';
+  import { brand } from '@/branding';
   import PublishModal from '@/components/Workspace/PublishModal.vue';
   import { useNavigationTree } from '@/composables/useNavigationTree';
   import { useTheme } from '@/composables/useTheme';
