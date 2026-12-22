@@ -1,4 +1,5 @@
 /// <reference types="vite/client" />
+/// <reference types="@greener-games/vite-branding/client" />
 
 declare module '*.vue' {
   import type { DefineComponent } from 'vue';

@@ -1,21 +1,21 @@
 <template>
   <div v-if="isLoading" class="flex h-screen items-center justify-center">
-    <Loader2 class="text-brand-500 h-8 w-8 animate-spin" />
+    <Loader2 class="text-primary-500 h-8 w-8 animate-spin" />
   </div>
   <div v-else-if="!doc">Doc not found</div>
-  <div v-else class="flex h-screen flex-col bg-white dark:bg-slate-950">
+  <div v-else class="bg-background flex h-screen flex-col">
     <div
       v-if="activeWizard"
       class="animate-in fade-in fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm duration-200"
     >
       <div
-        class="w-full max-w-2xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-900"
+        class="bg-surface w-full max-w-2xl overflow-hidden rounded-2xl border border-slate-200 shadow-2xl dark:border-slate-800"
       >
         <div
           class="flex items-center justify-between border-b border-slate-100 bg-slate-50 px-6 py-4 dark:border-slate-800 dark:bg-slate-950/30"
         >
           <div class="flex items-center gap-2">
-            <Wand2 class="text-brand-600 h-4 w-4" />
+            <Wand2 class="text-primary-600 h-4 w-4" />
             <h3 class="font-bold text-slate-800 dark:text-white">
               {{ WIZARDS[activeWizard].title }}
             </h3>
@@ -50,7 +50,7 @@
     />
 
     <header
-      class="relative z-30 flex items-center justify-between border-b border-slate-200 bg-white px-6 py-3 dark:border-slate-800 dark:bg-slate-900"
+      class="bg-surface relative z-30 flex items-center justify-between border-b border-slate-200 px-6 py-3 dark:border-slate-800"
     >
       <div class="flex items-center gap-4">
         <button
@@ -105,7 +105,7 @@
           <button
             type="button"
             :disabled="isSaving"
-            class="bg-brand-600 hover:bg-brand-700 flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-bold text-white shadow-sm transition-colors disabled:opacity-50"
+            class="bg-primary-600 hover:bg-primary-700 flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-bold text-white shadow-sm transition-colors disabled:opacity-50"
             @click="save"
           >
             <Save class="h-4 w-4" />
@@ -151,7 +151,7 @@
               v-for="tool in BLOCK_TOOLS"
               :key="tool.wizard"
               type="button"
-              class="hover:bg-brand-50 hover:text-brand-600 flex items-center gap-1.5 rounded bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-600 transition-colors dark:bg-slate-800 dark:text-slate-400"
+              class="hover:bg-primary-50 hover:text-primary-600 flex items-center gap-1.5 rounded bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-600 transition-colors dark:bg-slate-800 dark:text-slate-400"
               :title="tool.title"
               @click="activeWizard = tool.wizard"
             >
@@ -164,7 +164,7 @@
             ref="textarea"
             v-model="markdownContent"
             aria-label="Markdown content"
-            class="custom-scrollbar absolute inset-0 h-full w-full resize-none bg-white p-8 font-mono text-sm leading-relaxed text-slate-800 outline-none dark:bg-slate-950 dark:text-slate-200"
+            class="custom-scrollbar bg-background absolute inset-0 h-full w-full resize-none p-8 font-mono text-sm leading-relaxed text-slate-800 outline-none dark:text-slate-200"
             placeholder="Start writing markdown..."
           />
         </div>
@@ -174,9 +174,9 @@
         class="custom-scrollbar flex-1 overflow-y-auto bg-slate-50 p-8 dark:bg-slate-900"
       >
         <div
-          class="mx-auto min-h-full max-w-3xl rounded-xl border border-slate-200 bg-white p-12 shadow-sm dark:border-slate-800 dark:bg-slate-950"
+          class="bg-background mx-auto min-h-full max-w-3xl rounded-xl border border-slate-200 p-12 shadow-sm dark:border-slate-800"
         >
-          <h1 class="mb-8 text-4xl font-extrabold text-slate-900 dark:text-white">
+          <h1 class="text-content mb-8 text-4xl font-extrabold">
             {{ doc.title }}
           </h1>
           <div class="max-w-none">
@@ -237,7 +237,7 @@
     video: { title: 'Video Wizard', component: markRaw(MediaWizard), props: { type: 'video' } },
   };
 
-  const ACTIVE_VIEW = 'bg-white dark:bg-slate-700 shadow-sm text-brand-600 dark:text-brand-400';
+  const ACTIVE_VIEW = 'bg-white dark:bg-slate-700 shadow-sm text-primary-600 dark:text-primary-400';
   const INACTIVE_VIEW = 'hover:text-slate-900 dark:hover:text-white';
 
   const BLOCK_TOOLS = [

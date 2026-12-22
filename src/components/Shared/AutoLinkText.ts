@@ -82,7 +82,7 @@ export default defineComponent({
             key: index,
             to: `/docs/${target.docId}`,
             class:
-              'text-brand-600 dark:text-brand-400 hover:text-brand-800 dark:hover:text-brand-300 hover:underline font-semibold decoration-brand-300/50 dark:decoration-brand-500/50 underline-offset-2 transition-all duration-200 bg-brand-50 dark:bg-brand-500/15 px-1 rounded mx-0.5 border border-transparent dark:border-brand-500/10',
+              'text-primary-600 dark:text-primary-400 hover:text-primary-800 dark:hover:text-primary-300 hover:underline font-semibold decoration-primary-300/50 dark:decoration-primary-500/50 underline-offset-2 transition-all duration-200 bg-primary-50 dark:bg-primary-500/15 px-1 rounded mx-0.5 border border-transparent dark:border-primary-500/10',
             title: `Go to ${part} documentation`,
           },
           { default: () => part },

@@ -1,5 +1,5 @@
 <template>
-  <div class="flex h-screen flex-col overflow-hidden bg-white dark:bg-slate-950">
+  <div class="bg-background flex h-screen flex-col overflow-hidden">
     <SearchModal />
     <PublishModal
       v-if="auth.canEdit"
@@ -8,7 +8,7 @@
     />
 
     <header
-      class="z-40 w-full flex-none border-b border-slate-200 bg-white/80 backdrop-blur-md dark:border-slate-800 dark:bg-slate-950/80"
+      class="bg-background/80 z-40 w-full flex-none border-b border-slate-200 backdrop-blur-md dark:border-slate-800"
     >
       <div class="mx-auto flex h-14 max-w-[1920px] items-center px-4 sm:h-16 sm:px-6 lg:px-8">
         <button
@@ -22,15 +22,11 @@
         </button>
 
         <RouterLink to="/" class="me-4 flex flex-shrink-0 items-center sm:me-8 lg:me-12">
-          <div
-            class="me-2 flex h-7 w-7 items-center justify-center rounded-lg bg-linear-to-br/srgb from-amber-400 to-orange-500 shadow-lg shadow-amber-500/30"
-          >
-            <LuminaLogo class="h-4 w-4 text-white" />
-          </div>
+          <BrandMark size="sm" class="me-2" />
           <span
             class="hidden bg-linear-to-r/srgb from-slate-900 to-slate-600 bg-clip-text text-lg font-bold text-transparent sm:inline-block dark:from-white dark:to-slate-400"
           >
-            Lumina
+            {{ brand.name }}
           </span>
         </RouterLink>
 
@@ -43,7 +39,7 @@
               class="rounded-md px-3 py-1.5 text-sm font-semibold transition-colors"
               :class="
                 activeRoot?.path === rootNode.path
-                  ? 'bg-brand-50 text-brand-700 dark:bg-brand-500/10 dark:text-brand-400'
+                  ? 'bg-primary-50 text-primary-700 dark:bg-primary-500/10 dark:text-primary-400'
                   : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200'
               "
             >
@@ -58,7 +54,7 @@
           <button
             v-if="auth.canEdit && workspace.stagedChanges.length > 0"
             type="button"
-            class="bg-brand-50 text-brand-600 dark:bg-brand-500/10 dark:text-brand-400 hover:bg-brand-100 dark:hover:bg-brand-500/20 hidden items-center gap-2 rounded-md px-3 py-1.5 text-sm font-semibold transition-all sm:flex"
+            class="bg-primary-50 text-primary-600 dark:bg-primary-500/10 dark:text-primary-400 hover:bg-primary-100 dark:hover:bg-primary-500/20 hidden items-center gap-2 rounded-md px-3 py-1.5 text-sm font-semibold transition-all sm:flex"
             @click="isPublishModalOpen = true"
           >
             <Save class="h-4 w-4" />
@@ -68,10 +64,10 @@
           <button
             type="button"
             aria-label="Search documentation"
-            class="hover:border-brand-500 group flex items-center gap-2 rounded-md border border-slate-200 bg-slate-50 px-2 py-1.5 text-slate-400 transition-all sm:px-3 md:w-56 lg:w-64 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-500"
+            class="hover:border-primary-500 group flex items-center gap-2 rounded-md border border-slate-200 bg-slate-50 px-2 py-1.5 text-slate-400 transition-all sm:px-3 md:w-56 lg:w-64 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-500"
             @click="docs.isSearchOpen = true"
           >
-            <Search class="group-hover:text-brand-500 h-4 w-4 shrink-0" />
+            <Search class="group-hover:text-primary-500 h-4 w-4 shrink-0" />
             <span class="hidden text-sm md:inline">Search...</span>
           </button>
 
@@ -79,7 +75,7 @@
             <div v-if="auth.isReady && auth.user" class="relative">
               <button
                 type="button"
-                class="text-brand-500 rounded-full p-2 transition-colors hover:bg-slate-100 focus:outline-none dark:hover:bg-slate-800"
+                class="text-primary-500 rounded-full p-2 transition-colors hover:bg-slate-100 focus:outline-none dark:hover:bg-slate-800"
                 :title="`Logged in as ${auth.user.email}`"
                 @click="isProfileMenuOpen = !isProfileMenuOpen"
               >
@@ -90,13 +86,11 @@
                 <!-- eslint-disable-next-line vuejs-accessibility/click-events-have-key-events, vuejs-accessibility/no-static-element-interactions -- click-away backdrop -->
                 <div class="fixed inset-0 z-40" @click="isProfileMenuOpen = false"></div>
                 <div
-                  class="absolute end-0 z-50 mt-2 w-52 overflow-hidden rounded-xl border border-slate-200 bg-white py-1 shadow-xl dark:border-slate-800 dark:bg-slate-900"
+                  class="bg-surface absolute end-0 z-50 mt-2 w-52 overflow-hidden rounded-xl border border-slate-200 py-1 shadow-xl dark:border-slate-800"
                 >
                   <div class="border-b border-slate-100 px-4 py-2 dark:border-slate-800">
                     <div class="flex items-center justify-between gap-2">
-                      <p
-                        class="text-xs font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400"
-                      >
+                      <p class="text-content-muted text-xs font-semibold tracking-wider uppercase">
                         Account
                       </p>
                       <span
@@ -105,7 +99,7 @@
                         {{ auth.role }}
                       </span>
                     </div>
-                    <p class="mt-0.5 truncate text-sm font-medium text-slate-900 dark:text-white">
+                    <p class="text-content mt-0.5 truncate text-sm font-medium">
                       {{ auth.user.email }}
                     </p>
                   </div>
@@ -120,7 +114,7 @@
                   <button
                     v-if="auth.isAdmin"
                     type="button"
-                    class="text-brand-700 dark:text-brand-400 hover:bg-brand-50 dark:hover:bg-brand-500/10 flex w-full items-center gap-2 px-4 py-2 text-start text-sm font-medium transition-colors"
+                    class="text-primary-700 dark:text-primary-400 hover:bg-primary-50 dark:hover:bg-primary-500/10 flex w-full items-center gap-2 px-4 py-2 text-start text-sm font-medium transition-colors"
                     @click="goTo('/admin')"
                   >
                     <Shield class="h-4 w-4" />
@@ -182,7 +176,8 @@
   import { Menu, Moon, Save, Search, Shield, Sun, User } from 'lucide-vue-next';
   import ProtectedRoute from '@/components/Auth/ProtectedRoute.vue';
   import SearchModal from '@/components/Search/SearchModal.vue';
-  import LuminaLogo from '@/components/Shared/LuminaLogo.vue';
+  import BrandMark from '@/components/Shared/BrandMark.vue';
+  import { brand } from '@/branding';
   import PublishModal from '@/components/Workspace/PublishModal.vue';
   import { useNavigationTree } from '@/composables/useNavigationTree';
   import { useTheme } from '@/composables/useTheme';

@@ -53,7 +53,7 @@
       </button>
       <button
         type="button"
-        class="bg-brand-600 rounded-lg px-6 py-2 text-sm font-bold text-white shadow-md"
+        class="bg-primary-600 rounded-lg px-6 py-2 text-sm font-bold text-white shadow-md"
         @click="handleInsert"
       >
         Insert {{ type === 'image' ? 'Image' : 'Video' }}

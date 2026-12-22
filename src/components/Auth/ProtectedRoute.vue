@@ -1,24 +1,21 @@
 <template>
-  <div
-    v-if="!auth.isReady"
-    class="flex h-screen w-full items-center justify-center bg-white dark:bg-slate-950"
-  >
-    <Loader2 class="text-brand-500 h-8 w-8 animate-spin" />
+  <div v-if="!auth.isReady" class="bg-background flex h-screen w-full items-center justify-center">
+    <Loader2 class="text-primary-500 h-8 w-8 animate-spin" />
   </div>
 
   <div
     v-else-if="isDenied"
-    class="flex h-full min-h-[60vh] w-full items-center justify-center bg-white p-6 dark:bg-slate-950"
+    class="bg-background flex h-full min-h-[60vh] w-full items-center justify-center p-6"
   >
     <div
-      class="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-lg dark:border-slate-800 dark:bg-slate-900"
+      class="bg-surface w-full max-w-md rounded-2xl border border-slate-200 p-8 text-center shadow-lg dark:border-slate-800"
     >
       <div
         class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-red-50 text-red-600 dark:bg-red-500/10 dark:text-red-400"
       >
         <ShieldAlert class="h-6 w-6" />
       </div>
-      <h2 class="mb-2 text-xl font-bold text-slate-900 dark:text-white">Access Denied</h2>
+      <h2 class="text-content mb-2 text-xl font-bold">Access Denied</h2>
       <p class="mb-6 text-sm text-slate-600 dark:text-slate-400">
         This page requires
         <span class="font-semibold capitalize">{{ requiredRole }}</span> privileges. Your current
@@ -26,7 +23,7 @@
       </p>
       <RouterLink
         to="/"
-        class="bg-brand-600 hover:bg-brand-700 inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold text-white transition-colors"
+        class="bg-primary-600 hover:bg-primary-700 inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold text-white transition-colors"
       >
         <ArrowLeft class="h-4 w-4" />
         Back to Home

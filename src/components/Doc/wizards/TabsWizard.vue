@@ -43,7 +43,7 @@
     </div>
     <button
       type="button"
-      class="text-brand-600 bg-brand-50 flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-bold"
+      class="text-primary-600 bg-primary-50 flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-bold"
       @click="tabs.push({ title: `Tab ${tabs.length + 1}`, content: '' })"
     >
       <Plus class="h-3 w-3" /> Add Tab

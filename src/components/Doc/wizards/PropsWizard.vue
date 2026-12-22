@@ -64,7 +64,7 @@
                 :id="`${formId}-${idx}-required`"
                 v-model="p.required"
                 type="checkbox"
-                class="text-brand-600 focus:ring-brand-500 rounded border-slate-300"
+                class="text-primary-600 focus:ring-primary-500 rounded border-slate-300"
               />
               <span class="text-xs font-medium text-slate-600 dark:text-slate-400">Required</span>
             </label>
@@ -86,7 +86,7 @@
     </div>
     <button
       type="button"
-      class="text-brand-600 bg-brand-50 flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-bold"
+      class="text-primary-600 bg-primary-50 flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-bold"
       @click="addProp"
     >
       <Plus class="h-3 w-3" /> Add Property

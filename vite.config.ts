@@ -7,9 +7,32 @@ import checker from 'vite-plugin-checker';
 import vueDevTools from 'vite-plugin-vue-devtools';
 import csp from '@greener-games/vite-csp';
 import screenSize from '@greener-games/vite-screen-size';
+import branding, { scale, type Options } from '@greener-games/vite-branding';
 
 const pkg = JSON.parse(readFileSync(path.resolve(__dirname, 'package.json'), 'utf8')) as {
   version: string;
+};
+
+/** Lumina's own wording, and the theme variables each brand colour replaces. */
+const brandingOptions: Options = {
+  defaults: {
+    name: 'Lumina',
+    title: '{name} Docs',
+    tagline: 'Sign in to view and edit documentation',
+    description:
+      'The central knowledge base for technical processes, architecture, and coding standards. Everything you need to build at {name}.',
+  },
+  targets: {
+    primary: scale('primary', [50, 100, 500, 600, 700, 900]),
+    secondary: scale('secondary', [50, 200, 400, 500, 600, 700]),
+    accent: [...scale('purple'), ...scale('indigo')],
+    success: [...scale('emerald'), ...scale('green')],
+    warning: [...scale('amber'), ...scale('yellow')],
+    danger: [...scale('red'), ...scale('rose')],
+    info: scale('blue'),
+    neutral: [...scale('slate'), ...scale('gray')],
+    background: [['color-background-alt', 600]],
+  },
 };
 
 export default defineConfig({
@@ -21,6 +44,7 @@ export default defineConfig({
     host: '0.0.0.0',
   },
   plugins: [
+    branding(brandingOptions),
     vue(),
     tailwindcss(),
     {

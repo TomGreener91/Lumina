@@ -1,7 +1,7 @@
 <template>
   <div
     v-if="rows.length > 0"
-    class="my-8 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900"
+    class="bg-surface my-8 overflow-hidden rounded-xl border border-slate-200 shadow-sm dark:border-slate-800"
   >
     <div class="custom-scrollbar overflow-x-auto">
       <table class="w-full min-w-[600px] border-collapse text-start">
@@ -26,7 +26,7 @@
           >
             <td class="px-6 py-4">
               <div class="flex items-center gap-2">
-                <span class="text-brand-600 dark:text-brand-400 font-mono text-sm font-bold">{{
+                <span class="text-primary-600 dark:text-primary-400 font-mono text-sm font-bold">{{
                   prop.name
                 }}</span>
                 <span v-if="prop.required" class="text-rose-500" title="Required"

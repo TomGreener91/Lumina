@@ -14,7 +14,7 @@
   />
 
   <aside
-    class="fixed inset-y-0 start-0 z-50 flex h-full w-72 flex-col border-e border-slate-200 bg-white transition-transform duration-300 ease-in-out lg:static dark:border-slate-800 dark:bg-slate-900"
+    class="bg-surface fixed inset-y-0 start-0 z-50 flex h-full w-72 flex-col border-e border-slate-200 transition-transform duration-300 ease-in-out lg:static dark:border-slate-800"
     :class="isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'"
   >
     <!-- Mobile section switcher -->
@@ -23,12 +23,12 @@
     >
       <button
         type="button"
-        class="hover:border-brand-500 flex w-full items-center justify-between rounded-lg border border-slate-200 bg-white p-2.5 text-slate-800 shadow-sm transition-all dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+        class="hover:border-primary-500 flex w-full items-center justify-between rounded-lg border border-slate-200 bg-white p-2.5 text-slate-800 shadow-sm transition-all dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
         @click="isSwitcherOpen = !isSwitcherOpen"
       >
         <div class="flex items-center gap-3">
           <div
-            class="bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 rounded-md p-1.5"
+            class="bg-primary-50 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400 rounded-md p-1.5"
           >
             <LayoutGrid class="h-4 w-4" />
           </div>
@@ -58,14 +58,14 @@
             class="flex w-full items-center gap-3 rounded-md p-2 transition-colors"
             :class="
               rootItem.path === originalRootPath
-                ? 'bg-brand-50 dark:bg-brand-900/20 text-brand-700 dark:text-brand-400 font-semibold'
+                ? 'bg-primary-50 dark:bg-primary-900/20 text-primary-700 dark:text-primary-400 font-semibold'
                 : 'text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800'
             "
             @click="isSwitcherOpen = false"
           >
             <div
               class="h-1.5 w-1.5 rounded-full"
-              :class="rootItem.path === originalRootPath ? 'bg-brand-500' : 'bg-transparent'"
+              :class="rootItem.path === originalRootPath ? 'bg-primary-500' : 'bg-transparent'"
             />
             <span class="text-sm">{{ rootItem.title }}</span>
           </RouterLink>
@@ -81,8 +81,8 @@
           class="block text-xs font-bold tracking-wider uppercase transition-colors"
           :class="
             route.path === `/docs/${rootPath}`
-              ? 'text-brand-700 dark:text-brand-400'
-              : 'text-brand-600 dark:text-brand-500 hover:text-brand-800 dark:hover:text-brand-300'
+              ? 'text-primary-700 dark:text-primary-400'
+              : 'text-primary-600 dark:text-primary-500 hover:text-primary-800 dark:hover:text-primary-300'
           "
           @click="emit('close')"
         >
@@ -90,7 +90,7 @@
         </RouterLink>
         <p
           v-else
-          class="text-brand-600 dark:text-brand-500 text-xs font-bold tracking-wider uppercase"
+          class="text-primary-600 dark:text-primary-500 text-xs font-bold tracking-wider uppercase"
         >
           {{ title }}
         </p>

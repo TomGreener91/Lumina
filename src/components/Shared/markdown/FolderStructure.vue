@@ -13,13 +13,9 @@
           class="flex items-center gap-1.5 opacity-70 transition-opacity group-hover:opacity-100"
         >
           <File v-if="entry.isFile" class="h-3.5 w-3.5 text-slate-400" />
-          <Folder v-else class="text-brand-500 fill-brand-500/10 h-3.5 w-3.5" />
+          <Folder v-else class="text-primary-500 fill-primary-500/10 h-3.5 w-3.5" />
           <span
-            :class="
-              entry.isFile
-                ? 'text-slate-700 dark:text-slate-300'
-                : 'font-bold text-slate-900 dark:text-white'
-            "
+            :class="entry.isFile ? 'text-slate-700 dark:text-slate-300' : 'text-content font-bold'"
             >{{ entry.label }}</span
           >
         </div>

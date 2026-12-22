@@ -13,7 +13,7 @@
         class="border-b-2 px-6 py-3 text-sm font-semibold whitespace-nowrap transition-all"
         :class="
           activeTab === idx
-            ? 'border-brand-500 text-brand-600 bg-white dark:bg-slate-900'
+            ? 'border-primary-500 text-primary-600 bg-surface'
             : 'border-transparent text-slate-500 hover:bg-slate-100/50 hover:text-slate-700'
         "
         @click="activeTab = idx"
@@ -21,7 +21,7 @@
         {{ tab.title }}
       </button>
     </div>
-    <div class="animate-in fade-in bg-white p-6 duration-300 dark:bg-slate-900">
+    <div class="animate-in fade-in bg-surface p-6 duration-300">
       <slot :content="tabs[activeTab]?.content ?? ''" />
     </div>
   </div>

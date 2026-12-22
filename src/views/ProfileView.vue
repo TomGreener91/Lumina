@@ -5,7 +5,7 @@
         class="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-5 dark:border-slate-800"
       >
         <div>
-          <h1 class="text-3xl font-bold text-slate-900 dark:text-white">Your Profile</h1>
+          <h1 class="text-content text-3xl font-bold">Your Profile</h1>
           <div class="mt-2.5 flex flex-wrap items-center gap-2.5 text-sm">
             <span
               class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-100 text-xs font-bold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
@@ -13,17 +13,17 @@
             >
               {{ getInitials(auth.user.displayName || auth.user.email) }}
             </span>
-            <span v-if="auth.user.displayName" class="font-medium text-slate-900 dark:text-white">
+            <span v-if="auth.user.displayName" class="text-content font-medium">
               {{ auth.user.displayName }}
             </span>
-            <span class="text-slate-500 dark:text-slate-400">{{ auth.user.email }}</span>
+            <span class="text-content-muted">{{ auth.user.email }}</span>
             <span
               class="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold capitalize"
               :class="
                 auth.role === 'admin'
                   ? 'bg-purple-100 text-purple-700 dark:bg-purple-500/15 dark:text-purple-300'
                   : auth.role === 'editor'
-                    ? 'bg-brand-100 text-brand-700 dark:bg-brand-500/15 dark:text-brand-300'
+                    ? 'bg-primary-100 text-primary-700 dark:bg-primary-500/15 dark:text-primary-300'
                     : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
               "
             >
@@ -36,7 +36,7 @@
           <RouterLink
             v-if="auth.isAdmin"
             to="/admin"
-            class="bg-brand-50 text-brand-700 dark:bg-brand-500/10 dark:text-brand-400 hover:bg-brand-100 dark:hover:bg-brand-500/20 border-brand-200 dark:border-brand-500/20 flex items-center gap-2 rounded-lg border px-4 py-2 font-medium transition-colors"
+            class="bg-primary-50 text-primary-700 dark:bg-primary-500/10 dark:text-primary-400 hover:bg-primary-100 dark:hover:bg-primary-500/20 border-primary-200 dark:border-primary-500/20 flex items-center gap-2 rounded-lg border px-4 py-2 font-medium transition-colors"
           >
             <Shield class="h-4 w-4" />
             Admin Panel
@@ -66,11 +66,11 @@
       </div>
 
       <div
-        class="max-w-xl rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900"
+        class="bg-surface max-w-xl rounded-xl border border-slate-200 p-6 shadow-sm dark:border-slate-800"
       >
         <div class="mb-5 flex items-center gap-2">
-          <Lock class="text-brand-500 h-5 w-5" />
-          <h2 class="text-lg font-bold text-slate-900 dark:text-white">Security</h2>
+          <Lock class="text-primary-500 h-5 w-5" />
+          <h2 class="text-content text-lg font-bold">Security</h2>
         </div>
 
         <div
@@ -95,13 +95,13 @@
               :minlength="'minlength' in field ? field.minlength : undefined"
               :autocomplete="field.autocomplete"
               placeholder="••••••••"
-              class="focus:ring-brand-500/50 focus:border-brand-500 w-full rounded-lg border border-slate-300 bg-slate-50 px-4 py-2 text-slate-900 focus:ring-2 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+              class="focus:ring-primary-500/50 focus:border-primary-500 bg-background-alt w-full rounded-lg border border-slate-300 px-4 py-2 text-slate-900 focus:ring-2 focus:outline-none dark:border-slate-700 dark:text-slate-100"
             />
           </div>
           <button
             type="submit"
             :disabled="loading"
-            class="bg-brand-600 hover:bg-brand-700 shadow-brand-500/20 rounded-lg px-4 py-2 font-medium text-white shadow-sm transition-colors disabled:opacity-50"
+            class="bg-primary-600 hover:bg-primary-700 shadow-primary-500/20 rounded-lg px-4 py-2 font-medium text-white shadow-sm transition-colors disabled:opacity-50"
           >
             {{ loading ? 'Updating…' : 'Update Password' }}
           </button>

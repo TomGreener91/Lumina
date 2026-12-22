@@ -26,7 +26,7 @@
           :aria-label="item.type === 'folder' ? 'Change to file' : 'Change to folder'"
           class="rounded-lg p-2 transition-colors"
           :class="
-            item.type === 'folder' ? 'bg-brand-50 text-brand-600' : 'bg-slate-50 text-slate-400'
+            item.type === 'folder' ? 'bg-primary-50 text-primary-600' : 'bg-slate-50 text-slate-400'
           "
           @click="item.type = item.type === 'folder' ? 'file' : 'folder'"
         >
@@ -36,7 +36,7 @@
         <input
           v-model="item.name"
           aria-label="Name"
-          class="focus:border-brand-500 flex-1 border-b border-transparent bg-transparent px-3 py-1.5 text-sm outline-none"
+          class="focus:border-primary-500 flex-1 border-b border-transparent bg-transparent px-3 py-1.5 text-sm outline-none"
         />
         <button
           type="button"
@@ -50,7 +50,7 @@
     </div>
     <button
       type="button"
-      class="text-brand-600 bg-brand-50 flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-bold"
+      class="text-primary-600 bg-primary-50 flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-bold"
       @click="addItem"
     >
       <Plus class="h-3 w-3" /> Add Item

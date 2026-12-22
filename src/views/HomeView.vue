@@ -6,15 +6,14 @@
       <!-- Hero -->
       <div class="mb-10 text-center sm:mb-16">
         <h1
-          class="mb-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:mb-6 sm:text-5xl md:text-6xl dark:text-white"
+          class="text-content mb-4 text-3xl font-extrabold tracking-tight sm:mb-6 sm:text-5xl md:text-6xl"
         >
-          Welcome to <span class="text-brand-600">Lumina Docs</span>
+          Welcome to <span class="text-primary-600">{{ brand.title }}</span>
         </h1>
         <p
-          class="mx-auto max-w-2xl px-4 text-lg leading-relaxed text-slate-500 sm:text-xl sm:leading-7 dark:text-slate-400"
+          class="text-content-muted mx-auto max-w-2xl px-4 text-lg leading-relaxed sm:text-xl sm:leading-7"
         >
-          The central knowledge base for technical processes, architecture, and coding standards.
-          Everything you need to build at Lumina.
+          {{ brand.description }}
         </p>
       </div>
 
@@ -27,25 +26,25 @@
           <RouterLink
             v-if="section.path"
             :to="`/docs/${section.path}`"
-            class="group relative rounded-2xl border border-slate-200 bg-white p-6 transition-all duration-300 hover:shadow-xl dark:border-slate-800 dark:bg-slate-900"
+            class="group bg-surface relative rounded-2xl border border-slate-200 p-6 transition-all duration-300 hover:shadow-xl dark:border-slate-800"
           >
             <div
-              class="group-hover:bg-brand-50 dark:group-hover:bg-brand-900/40 mb-4 flex h-12 w-12 items-center justify-center rounded-xl transition-colors sm:h-16 sm:w-16"
+              class="group-hover:bg-primary-50 dark:group-hover:bg-primary-900/40 mb-4 flex h-12 w-12 items-center justify-center rounded-xl transition-colors sm:h-16 sm:w-16"
               :class="section.bgClass"
             >
               <component
                 :is="section.icon"
-                class="group-hover:text-brand-600 dark:group-hover:text-brand-400 h-6 w-6 sm:h-8 sm:w-8"
+                class="group-hover:text-primary-600 dark:group-hover:text-primary-400 h-6 w-6 sm:h-8 sm:w-8"
                 :class="section.textClass"
               />
             </div>
             <h3
-              class="group-hover:text-brand-700 dark:group-hover:text-brand-400 mb-2 text-lg font-bold text-slate-900 sm:text-xl dark:text-white"
+              class="group-hover:text-primary-700 dark:group-hover:text-content text-content mb-2 text-lg font-bold sm:text-xl"
             >
               {{ section.title }}
             </h3>
             <div
-              class="group-hover:text-brand-600 dark:group-hover:text-brand-400 flex items-center text-sm font-medium text-slate-400 transition-colors dark:text-slate-500"
+              class="group-hover:text-primary-600 dark:group-hover:text-primary-400 flex items-center text-sm font-medium text-slate-400 transition-colors dark:text-slate-500"
             >
               Explore
               <ArrowRight
@@ -55,7 +54,7 @@
           </RouterLink>
           <div
             v-else
-            class="group relative cursor-not-allowed rounded-2xl border border-slate-200 bg-white p-6 opacity-70 dark:border-slate-800 dark:bg-slate-900"
+            class="group bg-surface relative cursor-not-allowed rounded-2xl border border-slate-200 p-6 opacity-70 dark:border-slate-800"
           >
             <div
               class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl transition-colors sm:h-16 sm:w-16"
@@ -67,7 +66,7 @@
                 :class="section.textClass"
               />
             </div>
-            <h3 class="mb-2 text-lg font-bold text-slate-900 sm:text-xl dark:text-white">
+            <h3 class="text-content mb-2 text-lg font-bold sm:text-xl">
               {{ section.title }}
             </h3>
             <div class="flex items-center text-sm font-medium text-slate-400 dark:text-slate-500">
@@ -83,18 +82,14 @@
           <div class="rounded-lg bg-indigo-100 p-2 dark:bg-indigo-900/30">
             <Hash class="h-5 w-5 text-indigo-600 dark:text-indigo-400" />
           </div>
-          <h2 class="text-xl font-bold text-slate-900 sm:text-2xl dark:text-white">
-            Browse by Topic
-          </h2>
+          <h2 class="text-content text-xl font-bold sm:text-2xl">Browse by Topic</h2>
         </div>
 
         <div
-          class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-8 dark:border-slate-800 dark:bg-slate-900"
+          class="bg-surface rounded-2xl border border-slate-200 p-5 sm:p-8 dark:border-slate-800"
         >
           <div class="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-            <div class="text-sm text-slate-500 dark:text-slate-400">
-              Select a topic to filter documentation.
-            </div>
+            <div class="text-content-muted text-sm">Select a topic to filter documentation.</div>
             <div
               class="flex w-full flex-col items-stretch gap-3 sm:max-w-md sm:flex-row sm:items-center"
             >
@@ -107,12 +102,12 @@
                   type="text"
                   aria-label="Find a topic"
                   placeholder="Find a topic..."
-                  class="focus:ring-brand-500/20 focus:border-brand-500 w-full rounded-lg border border-slate-200 bg-white py-2 ps-9 pe-4 text-sm text-slate-900 transition-all placeholder:text-slate-400 focus:ring-2 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:placeholder:text-slate-500"
+                  class="focus:ring-primary-500/20 focus:border-primary-500 text-content w-full rounded-lg border border-slate-200 bg-white py-2 ps-9 pe-4 text-sm transition-all placeholder:text-slate-400 focus:ring-2 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:placeholder:text-slate-500"
                 />
               </div>
               <RouterLink
                 to="/tags"
-                class="text-brand-600 dark:text-brand-400 bg-brand-50 dark:bg-brand-900/30 border-brand-100 dark:border-brand-800 hover:bg-brand-100 dark:hover:bg-brand-900/50 flex items-center justify-center gap-2 rounded-lg border px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors"
+                class="text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-900/30 border-primary-100 dark:border-primary-800 hover:bg-primary-100 dark:hover:bg-primary-900/50 flex items-center justify-center gap-2 rounded-lg border px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors"
               >
                 <Tag class="h-4 w-4" />
                 Full Topic Browser
@@ -130,7 +125,7 @@
                 class="rounded-full px-3 py-1.5 text-xs font-medium transition-all duration-200 sm:px-4 sm:py-2 sm:text-sm"
                 :class="
                   activeTag === tag
-                    ? 'bg-brand-600 scale-105 text-white shadow-md'
+                    ? 'bg-primary-600 scale-105 text-white shadow-md'
                     : 'bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 dark:bg-slate-800 dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-white'
                 "
                 @click="activeTag = activeTag === tag ? null : tag"
@@ -146,7 +141,7 @@
           <button
             v-if="!tagSearch && allTags.length > 10"
             type="button"
-            class="hover:text-brand-600 dark:hover:text-brand-400 flex w-full items-center justify-center gap-1.5 border-t border-dashed border-slate-100 py-2 text-sm font-medium text-slate-400 transition-colors dark:border-slate-800 dark:text-slate-600"
+            class="hover:text-primary-600 dark:hover:text-primary-400 flex w-full items-center justify-center gap-1.5 border-t border-dashed border-slate-100 py-2 text-sm font-medium text-slate-400 transition-colors dark:border-slate-800 dark:text-slate-600"
             @click="showAllTags = !showAllTags"
           >
             <template v-if="showAllTags">Show Less <ChevronUp class="h-4 w-4" /></template>
@@ -165,11 +160,11 @@
                 <h3
                   class="flex items-center gap-2 text-lg font-semibold text-slate-800 dark:text-white"
                 >
-                  <Tag class="text-brand-500 h-4 w-4" />
+                  <Tag class="text-primary-500 h-4 w-4" />
                   Pages tagged with
-                  <span class="text-brand-600 dark:text-brand-400">"{{ activeTag }}"</span>
+                  <span class="text-primary-600 dark:text-primary-400">"{{ activeTag }}"</span>
                 </h3>
-                <p class="text-xs text-slate-500 dark:text-slate-400">
+                <p class="text-content-muted text-xs">
                   Showing {{ filteredByTag.length }} results.
                 </p>
               </div>
@@ -189,7 +184,7 @@
                 v-for="doc in filteredByTag"
                 :key="doc.id"
                 :to="`/docs/${doc.id}`"
-                class="hover:border-brand-300 dark:hover:border-brand-500 group block rounded-xl border border-slate-200 bg-slate-50/50 p-4 transition-all hover:bg-white hover:shadow-sm dark:border-slate-700 dark:bg-slate-800/20 dark:hover:bg-slate-800"
+                class="hover:border-primary-300 dark:hover:border-primary-500 group block rounded-xl border border-slate-200 bg-slate-50/50 p-4 transition-all hover:bg-white hover:shadow-sm dark:border-slate-700 dark:bg-slate-800/20 dark:hover:bg-slate-800"
               >
                 <div class="mb-2 flex items-start justify-between">
                   <div class="flex items-center gap-2">
@@ -199,7 +194,7 @@
                       class="h-4 w-4 text-slate-400 dark:text-slate-500"
                     />
                     <span
-                      class="text-brand-600 dark:text-brand-400 bg-brand-50 dark:bg-brand-900/40 rounded px-2 py-0.5 text-[10px] font-semibold"
+                      class="text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-900/40 rounded px-2 py-0.5 text-[10px] font-semibold"
                     >
                       {{ doc.category }}
                     </span>
@@ -207,11 +202,11 @@
                   <Pin v-if="doc.pinned" class="h-3 w-3 fill-current text-amber-500" />
                 </div>
                 <h4
-                  class="group-hover:text-brand-700 dark:group-hover:text-brand-400 mb-1 font-bold text-slate-800 dark:text-white"
+                  class="group-hover:text-primary-700 dark:group-hover:text-primary-400 mb-1 font-bold text-slate-800 dark:text-white"
                 >
                   {{ doc.title }}
                 </h4>
-                <p class="line-clamp-2 text-xs text-slate-500 dark:text-slate-400">
+                <p class="text-content-muted line-clamp-2 text-xs">
                   {{ doc.summary }}
                 </p>
               </RouterLink>
@@ -229,9 +224,7 @@
               <div class="rounded-lg bg-blue-100 p-2 dark:bg-blue-900/30">
                 <Clock class="h-5 w-5 text-blue-600 dark:text-blue-400" />
               </div>
-              <h2 class="text-xl font-bold text-slate-900 sm:text-2xl dark:text-white">
-                Recently Updated
-              </h2>
+              <h2 class="text-content text-xl font-bold sm:text-2xl">Recently Updated</h2>
             </div>
             <span
               class="hidden text-xs font-semibold tracking-wider text-slate-400 uppercase sm:inline-block dark:text-slate-500"
@@ -244,7 +237,7 @@
               v-for="doc in recentDocs"
               :key="doc.id"
               :to="`/docs/${doc.id}`"
-              class="group flex items-start gap-4 rounded-xl border border-slate-100 bg-white p-4 shadow-sm transition-all hover:border-blue-200 hover:bg-blue-50/30 dark:border-slate-800 dark:bg-slate-900"
+              class="group bg-surface dark:hover:bg-surface flex items-start gap-4 rounded-xl border border-slate-100 p-4 shadow-sm transition-all hover:border-blue-200 hover:bg-blue-50/30 dark:border-slate-800"
             >
               <div class="min-w-0 flex-1">
                 <h4
@@ -277,9 +270,7 @@
               <div class="rounded-lg bg-amber-100 p-2 dark:bg-amber-900/30">
                 <Pin class="h-5 w-5 text-amber-600 dark:text-amber-400" />
               </div>
-              <h2 class="text-xl font-bold text-slate-900 sm:text-2xl dark:text-white">
-                Pinned Pages
-              </h2>
+              <h2 class="text-content text-xl font-bold sm:text-2xl">Pinned Pages</h2>
             </div>
             <span
               class="hidden text-xs font-semibold tracking-wider text-slate-400 uppercase sm:inline-block dark:text-slate-500"
@@ -292,7 +283,7 @@
               v-for="doc in pinnedDocs"
               :key="doc.id"
               :to="`/docs/${doc.id}`"
-              class="group flex items-center justify-between rounded-xl border border-slate-100 bg-white p-4 shadow-sm transition-all hover:border-amber-200 hover:bg-amber-50/30 dark:border-slate-800 dark:bg-slate-900"
+              class="group bg-surface dark:hover:bg-surface flex items-center justify-between rounded-xl border border-slate-100 p-4 shadow-sm transition-all hover:border-amber-200 hover:bg-amber-50/30 dark:border-slate-800"
             >
               <div class="flex min-w-0 items-center gap-3">
                 <div
@@ -319,6 +310,7 @@
 </template>
 
 <script setup lang="ts">
+  import { brand } from '@/branding';
   import { computed, ref } from 'vue';
   import {
     ArrowRight,

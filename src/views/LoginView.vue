@@ -1,19 +1,13 @@
 <template>
-  <div
-    class="flex min-h-screen flex-col items-center justify-center bg-slate-50 p-4 dark:bg-slate-950"
-  >
+  <div class="bg-background-alt flex min-h-screen flex-col items-center justify-center p-4">
     <div
-      class="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-xl dark:border-slate-800 dark:bg-slate-900"
+      class="bg-surface w-full max-w-md rounded-2xl border border-slate-200 p-8 shadow-xl dark:border-slate-800"
     >
       <div class="mb-8 flex flex-col items-center justify-center">
-        <div
-          class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-linear-to-br/srgb from-amber-400 to-orange-500 shadow-lg shadow-amber-500/30"
-        >
-          <LuminaLogo class="h-6 w-6 text-white" />
-        </div>
-        <h1 class="text-2xl font-bold text-slate-900 dark:text-white">Welcome to Lumina</h1>
-        <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">
-          Sign in to view and edit documentation
+        <BrandMark size="lg" class="mb-4" />
+        <h1 class="text-content text-2xl font-bold">Welcome to {{ brand.name }}</h1>
+        <p class="text-content-muted mt-2 text-sm">
+          {{ brand.tagline }}
         </p>
       </div>
 
@@ -40,7 +34,7 @@
             v-model="email"
             type="email"
             required
-            class="focus:ring-brand-500/50 focus:border-brand-500 w-full rounded-lg border border-slate-300 bg-slate-50 px-4 py-2.5 text-slate-900 transition-colors focus:ring-2 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+            class="focus:ring-primary-500/50 focus:border-primary-500 bg-background-alt w-full rounded-lg border border-slate-300 px-4 py-2.5 text-slate-900 transition-colors focus:ring-2 focus:outline-none dark:border-slate-700 dark:text-slate-100"
             placeholder="you@example.com"
           />
         </div>
@@ -54,13 +48,13 @@
             v-model="password"
             type="password"
             required
-            class="focus:ring-brand-500/50 focus:border-brand-500 w-full rounded-lg border border-slate-300 bg-slate-50 px-4 py-2.5 text-slate-900 transition-colors focus:ring-2 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+            class="focus:ring-primary-500/50 focus:border-primary-500 bg-background-alt w-full rounded-lg border border-slate-300 px-4 py-2.5 text-slate-900 transition-colors focus:ring-2 focus:outline-none dark:border-slate-700 dark:text-slate-100"
             placeholder="••••••••"
           />
           <button
             type="button"
             :disabled="loading || !auth.isReady"
-            class="text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300 self-end text-sm transition-colors"
+            class="text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 self-end text-sm transition-colors"
             @click="handleResetPassword"
           >
             Forgot Password?
@@ -70,7 +64,7 @@
         <button
           type="submit"
           :disabled="loading || !auth.isReady"
-          class="bg-brand-600 hover:bg-brand-700 shadow-brand-500/20 mt-4 w-full rounded-lg py-3 font-semibold text-white shadow-md transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+          class="bg-primary-600 hover:bg-primary-700 shadow-primary-500/20 mt-4 w-full rounded-lg py-3 font-semibold text-white shadow-md transition-colors disabled:cursor-not-allowed disabled:opacity-50"
         >
           {{ loading ? 'Processing...' : 'Sign In' }}
         </button>
@@ -85,7 +79,7 @@
         >
           {{ loading ? 'Signing in...' : 'Demo Login (Editor)' }}
         </button>
-        <p class="mt-2 text-center text-xs text-slate-500 dark:text-slate-400">
+        <p class="text-content-muted mt-2 text-center text-xs">
           Try editing and staging changes without creating real pull requests.
         </p>
       </div>
@@ -101,7 +95,8 @@
     signInWithCustomToken,
     signInWithEmailAndPassword,
   } from 'firebase/auth';
-  import LuminaLogo from '@/components/Shared/LuminaLogo.vue';
+  import BrandMark from '@/components/Shared/BrandMark.vue';
+  import { brand } from '@/branding';
   import { demoLogin } from '@/services/admin.service';
   import { auth as firebaseAuth } from '@/services/firebase.service';
   import { useAuthStore } from '@/stores/auth.store';

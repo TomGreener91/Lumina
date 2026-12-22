@@ -4,7 +4,7 @@
       class="group flex items-center border-s-2 py-1.5 pe-3 transition-colors duration-200"
       :class="
         isActive
-          ? 'border-brand-500 bg-brand-50/50 dark:bg-brand-900/40'
+          ? 'border-primary-500 bg-primary-50/50 dark:bg-primary-900/40'
           : 'border-transparent hover:border-slate-300 dark:hover:border-slate-700'
       "
       :style="{ paddingInlineStart: `${depth * 16 + 12}px` }"
@@ -28,7 +28,7 @@
         class="flex flex-1 items-center gap-2 truncate text-sm"
         :class="
           isActive
-            ? 'text-brand-700 dark:text-brand-400 font-medium'
+            ? 'text-primary-700 dark:text-primary-400 font-medium'
             : 'text-slate-600 group-hover:text-slate-900 dark:text-slate-400 dark:group-hover:text-slate-200'
         "
         @click="handleLinkClick"
@@ -38,13 +38,13 @@
             :is="customIcon"
             v-if="customIcon"
             class="h-4 w-4"
-            :class="isActive ? 'text-brand-600' : customTextColor"
+            :class="isActive ? 'text-primary-600' : customTextColor"
           />
           <component
             :is="isOpen ? FolderOpen : Folder"
             v-else
             class="h-4 w-4"
-            :class="isActive ? 'text-brand-500' : 'text-slate-400 dark:text-slate-600'"
+            :class="isActive ? 'text-primary-500' : 'text-slate-400 dark:text-slate-600'"
           />
         </template>
         <template v-else>
@@ -52,14 +52,14 @@
             :is="customIcon"
             v-if="customIcon"
             class="h-4 w-4 opacity-90"
-            :class="isActive ? 'text-brand-600' : customTextColor"
+            :class="isActive ? 'text-primary-600' : customTextColor"
           />
           <div
             v-else
             class="h-1.5 w-1.5 rounded-full"
             :class="
               isActive
-                ? 'bg-brand-500'
+                ? 'bg-primary-500'
                 : 'bg-slate-300 group-hover:bg-slate-400 dark:bg-slate-700 dark:group-hover:bg-slate-400'
             "
           />
