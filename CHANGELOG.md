@@ -1,3 +1,16 @@
+# [2.1.0](https://github.com/TomGreener91/Lumina/compare/v2.0.0...v2.1.0) (2026-12-22)
+
+### Bug Fixes
+
+- **branding:** keep dark hover colours, apply radius everywhere and require SVG namespace ([f72cfeb](https://github.com/TomGreener91/Lumina/commit/f72cfebe98e75ace734d34060cab9bbec51d5ace))
+
+### Features
+
+- **branding:** apply instance name, wording and icons ([f01dcf9](https://github.com/TomGreener91/Lumina/commit/f01dcf98be2abed5f512ac5751ad116f59b5c428))
+- **branding:** generate theme overrides ([a28a153](https://github.com/TomGreener91/Lumina/commit/a28a153a03abdc1394181c2e414dc79d4826b9b3))
+- **branding:** read and validate instance branding ([229ac20](https://github.com/TomGreener91/Lumina/commit/229ac205587d04b6661d6e229d5b427702e2706a))
+- **branding:** support branding in instance deploys ([aea448c](https://github.com/TomGreener91/Lumina/commit/aea448c0730a83c6b73f8c455535d83fde07cfa9))
+
 # [2.0.0](https://github.com/TomGreener91/Lumina/compare/v1.0.0...v2.0.0) (2026-12-22)
 
 ### Bug Fixes
