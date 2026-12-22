@@ -8,7 +8,7 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
-dist
+**/dist
 dist-ssr
 *.local
 
@@ -28,3 +28,10 @@ dist-ssr
 
 # Firebase cache
 .firebase
+
+# Local agent / assistant directories
+.antigravitycli/
+
+# Health Check Report
+health-report.md
+health-report.json

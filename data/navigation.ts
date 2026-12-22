@@ -1,5 +1,5 @@
 // Auto-generated
-import { NavItem } from '../types';
+import type { NavItem } from '../src/types';
 
 export const navigationTree: NavItem[] = [
   {
