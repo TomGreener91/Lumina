@@ -10,7 +10,7 @@
         class="flex items-center justify-between border-b border-slate-100 bg-slate-50 px-6 py-4 dark:border-slate-800 dark:bg-slate-950/30"
       >
         <div class="flex items-center gap-2">
-          <GitPullRequest class="text-brand-600 h-5 w-5" />
+          <GitPullRequest class="text-primary-600 h-5 w-5" />
           <h3 class="font-bold text-slate-800 dark:text-white">Workspace Staging Area</h3>
         </div>
         <button
@@ -65,7 +65,7 @@
             :href="prUrl"
             target="_blank"
             rel="noopener noreferrer"
-            class="text-brand-600 mt-2 inline-block font-semibold hover:underline"
+            class="text-primary-600 mt-2 inline-block font-semibold hover:underline"
           >
             View Pull Request on GitHub
           </a>
@@ -134,7 +134,7 @@
                 v-model="commitMessage"
                 :disabled="workspace.isPublishing"
                 placeholder="Briefly describe your bulk changes..."
-                class="focus:border-brand-500 h-20 w-full resize-none rounded-lg border px-4 py-2 text-sm outline-none disabled:opacity-50 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                class="focus:border-primary-500 h-20 w-full resize-none rounded-lg border px-4 py-2 text-sm outline-none disabled:opacity-50 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
               />
             </div>
           </div>
@@ -156,7 +156,7 @@
         <button
           type="button"
           :disabled="workspace.isPublishing || workspace.stagedChanges.length === 0"
-          class="bg-brand-600 hover:bg-brand-700 flex items-center gap-2 rounded-lg px-6 py-2 text-sm font-bold text-white shadow-sm transition-all disabled:opacity-50"
+          class="bg-primary-600 hover:bg-primary-700 flex items-center gap-2 rounded-lg px-6 py-2 text-sm font-bold text-white shadow-sm transition-all disabled:opacity-50"
           @click="handlePublish"
         >
           <Loader2 v-if="workspace.isPublishing" class="h-4 w-4 animate-spin" />

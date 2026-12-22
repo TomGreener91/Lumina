@@ -3,10 +3,16 @@ import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
 
-const TOKENS = ['bg-surface', 'bg-page', 'bg-page-alt', 'text-heading', 'text-muted'];
+const TOKENS = [
+  'bg-surface',
+  'bg-background',
+  'bg-background-alt',
+  'text-content',
+  'text-content-muted',
+];
 
 /** A token carries its dark value in one class, so a plain hover would now override it in dark mode. */
-void test('hover and focus styles keep their dark-mode value beside brand tokens', () => {
+void test('hover and focus styles keep their dark-mode value beside theme tokens', () => {
   const offenders: string[] = [];
   for (const file of readdirSync('src', { recursive: true, encoding: 'utf8' })) {
     if (!/\.(vue|ts)$/.test(file)) continue;
@@ -20,14 +26,14 @@ void test('hover and focus styles keep their dark-mode value beside brand tokens
           if (
             !match ||
             !new RegExp(
-              `^${property}-(brand|amber|red|blue|emerald|purple|indigo|slate|white)`,
+              `^${property}-(primary|amber|red|blue|emerald|purple|indigo|slate|white)`,
             ).test(match[2])
           ) {
             continue;
           }
           const covered = classes.some(
             (c) =>
-              c.startsWith(`dark:${match[1]}${property}-`) && !/-brand-(200|300|400|800)/.test(c),
+              c.startsWith(`dark:${match[1]}${property}-`) && !/-primary-(200|300|400|800)/.test(c),
           );
           if (!covered) offenders.push(`${file}: ${token} ${name}`);
         }

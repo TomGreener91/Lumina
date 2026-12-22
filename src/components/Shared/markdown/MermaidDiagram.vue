@@ -8,7 +8,7 @@
 
   <template v-else>
     <div
-      class="custom-scrollbar group hover:border-brand-500/50 hover:shadow-brand-500/5 relative my-8 cursor-zoom-in overflow-x-auto rounded-2xl border border-slate-100 bg-white p-8 shadow-sm transition-all hover:shadow-lg dark:border-slate-800 dark:bg-slate-900/20"
+      class="custom-scrollbar group hover:border-primary-500/50 hover:shadow-primary-500/5 relative my-8 cursor-zoom-in overflow-x-auto rounded-2xl border border-slate-100 bg-white p-8 shadow-sm transition-all hover:shadow-lg dark:border-slate-800 dark:bg-slate-900/20"
       role="button"
       tabindex="0"
       @click="isExpanded = true"

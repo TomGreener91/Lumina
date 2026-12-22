@@ -6,7 +6,7 @@
       :type="visible ? 'text' : 'password'"
       required
       :minlength="minlength"
-      class="focus:ring-brand-500/50 focus:border-brand-500 bg-page-alt w-full rounded-lg border border-slate-300 px-4 py-2.5 pe-10 text-slate-900 transition-colors focus:ring-2 focus:outline-none dark:border-slate-700 dark:text-slate-100"
+      class="focus:ring-primary-500/50 focus:border-primary-500 bg-background-alt w-full rounded-lg border border-slate-300 px-4 py-2.5 pe-10 text-slate-900 transition-colors focus:ring-2 focus:outline-none dark:border-slate-700 dark:text-slate-100"
       :placeholder="placeholder"
     />
     <button

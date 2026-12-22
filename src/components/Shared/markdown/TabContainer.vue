@@ -13,7 +13,7 @@
         class="border-b-2 px-6 py-3 text-sm font-semibold whitespace-nowrap transition-all"
         :class="
           activeTab === idx
-            ? 'border-brand-500 text-brand-600 bg-surface'
+            ? 'border-primary-500 text-primary-600 bg-surface'
             : 'border-transparent text-slate-500 hover:bg-slate-100/50 hover:text-slate-700'
         "
         @click="activeTab = idx"

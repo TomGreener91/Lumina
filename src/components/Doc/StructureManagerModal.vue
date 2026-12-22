@@ -53,7 +53,7 @@
                 class="flex flex-1 cursor-pointer items-center gap-3 rounded-lg border p-3 transition-all"
                 :class="
                   createType === option.value
-                    ? 'border-brand-500 bg-brand-50 ring-brand-500 ring-1'
+                    ? 'border-primary-500 bg-primary-50 ring-primary-500 ring-1'
                     : 'border-slate-200 hover:border-slate-300'
                 "
               >
@@ -66,7 +66,7 @@
                   class="sr-only"
                 />
                 <div
-                  class="text-brand-600 rounded border border-slate-100 bg-white p-1.5 shadow-sm"
+                  class="text-primary-600 rounded border border-slate-100 bg-white p-1.5 shadow-sm"
                 >
                   <component :is="option.icon" class="h-5 w-5" />
                 </div>
@@ -82,7 +82,7 @@
               v-model="newTitle"
               type="text"
               required
-              class="focus:ring-brand-500 w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-transparent focus:ring-2"
+              class="focus:ring-primary-500 w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-transparent focus:ring-2"
               :placeholder="
                 createType === 'file' ? 'e.g., Advanced Configuration' : 'e.g., API Reference'
               "
@@ -95,7 +95,7 @@
               <select
                 :id="`${formId}-parent`"
                 v-model="createParent"
-                class="focus:ring-brand-500 w-full appearance-none rounded-lg border border-slate-300 bg-white py-2 ps-9 pe-3 outline-none focus:ring-2"
+                class="focus:ring-primary-500 w-full appearance-none rounded-lg border border-slate-300 bg-white py-2 ps-9 pe-3 outline-none focus:ring-2"
               >
                 <option value="root">/ (Root)</option>
                 <option v-for="folder in folderOptions" :key="folder.key" :value="folder.value">
@@ -109,7 +109,7 @@
           <button
             type="submit"
             :disabled="isLoading"
-            class="bg-brand-600 hover:bg-brand-700 mt-4 flex w-full items-center justify-center gap-2 rounded-lg py-2.5 font-medium text-white transition-colors"
+            class="bg-primary-600 hover:bg-primary-700 mt-4 flex w-full items-center justify-center gap-2 rounded-lg py-2.5 font-medium text-white transition-colors"
           >
             <Loader2 v-if="isLoading" class="h-4 w-4 animate-spin" />
             <template v-else>Create Item</template>
@@ -173,11 +173,11 @@
   defineProps<{ isOpen: boolean }>();
   const emit = defineEmits<{ close: [] }>();
 
-  const ACTIVE_TAB = 'text-brand-600 border-b-2 border-brand-600 bg-brand-50/50';
+  const ACTIVE_TAB = 'text-primary-600 border-b-2 border-primary-600 bg-primary-50/50';
   const INACTIVE_TAB = 'text-slate-500 hover:bg-slate-50';
   const LABEL = 'block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1';
   const SELECT =
-    'w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-500 outline-none bg-white';
+    'w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary-500 outline-none bg-white';
   const TYPE_OPTIONS = [
     { value: 'file', label: 'Page', icon: FilePlus },
     { value: 'folder', label: 'Folder', icon: FolderPlus },

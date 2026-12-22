@@ -13,7 +13,7 @@ import TabContainer from './markdown/TabContainer.vue';
 import MediaRenderer from './MediaRenderer.vue';
 
 const LINK_CLASS =
-  'text-brand-600 dark:text-brand-400 hover:underline decoration-brand-400/30 underline-offset-4';
+  'text-primary-600 dark:text-primary-400 hover:underline decoration-primary-400/30 underline-offset-4';
 
 /** Lumina's markdown dialect, rendered to VNodes. */
 export default defineComponent({
@@ -113,20 +113,20 @@ export default defineComponent({
                 {
                   key: start,
                   class:
-                    'px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-brand-600 dark:text-brand-400 font-mono text-[0.9em]',
+                    'px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-primary-600 dark:text-primary-400 font-mono text-[0.9em]',
                 },
                 [innerMatch.slice(1, -1)],
               ),
             );
           } else if (innerMatch.startsWith('***')) {
             parts.push(
-              h('strong', { key: start, class: 'font-bold italic text-heading' }, [
+              h('strong', { key: start, class: 'font-bold italic text-content' }, [
                 parseInlineStyles(innerMatch.slice(3, -3)),
               ]),
             );
           } else if (innerMatch.startsWith('**')) {
             parts.push(
-              h('strong', { key: start, class: 'font-bold text-heading' }, [
+              h('strong', { key: start, class: 'font-bold text-content' }, [
                 parseInlineStyles(innerMatch.slice(2, -2)),
               ]),
             );
@@ -261,7 +261,7 @@ export default defineComponent({
               {
                 key: `quote-${key}`,
                 class:
-                  'border-s-4 border-brand-500 ps-6 py-2 my-6 italic text-slate-500 text-xl font-light',
+                  'border-s-4 border-primary-500 ps-6 py-2 my-6 italic text-slate-500 text-xl font-light',
               },
               blockquoteContent.map((line, idx) =>
                 h('p', { key: idx, class: 'mb-2 last:mb-0' }, [parseInlineStyles(line)]),
@@ -386,7 +386,7 @@ export default defineComponent({
               {
                 key: idx,
                 id: headingId(h1Match[1]),
-                class: 'text-3xl sm:text-4xl font-extrabold text-heading mt-12 mb-6 scroll-mt-24',
+                class: 'text-3xl sm:text-4xl font-extrabold text-content mt-12 mb-6 scroll-mt-24',
               },
               h1Match[1].trim(),
             ),
@@ -405,7 +405,7 @@ export default defineComponent({
                 key: idx,
                 id: headingId(h2Match[1]),
                 class:
-                  'text-2xl sm:text-3xl font-extrabold text-heading mt-12 mb-6 border-b dark:border-slate-800 pb-4 scroll-mt-24',
+                  'text-2xl sm:text-3xl font-extrabold text-content mt-12 mb-6 border-b dark:border-slate-800 pb-4 scroll-mt-24',
               },
               h2Match[1].trim(),
             ),
@@ -423,7 +423,7 @@ export default defineComponent({
               {
                 key: idx,
                 id: headingId(h3Match[1]),
-                class: 'text-2xl font-bold text-heading mt-12 mb-6 scroll-mt-24',
+                class: 'text-2xl font-bold text-content mt-12 mb-6 scroll-mt-24',
               },
               h3Match[1].trim(),
             ),

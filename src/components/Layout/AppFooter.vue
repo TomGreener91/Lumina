@@ -1,16 +1,16 @@
 <template>
   <footer
-    class="bg-page text-muted flex-none border-t border-slate-200 text-xs dark:border-slate-800"
+    class="bg-background text-content-muted flex-none border-t border-slate-200 text-xs dark:border-slate-800"
   >
     <div
-      class="mx-auto flex max-w-[1920px] flex-wrap items-center justify-between gap-2 px-4 py-2 sm:px-6 lg:px-8"
+      class="mx-auto flex max-w-[1920px] flex-wrap items-center justify-between gap-2 px-4 py-2.5 sm:px-6 lg:px-8"
     >
       <span class="font-mono">Lumina v{{ currentVersion }}</span>
 
       <button
         v-if="updateAvailable && latestRelease"
         type="button"
-        class="text-brand-600 dark:text-brand-400 hover:bg-brand-50 dark:hover:bg-brand-500/10 inline-flex items-center gap-1.5 rounded-md px-2 py-1 font-medium transition-colors"
+        class="text-primary-600 dark:text-primary-400 hover:bg-primary-50 dark:hover:bg-primary-500/10 inline-flex items-center gap-1.5 rounded-md px-2 py-1 font-medium transition-colors"
         @click="isModalOpen = true"
       >
         <ArrowUpCircle class="h-3.5 w-3.5" />
@@ -30,10 +30,10 @@
       >
         <div class="flex items-start justify-between gap-3">
           <div>
-            <h2 id="lumina-update-title" class="text-heading text-base font-semibold">
+            <h2 id="lumina-update-title" class="text-content text-base font-semibold">
               New version available
             </h2>
-            <p class="text-muted mt-0.5 text-xs">
+            <p class="text-content-muted mt-0.5 text-xs">
               v{{ latestRelease.version }} is out (running v{{ currentVersion }})
             </p>
           </div>
@@ -65,7 +65,7 @@
 
           <button
             type="button"
-            class="bg-brand-600 hover:bg-brand-700 rounded-md px-3 py-1.5 text-sm font-medium text-white"
+            class="bg-primary-600 hover:bg-primary-700 rounded-md px-3 py-1.5 text-sm font-medium text-white"
             @click="dismiss"
           >
             Dismiss for v{{ latestRelease.version }}

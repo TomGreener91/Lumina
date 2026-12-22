@@ -26,7 +26,7 @@
           >
             <td class="px-6 py-4">
               <div class="flex items-center gap-2">
-                <span class="text-brand-600 dark:text-brand-400 font-mono text-sm font-bold">{{
+                <span class="text-primary-600 dark:text-primary-400 font-mono text-sm font-bold">{{
                   prop.name
                 }}</span>
                 <span v-if="prop.required" class="text-rose-500" title="Required"

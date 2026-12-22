@@ -10,7 +10,7 @@
         class="flex items-center justify-between border-b border-slate-100 bg-slate-50 px-6 py-4 dark:border-slate-800 dark:bg-slate-950/30"
       >
         <div class="flex items-center gap-2.5">
-          <UserPlus class="text-brand-600 dark:text-brand-400 h-5 w-5" />
+          <UserPlus class="text-primary-600 dark:text-primary-400 h-5 w-5" />
           <h3 class="font-bold text-slate-800 dark:text-white">
             {{ createdUser ? 'User Created' : 'Add New User' }}
           </h3>
@@ -50,15 +50,17 @@
           class="space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm dark:border-slate-800 dark:bg-slate-950/50"
         >
           <div class="flex justify-between gap-4">
-            <span class="text-muted">Email</span>
-            <span class="text-heading truncate font-medium">{{ createdUser.email }}</span>
+            <span class="text-content-muted">Email</span>
+            <span class="text-content truncate font-medium">{{ createdUser.email }}</span>
           </div>
           <div class="flex justify-between gap-4">
-            <span class="text-muted">Role</span>
-            <span class="text-heading font-semibold capitalize">{{ createdUser.role }}</span>
+            <span class="text-content-muted">Role</span>
+            <span class="text-content font-semibold capitalize">{{ createdUser.role }}</span>
           </div>
           <div class="border-t border-slate-200 pt-2 dark:border-slate-800">
-            <span class="text-muted mb-1.5 block text-xs font-semibold tracking-wider uppercase">
+            <span
+              class="text-content-muted mb-1.5 block text-xs font-semibold tracking-wider uppercase"
+            >
               Temporary Password
             </span>
             <div class="flex items-center gap-2">
@@ -107,7 +109,7 @@
           </button>
           <button
             type="button"
-            class="bg-brand-600 hover:bg-brand-700 rounded-lg px-5 py-2 text-sm font-semibold text-white transition-colors"
+            class="bg-primary-600 hover:bg-primary-700 rounded-lg px-5 py-2 text-sm font-semibold text-white transition-colors"
             @click="emit('close')"
           >
             Done
@@ -136,7 +138,7 @@
             type="email"
             required
             placeholder="teammate@company.com"
-            class="focus:ring-brand-500/40 focus:border-brand-500 bg-page-alt w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:ring-2 focus:outline-none dark:border-slate-700 dark:text-slate-100"
+            class="focus:ring-primary-500/40 focus:border-primary-500 bg-background-alt w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:ring-2 focus:outline-none dark:border-slate-700 dark:text-slate-100"
           />
         </div>
 
@@ -152,7 +154,7 @@
             v-model="displayName"
             type="text"
             placeholder="Alex Rivera"
-            class="focus:ring-brand-500/40 focus:border-brand-500 bg-page-alt w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:ring-2 focus:outline-none dark:border-slate-700 dark:text-slate-100"
+            class="focus:ring-primary-500/40 focus:border-primary-500 bg-background-alt w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:ring-2 focus:outline-none dark:border-slate-700 dark:text-slate-100"
           />
         </div>
 
@@ -168,7 +170,7 @@
               class="flex cursor-pointer items-start gap-3 rounded-xl border p-3 transition-colors"
               :class="
                 role === option.value
-                  ? 'border-brand-500 bg-brand-50/50 dark:bg-brand-500/10'
+                  ? 'border-primary-500 bg-primary-50/50 dark:bg-primary-500/10'
                   : 'border-slate-200 hover:border-slate-300 dark:border-slate-800 dark:hover:border-slate-700'
               "
             >
@@ -178,13 +180,13 @@
                 type="radio"
                 name="role"
                 :value="option.value"
-                class="text-brand-600 focus:ring-brand-500 mt-0.5"
+                class="text-primary-600 focus:ring-primary-500 mt-0.5"
               />
               <div>
-                <p class="text-heading text-sm font-semibold">
+                <p class="text-content text-sm font-semibold">
                   {{ option.label }}
                 </p>
-                <p class="text-muted text-xs">{{ option.description }}</p>
+                <p class="text-content-muted text-xs">{{ option.description }}</p>
               </div>
             </label>
           </div>
@@ -197,7 +199,7 @@
             </p>
             <button
               type="button"
-              class="text-brand-600 dark:text-brand-400 flex items-center gap-1 text-xs font-medium hover:underline"
+              class="text-primary-600 dark:text-primary-400 flex items-center gap-1 text-xs font-medium hover:underline"
               @click="tempPassword = generateTempPassword()"
             >
               <RefreshCw class="h-3 w-3" />
@@ -220,7 +222,7 @@
             :id="`${formId}-must-change`"
             v-model="mustChangePassword"
             type="checkbox"
-            class="text-brand-600 focus:ring-brand-500 rounded border-slate-300 dark:border-slate-700"
+            class="text-primary-600 focus:ring-primary-500 rounded border-slate-300 dark:border-slate-700"
           />
           Require password change on first login
         </label>
@@ -237,7 +239,7 @@
           <button
             type="submit"
             :disabled="loading"
-            class="bg-brand-600 hover:bg-brand-700 flex items-center gap-2 rounded-lg px-5 py-2 text-sm font-semibold text-white shadow-sm transition-colors disabled:opacity-50"
+            class="bg-primary-600 hover:bg-primary-700 flex items-center gap-2 rounded-lg px-5 py-2 text-sm font-semibold text-white shadow-sm transition-colors disabled:opacity-50"
           >
             <Loader2 v-if="loading" class="h-4 w-4 animate-spin" />
             Create User

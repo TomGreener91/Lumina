@@ -1,5 +1,5 @@
 <template>
-  <div class="bg-page-alt flex min-h-screen flex-col items-center justify-center p-4">
+  <div class="bg-background-alt flex min-h-screen flex-col items-center justify-center p-4">
     <div
       class="bg-surface w-full max-w-md rounded-2xl border border-slate-200 p-8 shadow-xl dark:border-slate-800"
     >
@@ -11,8 +11,8 @@
           <ShieldAlert class="h-3.5 w-3.5" />
           Password Update Required
         </div>
-        <h1 class="text-heading text-2xl font-bold">Set a New Password</h1>
-        <p class="text-muted mt-2 text-sm">
+        <h1 class="text-content text-2xl font-bold">Set a New Password</h1>
+        <p class="text-content-muted mt-2 text-sm">
           An administrator requires you to replace your temporary password for
           <span class="font-medium text-slate-700 dark:text-slate-200">{{ auth.user?.email }}</span>
           before continuing.
@@ -62,7 +62,7 @@
             :type="showNewPassword ? 'text' : 'password'"
             required
             minlength="8"
-            class="focus:ring-brand-500/50 focus:border-brand-500 bg-page-alt w-full rounded-lg border border-slate-300 px-4 py-2.5 text-slate-900 transition-colors focus:ring-2 focus:outline-none dark:border-slate-700 dark:text-slate-100"
+            class="focus:ring-primary-500/50 focus:border-primary-500 bg-background-alt w-full rounded-lg border border-slate-300 px-4 py-2.5 text-slate-900 transition-colors focus:ring-2 focus:outline-none dark:border-slate-700 dark:text-slate-100"
             placeholder="Re-enter your new password"
           />
         </div>
@@ -70,7 +70,7 @@
         <button
           type="submit"
           :disabled="loading || !auth.isReady"
-          class="bg-brand-600 hover:bg-brand-700 shadow-brand-500/20 mt-2 flex w-full items-center justify-center gap-2 rounded-lg py-3 font-semibold text-white shadow-md transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+          class="bg-primary-600 hover:bg-primary-700 shadow-primary-500/20 mt-2 flex w-full items-center justify-center gap-2 rounded-lg py-3 font-semibold text-white shadow-md transition-colors disabled:cursor-not-allowed disabled:opacity-50"
         >
           <Loader2 v-if="loading" class="h-4 w-4 animate-spin" />
           <KeyRound v-else class="h-4 w-4" />

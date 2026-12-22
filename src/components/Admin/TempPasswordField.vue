@@ -7,7 +7,7 @@
         aria-label="Temporary password"
         required
         minlength="8"
-        class="focus:ring-brand-500/40 focus:border-brand-500 bg-page-alt w-full rounded-lg border border-slate-300 px-3.5 py-2 pe-10 font-mono text-sm text-slate-900 focus:ring-2 focus:outline-none dark:border-slate-700 dark:text-slate-100"
+        class="focus:ring-primary-500/40 focus:border-primary-500 bg-background-alt w-full rounded-lg border border-slate-300 px-3.5 py-2 pe-10 font-mono text-sm text-slate-900 focus:ring-2 focus:outline-none dark:border-slate-700 dark:text-slate-100"
       />
       <button
         type="button"

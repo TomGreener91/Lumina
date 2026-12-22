@@ -5,7 +5,7 @@
 
   <div v-else-if="currentDoc" class="relative flex h-full flex-col overflow-hidden">
     <div
-      class="bg-brand-500 absolute start-0 top-0 z-50 h-0.5 transition-all duration-75"
+      class="bg-primary-500 absolute start-0 top-0 z-50 h-0.5 transition-all duration-75"
       :style="{ width: `${scrollProgress}%` }"
     />
     <div class="flex min-h-0 w-full flex-1">
@@ -16,9 +16,9 @@
       >
         <article class="mx-auto w-full max-w-4xl lg:mx-0 xl:max-w-5xl 2xl:max-w-6xl">
           <nav
-            class="no-scrollbar text-muted mb-6 flex items-center gap-2 overflow-x-auto text-xs whitespace-nowrap sm:text-sm"
+            class="no-scrollbar text-content-muted mb-6 flex items-center gap-2 overflow-x-auto text-xs whitespace-nowrap sm:text-sm"
           >
-            <RouterLink to="/" aria-label="Home" class="hover:text-brand-600 flex-shrink-0"
+            <RouterLink to="/" aria-label="Home" class="hover:text-primary-600 flex-shrink-0"
               ><Home class="h-4 w-4"
             /></RouterLink>
             <template v-for="(item, index) in breadcrumbs" :key="item.path">
@@ -29,7 +29,7 @@
                 :class="
                   index === breadcrumbs.length - 1
                     ? 'font-semibold text-slate-900 dark:text-slate-100'
-                    : 'hover:text-brand-600'
+                    : 'hover:text-primary-600'
                 "
                 >{{ item.title }}</RouterLink
               >
@@ -38,7 +38,7 @@
           <header class="mb-10 border-b border-slate-200 pb-8 dark:border-slate-800">
             <div class="mb-5 flex flex-wrap items-center gap-4">
               <span
-                class="bg-brand-50 dark:bg-brand-500/10 text-brand-700 dark:text-brand-400 border-brand-200 dark:border-brand-500/30 rounded-full border px-2.5 py-0.5 text-xs font-bold"
+                class="bg-primary-50 dark:bg-primary-500/10 text-primary-700 dark:text-primary-400 border-primary-200 dark:border-primary-500/30 rounded-full border px-2.5 py-0.5 text-xs font-bold"
               >
                 {{ currentDoc.category }}
               </span>
@@ -47,7 +47,7 @@
               </div>
             </div>
             <h1
-              class="text-heading mb-5 text-3xl leading-tight font-extrabold tracking-tight sm:text-4xl sm:leading-10 md:text-5xl md:leading-none"
+              class="text-content mb-5 text-3xl leading-tight font-extrabold tracking-tight sm:text-4xl sm:leading-10 md:text-5xl md:leading-none"
             >
               {{ currentDoc.title }}
             </h1>
@@ -59,7 +59,7 @@
                 v-for="tag in currentDoc.tags"
                 :key="tag"
                 :to="`/tags/${tag}`"
-                class="hover:bg-brand-50 hover:text-brand-600 dark:hover:bg-brand-500/10 dark:hover:text-brand-400 hover:border-brand-200 dark:hover:border-brand-500/30 flex items-center gap-1.5 rounded-md border border-slate-200/50 bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600 transition-all dark:border-slate-700/50 dark:bg-slate-800/50 dark:text-slate-400"
+                class="hover:bg-primary-50 hover:text-primary-600 dark:hover:bg-primary-500/10 dark:hover:text-primary-400 hover:border-primary-200 dark:hover:border-primary-500/30 flex items-center gap-1.5 rounded-md border border-slate-200/50 bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600 transition-all dark:border-slate-700/50 dark:bg-slate-800/50 dark:text-slate-400"
               >
                 <Tag class="h-3 w-3 opacity-70" />
                 {{ tag }}
@@ -74,7 +74,7 @@
               class="scroll-mt-8"
             >
               <h2
-                class="text-heading mb-8 border-b pb-4 text-2xl font-extrabold sm:text-3xl dark:border-slate-800"
+                class="text-content mb-8 border-b pb-4 text-2xl font-extrabold sm:text-3xl dark:border-slate-800"
               >
                 {{ section.title }}
               </h2>
@@ -100,10 +100,10 @@
                     v-for="bl in currentDoc.backlinks"
                     :key="bl.id"
                     :to="`/docs/${bl.id}`"
-                    class="group hover:border-brand-200 flex items-center justify-between rounded-xl border border-slate-100 bg-slate-50 p-3 transition-all dark:border-slate-800 dark:bg-slate-900/40"
+                    class="group hover:border-primary-200 flex items-center justify-between rounded-xl border border-slate-100 bg-slate-50 p-3 transition-all dark:border-slate-800 dark:bg-slate-900/40"
                   >
                     <span
-                      class="group-hover:text-brand-600 dark:group-hover:text-brand-600 truncate text-sm font-semibold text-slate-700 transition-colors dark:text-slate-300"
+                      class="group-hover:text-primary-600 dark:group-hover:text-primary-600 truncate text-sm font-semibold text-slate-700 transition-colors dark:text-slate-300"
                       >{{ bl.title }}</span
                     >
                     <ArrowRight
@@ -123,11 +123,11 @@
                     v-for="rel in currentDoc.related"
                     :key="rel.id"
                     :to="`/docs/${rel.id}`"
-                    class="group hover:border-brand-200 flex items-center justify-between rounded-xl border border-slate-100 bg-slate-50 p-3 transition-all dark:border-slate-800 dark:bg-slate-900/40"
+                    class="group hover:border-primary-200 flex items-center justify-between rounded-xl border border-slate-100 bg-slate-50 p-3 transition-all dark:border-slate-800 dark:bg-slate-900/40"
                   >
                     <div class="flex min-w-0 flex-col">
                       <span
-                        class="group-hover:text-brand-600 dark:group-hover:text-brand-600 truncate text-sm font-bold text-slate-800 transition-colors dark:text-white"
+                        class="group-hover:text-primary-600 dark:group-hover:text-primary-600 truncate text-sm font-bold text-slate-800 transition-colors dark:text-white"
                         >{{ rel.title }}</span
                       >
                       <span class="mt-0.5 text-[10px] tracking-widest text-slate-400 uppercase">{{

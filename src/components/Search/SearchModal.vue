@@ -44,7 +44,7 @@
             <li v-for="(result, idx) in docs.searchResults" :key="idx">
               <button
                 type="button"
-                class="hover:bg-brand-50 group flex w-full items-start gap-3 px-4 py-3 text-start transition-colors duration-150 dark:hover:bg-slate-800/50"
+                class="hover:bg-primary-50 group flex w-full items-start gap-3 px-4 py-3 text-start transition-colors duration-150 dark:hover:bg-slate-800/50"
                 @click="handleNavigate(result.pageId, result.sectionId)"
               >
                 <div
@@ -52,7 +52,7 @@
                   :class="
                     result.sectionId
                       ? 'bg-slate-100 text-slate-500 dark:bg-slate-800'
-                      : 'bg-brand-100 dark:bg-brand-900 text-brand-600'
+                      : 'bg-primary-100 dark:bg-primary-900 text-primary-600'
                   "
                 >
                   <Hash v-if="result.sectionId" class="h-4 w-4" />
@@ -61,7 +61,7 @@
                 <div class="min-w-0 flex-1">
                   <div class="flex items-center gap-2">
                     <span
-                      class="group-hover:text-brand-700 dark:group-hover:text-brand-400 truncate font-semibold text-slate-800 dark:text-slate-200"
+                      class="group-hover:text-primary-700 dark:group-hover:text-primary-400 truncate font-semibold text-slate-800 dark:text-slate-200"
                     >
                       {{ result.pageTitle }}
                     </span>
@@ -97,7 +97,7 @@
             <span
               v-for="hint in ['Vue.js', 'Architecture', 'API']"
               :key="hint"
-              class="text-muted rounded border border-slate-200 bg-slate-100 px-2 py-1 font-mono text-xs dark:border-slate-700 dark:bg-slate-800"
+              class="text-content-muted rounded border border-slate-200 bg-slate-100 px-2 py-1 font-mono text-xs dark:border-slate-700 dark:bg-slate-800"
               >{{ hint }}</span
             >
           </div>

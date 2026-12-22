@@ -4,7 +4,7 @@
       <h5
         class="flex items-center gap-2 text-xs font-bold tracking-widest text-slate-400 uppercase"
       >
-        <span class="bg-brand-500 h-4 w-1 rounded-full"></span>
+        <span class="bg-primary-500 h-4 w-1 rounded-full"></span>
         On this page
       </h5>
     </div>
@@ -18,7 +18,7 @@
             :class="[
               indentClass(item.level),
               activeId === item.id
-                ? 'border-brand-500 text-brand-600 dark:text-brand-400 bg-brand-50/30 dark:bg-brand-900/10 font-bold'
+                ? 'border-primary-500 text-primary-600 dark:text-primary-400 bg-primary-50/30 dark:bg-primary-900/10 font-bold'
                 : 'border-transparent text-slate-500 hover:border-slate-200 hover:text-slate-900 dark:text-slate-500 dark:hover:border-slate-700 dark:hover:text-slate-200',
             ]"
             @click.prevent="scrollToHeading(item.id)"
@@ -34,25 +34,25 @@
       <button
         v-if="auth.canEdit"
         type="button"
-        class="hover:text-brand-600 dark:hover:text-muted group text-muted flex w-full items-center gap-2.5 text-start text-xs font-semibold transition-colors"
+        class="hover:text-primary-600 dark:hover:text-content-muted group text-content-muted flex w-full items-center gap-2.5 text-start text-xs font-semibold transition-colors"
         @click="router.push(`/edit/${doc.id}`)"
       >
         <div
-          class="group-hover:bg-brand-50 dark:group-hover:bg-brand-900/20 rounded-md bg-slate-50 p-1.5 transition-colors dark:bg-slate-900"
+          class="group-hover:bg-primary-50 dark:group-hover:bg-primary-900/20 rounded-md bg-slate-50 p-1.5 transition-colors dark:bg-slate-900"
         >
-          <Edit class="group-hover:text-brand-600 h-3.5 w-3.5 transition-colors" />
+          <Edit class="group-hover:text-primary-600 h-3.5 w-3.5 transition-colors" />
         </div>
         Edit this page
       </button>
       <button
         type="button"
-        class="group text-muted dark:hover:text-muted flex w-full items-center gap-2.5 text-start text-xs font-semibold transition-colors hover:text-red-500"
+        class="group text-content-muted dark:hover:text-content-muted flex w-full items-center gap-2.5 text-start text-xs font-semibold transition-colors hover:text-red-500"
       >
         <div
           class="rounded-md bg-slate-50 p-1.5 transition-colors group-hover:bg-red-50 dark:bg-slate-900 dark:group-hover:bg-red-900/20"
         >
           <AlertCircle
-            class="dark:hover:text-muted h-3.5 w-3.5 transition-colors group-hover:text-red-500"
+            class="dark:hover:text-content-muted h-3.5 w-3.5 transition-colors group-hover:text-red-500"
           />
         </div>
         Report an issue

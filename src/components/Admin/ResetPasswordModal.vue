@@ -44,7 +44,7 @@
         <div
           class="space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950/50"
         >
-          <span class="text-muted block text-xs font-semibold tracking-wider uppercase">
+          <span class="text-content-muted block text-xs font-semibold tracking-wider uppercase">
             New Temporary Password
           </span>
           <div class="flex items-center gap-2">
@@ -92,7 +92,7 @@
           </button>
           <button
             type="button"
-            class="bg-brand-600 hover:bg-brand-700 rounded-lg px-5 py-2 text-sm font-semibold text-white"
+            class="bg-primary-600 hover:bg-primary-700 rounded-lg px-5 py-2 text-sm font-semibold text-white"
             @click="emit('close')"
           >
             Done
@@ -105,10 +105,10 @@
           class="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-950/60"
         >
           <p class="text-xs font-semibold tracking-wider text-slate-400 uppercase">Target User</p>
-          <p class="text-heading mt-0.5 truncate text-sm font-bold">
+          <p class="text-content mt-0.5 truncate text-sm font-bold">
             {{ user.displayName || user.email }}
           </p>
-          <p v-if="user.displayName" class="text-muted truncate text-xs">
+          <p v-if="user.displayName" class="text-content-muted truncate text-xs">
             {{ user.email }}
           </p>
         </div>
@@ -129,17 +129,17 @@
               :id="`${formId}-set`"
               v-model="setNewTempPassword"
               type="checkbox"
-              class="text-brand-600 focus:ring-brand-500 rounded border-slate-300 dark:border-slate-700"
+              class="text-primary-600 focus:ring-primary-500 rounded border-slate-300 dark:border-slate-700"
             />
             Set a new temporary password
           </label>
 
           <div v-if="setNewTempPassword" class="space-y-1.5 ps-6">
             <div class="flex items-center justify-between">
-              <span class="text-muted text-xs font-medium"> Temporary Password </span>
+              <span class="text-content-muted text-xs font-medium"> Temporary Password </span>
               <button
                 type="button"
-                class="text-brand-600 dark:text-brand-400 flex items-center gap-1 text-xs font-medium hover:underline"
+                class="text-primary-600 dark:text-primary-400 flex items-center gap-1 text-xs font-medium hover:underline"
                 @click="tempPassword = generateTempPassword()"
               >
                 <RefreshCw class="h-3 w-3" />
@@ -164,7 +164,7 @@
               :id="`${formId}-must`"
               v-model="mustChangePassword"
               type="checkbox"
-              class="text-brand-600 focus:ring-brand-500 rounded border-slate-300 dark:border-slate-700"
+              class="text-primary-600 focus:ring-primary-500 rounded border-slate-300 dark:border-slate-700"
             />
             Require password change on next login
           </label>
@@ -177,7 +177,7 @@
               :id="`${formId}-revoke`"
               v-model="revokeSessions"
               type="checkbox"
-              class="text-brand-600 focus:ring-brand-500 rounded border-slate-300 dark:border-slate-700"
+              class="text-primary-600 focus:ring-primary-500 rounded border-slate-300 dark:border-slate-700"
             />
             Sign out active sessions immediately
           </label>
