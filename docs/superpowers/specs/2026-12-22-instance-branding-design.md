@@ -77,6 +77,7 @@ branding/
 - Branding is applied at build time, so it is correct on first paint and before sign-in.
 - A custom `icon.svg` replaces both the lightbulb and its tile.
 - Shades are derived from each colour; the given colour is the 600 (button) shade. Text contrast is the instance owner's responsibility.
+- `danger` includes rose; `neutral` includes borders, placeholders and scrollbars; `primary` and `neutral` also theme Mermaid diagrams.
 - Light-mode `background`, `surface`, `text` and `textMuted` never apply in dark mode.
 - Invalid JSON, an unknown key or a bad value fails the build with a message naming it, so the live site keeps its previous version.
 - `deploy-instance.yml` copies the instance's `branding/` folder alongside `public/docs` and `data`.

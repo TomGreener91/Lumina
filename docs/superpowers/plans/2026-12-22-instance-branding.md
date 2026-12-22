@@ -100,7 +100,7 @@ test('missing folder', () => assert.equal(loadBrand('no-such-dir').name, 'Lumina
 | `accent` | `--color-purple-N`, `--color-indigo-N` | 50–950 |
 | `success` | `--color-emerald-N`, `--color-green-N` | 50–950 |
 | `warning` | `--color-amber-N`, `--color-yellow-N` | 50–950 |
-| `danger` | `--color-red-N` | 50–950 |
+| `danger` | `--color-red-N`, `--color-rose-N` | 50–950 |
 | `info` | `--color-blue-N` | 50–950 |
 | `neutral` | `--color-slate-N`, `--color-gray-N` | 50–950 |
 | `background` | `--color-page`, `--color-page-alt` | light only |
@@ -173,7 +173,9 @@ Define each as `var(--color-…)` in `@theme`, dark values under `.dark` in `@la
 - [ ] **Step 1:** Before editing, `npm run dev` and screenshot login, home, a doc page and admin in light and dark.
 - [ ] **Step 2:** Add tokens and replace the pairs.
 - [ ] **Step 3:** Screenshot the same views. Expected: no visible difference except the tile shadow's slightly lighter amber.
-- [ ] **Step 4:** `npm run lint` and `npm run build` pass. Commit `refactor(theme): add brandable colour tokens`.
+- [ ] **Step 4:** In `main.css` replace the fixed hex colours for borders, placeholders and scrollbars with the matching theme variables (`#e5e7eb` gray-200, `#9ca3af` gray-400, `#cbd5e1` slate-300, `#334155` slate-700, `#94a3b8` slate-400) so `neutral` reaches them.
+- [ ] **Step 5:** Test then add `export function mermaidTheme(colors: Brand['colors']): Record<string, string> | null` in `build/branding.ts`: null without `primary` or `neutral`; else hex values only (Mermaid cannot read CSS variables), `primaryBorderColor` = primary, `primaryColor` = primary at 12% on white, `lineColor` = neutral. Pass it as `mermaid` in `__BRAND__`; `MermaidDiagram.vue` uses theme `base` with these variables when not null, else `default`.
+- [ ] **Step 6:** `npm test`, `npm run lint` and `npm run build` pass. Commit `refactor(theme): add brandable colour tokens`.
 
 ### Task 5: Instance deploy, docs and end-to-end check
 
