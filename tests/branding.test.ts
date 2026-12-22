@@ -50,7 +50,7 @@ void test('rejects a file that is not an SVG', () => {
 });
 
 void test('favicon falls back to icon and survives a data URI', () => {
-  const b = parseBrand(null, '<svg fill="#fff"></svg>', null);
+  const b = parseBrand(null, '<svg xmlns="http://www.w3.org/2000/svg" fill="#fff"></svg>', null);
   assert.equal(b.favicon, b.icon);
   assert.ok(!b.icon!.includes('#') && !b.icon!.includes('"'));
 });
@@ -100,6 +100,7 @@ void test('radius and fonts', () => {
   assert.match(out, /--font-mono: 'JetBrains Mono', monospace;/);
 });
 
+const NS_SVG = '<svg xmlns="http://www.w3.org/2000/svg"></svg>';
 const head =
   '<head><title>Lumina Docs</title><link\n rel="icon"\n type="image/svg+xml"\n href="data:old"\n /></head>';
 
@@ -111,7 +112,7 @@ void test('escapes the title, including replacement patterns', () => {
 void test('swaps the favicon only when given', () => {
   assert.match(brandHtml(head, parseBrand(null, null, null)), /href="data:old"/);
   assert.match(
-    brandHtml(head, parseBrand(null, '<svg></svg>', null)),
+    brandHtml(head, parseBrand(null, NS_SVG, null)),
     /href="data:image\/svg\+xml,%3Csvg/,
   );
 });
@@ -137,4 +138,14 @@ void test('diagram theme only when primary or neutral is set, in plain hex', () 
     lineColor: '#64748b',
   });
   assert.equal(mermaidTheme({ neutral: '#112233' })?.lineColor, '#112233');
+});
+
+void test('radius covers the bare rounded class and matches the theme defaults', () => {
+  const out = css({ radius: 'large' });
+  assert.match(out, /--radius: 0\.375rem;/);
+  assert.match(out, /--radius-sm: 0\.1875rem;/);
+});
+
+void test('rejects an SVG that would not render as an image', () => {
+  assert.throws(() => parseBrand(null, '<svg></svg>', null), /branding: icon\.svg .*xmlns/);
 });

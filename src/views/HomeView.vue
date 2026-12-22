@@ -39,7 +39,7 @@
               />
             </div>
             <h3
-              class="group-hover:text-brand-700 dark:group-hover:text-brand-400 text-heading mb-2 text-lg font-bold sm:text-xl"
+              class="group-hover:text-brand-700 dark:group-hover:text-heading text-heading mb-2 text-lg font-bold sm:text-xl"
             >
               {{ section.title }}
             </h3>
@@ -235,7 +235,7 @@
               v-for="doc in recentDocs"
               :key="doc.id"
               :to="`/docs/${doc.id}`"
-              class="group bg-surface flex items-start gap-4 rounded-xl border border-slate-100 p-4 shadow-sm transition-all hover:border-blue-200 hover:bg-blue-50/30 dark:border-slate-800"
+              class="group bg-surface dark:hover:bg-surface flex items-start gap-4 rounded-xl border border-slate-100 p-4 shadow-sm transition-all hover:border-blue-200 hover:bg-blue-50/30 dark:border-slate-800"
             >
               <div class="min-w-0 flex-1">
                 <h4
@@ -281,7 +281,7 @@
               v-for="doc in pinnedDocs"
               :key="doc.id"
               :to="`/docs/${doc.id}`"
-              class="group bg-surface flex items-center justify-between rounded-xl border border-slate-100 p-4 shadow-sm transition-all hover:border-amber-200 hover:bg-amber-50/30 dark:border-slate-800"
+              class="group bg-surface dark:hover:bg-surface flex items-center justify-between rounded-xl border border-slate-100 p-4 shadow-sm transition-all hover:border-amber-200 hover:bg-amber-50/30 dark:border-slate-800"
             >
               <div class="flex min-w-0 items-center gap-3">
                 <div

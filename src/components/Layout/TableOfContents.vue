@@ -34,7 +34,7 @@
       <button
         v-if="auth.canEdit"
         type="button"
-        class="hover:text-brand-600 dark:hover:text-brand-400 group text-muted flex w-full items-center gap-2.5 text-start text-xs font-semibold transition-colors"
+        class="hover:text-brand-600 dark:hover:text-muted group text-muted flex w-full items-center gap-2.5 text-start text-xs font-semibold transition-colors"
         @click="router.push(`/edit/${doc.id}`)"
       >
         <div
@@ -46,12 +46,14 @@
       </button>
       <button
         type="button"
-        class="group text-muted flex w-full items-center gap-2.5 text-start text-xs font-semibold transition-colors hover:text-red-500"
+        class="group text-muted dark:hover:text-muted flex w-full items-center gap-2.5 text-start text-xs font-semibold transition-colors hover:text-red-500"
       >
         <div
           class="rounded-md bg-slate-50 p-1.5 transition-colors group-hover:bg-red-50 dark:bg-slate-900 dark:group-hover:bg-red-900/20"
         >
-          <AlertCircle class="h-3.5 w-3.5 transition-colors group-hover:text-red-500" />
+          <AlertCircle
+            class="dark:hover:text-muted h-3.5 w-3.5 transition-colors group-hover:text-red-500"
+          />
         </div>
         Report an issue
       </button>

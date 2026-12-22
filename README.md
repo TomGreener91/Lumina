@@ -85,6 +85,7 @@ An instance can override the look with a `branding/` folder at the root of its r
 - `secondary` colours the default icon tile, `accent` purple and indigo highlights, `danger` red and rose, `neutral` every grey.
 - `background`, `surface`, `text` and `textMuted` under `colors` apply to light mode only; set `dark` for dark mode.
 - `fonts` are Google Fonts family names. `radius` is `none`, `small`, `default` or `large`.
+- SVGs need `xmlns="http://www.w3.org/2000/svg"` and explicit colours (`currentColor` renders black).
 - A misspelt key or bad value fails the build, naming the setting.
 
 To preview a folder locally:

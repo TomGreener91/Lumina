@@ -82,6 +82,9 @@ function svgUri(svg: string | null, file: string): string | null {
   if (!svg.includes('<svg') || Buffer.byteLength(svg) > MAX_SVG_BYTES) {
     fail(file, 'must be an SVG of at most 64 KB');
   }
+  if (!svg.includes('xmlns="http://www.w3.org/2000/svg"')) {
+    fail(file, 'needs xmlns="http://www.w3.org/2000/svg" to display as an image');
+  }
   return `data:image/svg+xml,${encodeURIComponent(svg)}`;
 }
 
@@ -184,7 +187,16 @@ const MODE_TOKENS: Record<ModeKey, string[]> = {
   textMuted: ['muted'],
 };
 
-const RADIUS_REM = { sm: 0.25, md: 0.375, lg: 0.5, xl: 0.75, '2xl': 1, '3xl': 1.5 };
+/** Theme defaults by variable suffix; the empty one is the bare `rounded` class. */
+const RADIUS_REM = {
+  '': 0.25,
+  '-sm': 0.125,
+  '-md': 0.375,
+  '-lg': 0.5,
+  '-xl': 0.75,
+  '-2xl': 1,
+  '-3xl': 1.5,
+};
 const RADIUS_SCALE = { none: 0, small: 0.5, default: 1, large: 1.5 };
 
 function rule(selector: string, declarations: string[]): string {
@@ -216,7 +228,7 @@ export function brandCss(brand: Brand): string {
   }
   if (brand.radius !== 'default') {
     for (const [size, rem] of Object.entries(RADIUS_REM)) {
-      root.push(`--radius-${size}: ${rem * RADIUS_SCALE[brand.radius]}rem;`);
+      root.push(`--radius${size}: ${rem * RADIUS_SCALE[brand.radius]}rem;`);
     }
   }
   if (brand.fonts.sans) root.push(`--font-sans: '${brand.fonts.sans}', sans-serif;`);

@@ -136,7 +136,7 @@
                 </div>
               </div>
               <h3
-                class="group-hover:text-brand-700 dark:group-hover:text-brand-400 text-heading mb-2 text-xl font-bold transition-colors"
+                class="group-hover:text-brand-700 dark:group-hover:text-heading text-heading mb-2 text-xl font-bold transition-colors"
               >
                 {{ doc.title }}
               </h3>
