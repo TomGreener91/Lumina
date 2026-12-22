@@ -53,6 +53,7 @@
   import { AlertCircle, Maximize2, X } from 'lucide-vue-next';
   import mermaid from 'mermaid';
   import { brand } from '@/branding';
+  import { mermaidTheme } from '@/utils/mermaidTheme';
 
   const props = defineProps<{ content: string }>();
 
@@ -60,10 +61,12 @@
   const error = ref<string | null>(null);
   const isExpanded = ref(false);
 
+  const diagramTheme = mermaidTheme(brand.colors);
+
   mermaid.initialize({
     startOnLoad: true,
-    theme: brand.mermaid ? 'base' : 'default',
-    themeVariables: brand.mermaid ?? {},
+    theme: diagramTheme ? 'base' : 'default',
+    themeVariables: diagramTheme ?? {},
     securityLevel: 'loose',
     fontFamily: 'Inter',
   });

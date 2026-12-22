@@ -1,4 +1,5 @@
 /// <reference types="vite/client" />
+/// <reference types="@greener-games/vite-branding/client" />
 
 declare module '*.vue' {
   import type { DefineComponent } from 'vue';
@@ -6,14 +7,6 @@ declare module '*.vue' {
   export default component;
 }
 declare const __APP_VERSION__: string;
-declare const __BRAND__: {
-  name: string;
-  title: string;
-  tagline: string;
-  description: string;
-  icon: string | null;
-  mermaid: Record<string, string> | null;
-};
 
 interface ImportMetaEnv {
   readonly VITE_DEMO_MODE?: string;
