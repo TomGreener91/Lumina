@@ -22,7 +22,7 @@ function extractGlossaryTerms(rawDocs = []) {
     );
 
     for (const doc of glossaryDocs) {
-        const pathId = doc.id;
+        const pathId = doc.path;
         const regex = /^#{2,3}\s+(.+)\r?\n([\s\S]*?)(?=\r?\n^#|$)/gm;
         let match;
         while ((match = regex.exec(doc.content || '')) !== null) {
@@ -272,7 +272,7 @@ export const docRegistry: DocMetadata[] = ${JSON.stringify(reg, null, 2)};
 `;
 
 const glossaryContent = `// Auto-generated
-export const glossaryTerms: { term: string; description: string; path: string }[] = ${JSON.stringify(glossaryTerms, null, 2)};
+export const glossaryTerms: { term: string; description: string; path: string; id: string }[] = ${JSON.stringify(glossaryTerms, null, 2)};
 `;
 
 const outputDir = path.dirname(NAV_FILE);
