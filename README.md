@@ -1,46 +1,51 @@
 # Lumina
 
-Lumina is a modern documentation platform built with React, Vite, and TypeScript, designed to make technical documentation easy to create, manage, and consume.
+Lumina is a documentation platform built with Vue 3, Vite, Tailwind CSS 4 and TypeScript, designed to make technical documentation easy to create, manage and consume. Firebase provides sign-in, roles and the Cloud Functions that publish edits back to GitHub as pull requests.
 
 ## Key Features
 
-- **Markdown-first**: Write documentation using Markdown.
-- **Built-in components**: Supports custom components to enhance your documentation.
-- **Diagramming Support**: Includes Mermaid.js integration for creating technical diagrams.
-- **Fast & Modern**: Built on Vite and React for a high-performance experience.
+- **Markdown-first**: Write documentation using Markdown in `public/docs`.
+- **Built-in components**: Callouts, tabs, props tables, folder trees, glossary tooltips and auto-links.
+- **Diagramming Support**: Mermaid.js integration for technical diagrams.
+- **In-app editing**: Stage changes and publish them as a single pull request.
 
 ## Getting Started
 
-### Prerequisites
-
-- Node.js (v20+ recommended)
-- npm
-
-### Installation
-
-1. Navigate to the project directory.
-2. Install dependencies:
+Requires Node.js 24 (see `.nvmrc`; 22.13+ works).
 
 ```bash
 npm install
 ```
 
-### Running Locally
-
-To start the development server:
-
 ```bash
 npm run dev
 ```
 
-The application will be available at the URL provided in your terminal (usually `http://localhost:5173`).
+`npm run dev` starts the Firebase emulators and Vite on <http://localhost:3000>. Use `npm run dev:vite` for Vite alone.
 
-## Building for Production
+## Scripts
 
-To build the project for production:
+| Command                | Purpose                                                    |
+| ---------------------- | ---------------------------------------------------------- |
+| `npm run build`        | Regenerate the docs registry, type-check and build `dist/` |
+| `npm run lint`         | ESLint, Stylelint, Prettier and `vue-tsc`                  |
+| `npm run health-check` | Project health report; CI requires grade C or better       |
 
-```bash
-npm run build
-```
+## Project Layout
 
-The build artifacts will be generated in the `dist` directory.
+- `src/views`, `src/components`, `src/composables`: UI
+- `src/stores`: Pinia stores (auth, docs, staged workspace changes)
+- `src/services`: Firebase, document and admin APIs
+- `public/docs`, `data/`: content and the generated registry
+- `functions/`: Cloud Functions
+
+## CI/CD and Releases
+
+Commits follow [Conventional Commits](https://www.conventionalcommits.org/) (enforced by a Git hook). `.github/workflows/ci-cd.yml`:
+
+- **Pull requests**: build, lint, health check and a Firebase preview channel.
+- **`main`**: semantic-release versions and tags from the commit history, then deploys Hosting, Functions and Firestore rules. A change under `public/` deploys even when no version is released.
+
+Repository settings used: secrets `FIREBASE_SERVICE_ACCOUNT_LUMINA_DEV_A31E8` and `GH_PAT`; variables `GH_OWNER`, `GH_REPO`, `ADMIN_EMAILS`, `DEMO_MODE`, `DEMO_USER_UID`.
+
+Other repositories deploy their own content on top of Lumina by calling `.github/workflows/deploy-instance.yml`.

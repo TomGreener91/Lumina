@@ -260,19 +260,19 @@ const REGISTRY_FILE = path.join(__dirname, '../data/registry.ts');
 const GLOSSARY_FILE = path.join(__dirname, '../data/glossary.ts');
 
 const navContent = `// Auto-generated
-import { NavItem } from '../types';
+import type { NavItem } from '../src/types';
 
 export const navigationTree: NavItem[] = ${JSON.stringify(nav, null, 2)};
 `;
 
 const regContent = `// Auto-generated
-import { DocMetadata } from '../types';
+import type { DocMetadata } from '../src/types';
 
 export const docRegistry: DocMetadata[] = ${JSON.stringify(reg, null, 2)};
 `;
 
 const glossaryContent = `// Auto-generated
-export const glossaryTerms = ${JSON.stringify(glossaryTerms, null, 2)};
+export const glossaryTerms: { term: string; description: string; path: string }[] = ${JSON.stringify(glossaryTerms, null, 2)};
 `;
 
 const outputDir = path.dirname(NAV_FILE);

@@ -1,5 +1,5 @@
 // Auto-generated
-import { DocMetadata } from '../types';
+import type { DocMetadata } from '../src/types';
 
 export const docRegistry: DocMetadata[] = [
   {
