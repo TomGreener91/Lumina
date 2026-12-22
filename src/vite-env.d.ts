@@ -12,6 +12,7 @@ declare const __BRAND__: {
   tagline: string;
   description: string;
   icon: string | null;
+  mermaid: Record<string, string> | null;
 };
 
 interface ImportMetaEnv {

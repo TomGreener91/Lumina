@@ -34,7 +34,7 @@
       <button
         v-if="auth.canEdit"
         type="button"
-        class="hover:text-brand-600 dark:hover:text-brand-400 group flex w-full items-center gap-2.5 text-start text-xs font-semibold text-slate-500 transition-colors dark:text-slate-400"
+        class="hover:text-brand-600 dark:hover:text-brand-400 group text-muted flex w-full items-center gap-2.5 text-start text-xs font-semibold transition-colors"
         @click="router.push(`/edit/${doc.id}`)"
       >
         <div
@@ -46,7 +46,7 @@
       </button>
       <button
         type="button"
-        class="group flex w-full items-center gap-2.5 text-start text-xs font-semibold text-slate-500 transition-colors hover:text-red-500 dark:text-slate-400"
+        class="group text-muted flex w-full items-center gap-2.5 text-start text-xs font-semibold transition-colors hover:text-red-500"
       >
         <div
           class="rounded-md bg-slate-50 p-1.5 transition-colors group-hover:bg-red-50 dark:bg-slate-900 dark:group-hover:bg-red-900/20"

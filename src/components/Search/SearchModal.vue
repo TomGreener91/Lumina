@@ -4,7 +4,7 @@
     class="fixed inset-0 z-[100] flex items-start justify-center bg-slate-900/50 px-4 pt-24 backdrop-blur-sm transition-opacity dark:bg-slate-950/80"
   >
     <div
-      class="w-full max-w-2xl transform overflow-hidden rounded-xl border border-slate-200 bg-white shadow-2xl transition-all dark:border-slate-800 dark:bg-slate-900"
+      class="bg-surface w-full max-w-2xl transform overflow-hidden rounded-xl border border-slate-200 shadow-2xl transition-all dark:border-slate-800"
     >
       <!-- Search header -->
       <div class="relative flex items-center border-b border-slate-100 p-4 dark:border-slate-800">
@@ -97,7 +97,7 @@
             <span
               v-for="hint in ['Vue.js', 'Architecture', 'API']"
               :key="hint"
-              class="rounded border border-slate-200 bg-slate-100 px-2 py-1 font-mono text-xs text-slate-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400"
+              class="text-muted rounded border border-slate-200 bg-slate-100 px-2 py-1 font-mono text-xs dark:border-slate-700 dark:bg-slate-800"
               >{{ hint }}</span
             >
           </div>

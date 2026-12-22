@@ -6,12 +6,12 @@
       <!-- Hero -->
       <div class="mb-10 text-center sm:mb-16">
         <h1
-          class="mb-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:mb-6 sm:text-5xl md:text-6xl dark:text-white"
+          class="text-heading mb-4 text-3xl font-extrabold tracking-tight sm:mb-6 sm:text-5xl md:text-6xl"
         >
           Welcome to <span class="text-brand-600">{{ brand.title }}</span>
         </h1>
         <p
-          class="mx-auto max-w-2xl px-4 text-lg leading-relaxed text-slate-500 sm:text-xl sm:leading-7 dark:text-slate-400"
+          class="text-muted mx-auto max-w-2xl px-4 text-lg leading-relaxed sm:text-xl sm:leading-7"
         >
           {{ brand.description }}
         </p>
@@ -26,7 +26,7 @@
           <RouterLink
             v-if="section.path"
             :to="`/docs/${section.path}`"
-            class="group relative rounded-2xl border border-slate-200 bg-white p-6 transition-all duration-300 hover:shadow-xl dark:border-slate-800 dark:bg-slate-900"
+            class="group bg-surface relative rounded-2xl border border-slate-200 p-6 transition-all duration-300 hover:shadow-xl dark:border-slate-800"
           >
             <div
               class="group-hover:bg-brand-50 dark:group-hover:bg-brand-900/40 mb-4 flex h-12 w-12 items-center justify-center rounded-xl transition-colors sm:h-16 sm:w-16"
@@ -39,7 +39,7 @@
               />
             </div>
             <h3
-              class="group-hover:text-brand-700 dark:group-hover:text-brand-400 mb-2 text-lg font-bold text-slate-900 sm:text-xl dark:text-white"
+              class="group-hover:text-brand-700 dark:group-hover:text-brand-400 text-heading mb-2 text-lg font-bold sm:text-xl"
             >
               {{ section.title }}
             </h3>
@@ -54,7 +54,7 @@
           </RouterLink>
           <div
             v-else
-            class="group relative cursor-not-allowed rounded-2xl border border-slate-200 bg-white p-6 opacity-70 dark:border-slate-800 dark:bg-slate-900"
+            class="group bg-surface relative cursor-not-allowed rounded-2xl border border-slate-200 p-6 opacity-70 dark:border-slate-800"
           >
             <div
               class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl transition-colors sm:h-16 sm:w-16"
@@ -66,7 +66,7 @@
                 :class="section.textClass"
               />
             </div>
-            <h3 class="mb-2 text-lg font-bold text-slate-900 sm:text-xl dark:text-white">
+            <h3 class="text-heading mb-2 text-lg font-bold sm:text-xl">
               {{ section.title }}
             </h3>
             <div class="flex items-center text-sm font-medium text-slate-400 dark:text-slate-500">
@@ -82,18 +82,14 @@
           <div class="rounded-lg bg-indigo-100 p-2 dark:bg-indigo-900/30">
             <Hash class="h-5 w-5 text-indigo-600 dark:text-indigo-400" />
           </div>
-          <h2 class="text-xl font-bold text-slate-900 sm:text-2xl dark:text-white">
-            Browse by Topic
-          </h2>
+          <h2 class="text-heading text-xl font-bold sm:text-2xl">Browse by Topic</h2>
         </div>
 
         <div
-          class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-8 dark:border-slate-800 dark:bg-slate-900"
+          class="bg-surface rounded-2xl border border-slate-200 p-5 sm:p-8 dark:border-slate-800"
         >
           <div class="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-            <div class="text-sm text-slate-500 dark:text-slate-400">
-              Select a topic to filter documentation.
-            </div>
+            <div class="text-muted text-sm">Select a topic to filter documentation.</div>
             <div
               class="flex w-full flex-col items-stretch gap-3 sm:max-w-md sm:flex-row sm:items-center"
             >
@@ -106,7 +102,7 @@
                   type="text"
                   aria-label="Find a topic"
                   placeholder="Find a topic..."
-                  class="focus:ring-brand-500/20 focus:border-brand-500 w-full rounded-lg border border-slate-200 bg-white py-2 ps-9 pe-4 text-sm text-slate-900 transition-all placeholder:text-slate-400 focus:ring-2 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:placeholder:text-slate-500"
+                  class="focus:ring-brand-500/20 focus:border-brand-500 text-heading w-full rounded-lg border border-slate-200 bg-white py-2 ps-9 pe-4 text-sm transition-all placeholder:text-slate-400 focus:ring-2 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:placeholder:text-slate-500"
                 />
               </div>
               <RouterLink
@@ -168,9 +164,7 @@
                   Pages tagged with
                   <span class="text-brand-600 dark:text-brand-400">"{{ activeTag }}"</span>
                 </h3>
-                <p class="text-xs text-slate-500 dark:text-slate-400">
-                  Showing {{ filteredByTag.length }} results.
-                </p>
+                <p class="text-muted text-xs">Showing {{ filteredByTag.length }} results.</p>
               </div>
               <div class="flex items-center gap-2">
                 <button
@@ -210,7 +204,7 @@
                 >
                   {{ doc.title }}
                 </h4>
-                <p class="line-clamp-2 text-xs text-slate-500 dark:text-slate-400">
+                <p class="text-muted line-clamp-2 text-xs">
                   {{ doc.summary }}
                 </p>
               </RouterLink>
@@ -228,9 +222,7 @@
               <div class="rounded-lg bg-blue-100 p-2 dark:bg-blue-900/30">
                 <Clock class="h-5 w-5 text-blue-600 dark:text-blue-400" />
               </div>
-              <h2 class="text-xl font-bold text-slate-900 sm:text-2xl dark:text-white">
-                Recently Updated
-              </h2>
+              <h2 class="text-heading text-xl font-bold sm:text-2xl">Recently Updated</h2>
             </div>
             <span
               class="hidden text-xs font-semibold tracking-wider text-slate-400 uppercase sm:inline-block dark:text-slate-500"
@@ -243,7 +235,7 @@
               v-for="doc in recentDocs"
               :key="doc.id"
               :to="`/docs/${doc.id}`"
-              class="group flex items-start gap-4 rounded-xl border border-slate-100 bg-white p-4 shadow-sm transition-all hover:border-blue-200 hover:bg-blue-50/30 dark:border-slate-800 dark:bg-slate-900"
+              class="group bg-surface flex items-start gap-4 rounded-xl border border-slate-100 p-4 shadow-sm transition-all hover:border-blue-200 hover:bg-blue-50/30 dark:border-slate-800"
             >
               <div class="min-w-0 flex-1">
                 <h4
@@ -276,9 +268,7 @@
               <div class="rounded-lg bg-amber-100 p-2 dark:bg-amber-900/30">
                 <Pin class="h-5 w-5 text-amber-600 dark:text-amber-400" />
               </div>
-              <h2 class="text-xl font-bold text-slate-900 sm:text-2xl dark:text-white">
-                Pinned Pages
-              </h2>
+              <h2 class="text-heading text-xl font-bold sm:text-2xl">Pinned Pages</h2>
             </div>
             <span
               class="hidden text-xs font-semibold tracking-wider text-slate-400 uppercase sm:inline-block dark:text-slate-500"
@@ -291,7 +281,7 @@
               v-for="doc in pinnedDocs"
               :key="doc.id"
               :to="`/docs/${doc.id}`"
-              class="group flex items-center justify-between rounded-xl border border-slate-100 bg-white p-4 shadow-sm transition-all hover:border-amber-200 hover:bg-amber-50/30 dark:border-slate-800 dark:bg-slate-900"
+              class="group bg-surface flex items-center justify-between rounded-xl border border-slate-100 p-4 shadow-sm transition-all hover:border-amber-200 hover:bg-amber-50/30 dark:border-slate-800"
             >
               <div class="flex min-w-0 items-center gap-3">
                 <div

@@ -5,7 +5,7 @@
         class="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-5 dark:border-slate-800"
       >
         <div>
-          <h1 class="text-3xl font-bold text-slate-900 dark:text-white">Your Profile</h1>
+          <h1 class="text-heading text-3xl font-bold">Your Profile</h1>
           <div class="mt-2.5 flex flex-wrap items-center gap-2.5 text-sm">
             <span
               class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-100 text-xs font-bold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
@@ -13,10 +13,10 @@
             >
               {{ getInitials(auth.user.displayName || auth.user.email) }}
             </span>
-            <span v-if="auth.user.displayName" class="font-medium text-slate-900 dark:text-white">
+            <span v-if="auth.user.displayName" class="text-heading font-medium">
               {{ auth.user.displayName }}
             </span>
-            <span class="text-slate-500 dark:text-slate-400">{{ auth.user.email }}</span>
+            <span class="text-muted">{{ auth.user.email }}</span>
             <span
               class="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold capitalize"
               :class="
@@ -66,11 +66,11 @@
       </div>
 
       <div
-        class="max-w-xl rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900"
+        class="bg-surface max-w-xl rounded-xl border border-slate-200 p-6 shadow-sm dark:border-slate-800"
       >
         <div class="mb-5 flex items-center gap-2">
           <Lock class="text-brand-500 h-5 w-5" />
-          <h2 class="text-lg font-bold text-slate-900 dark:text-white">Security</h2>
+          <h2 class="text-heading text-lg font-bold">Security</h2>
         </div>
 
         <div
@@ -95,7 +95,7 @@
               :minlength="'minlength' in field ? field.minlength : undefined"
               :autocomplete="field.autocomplete"
               placeholder="••••••••"
-              class="focus:ring-brand-500/50 focus:border-brand-500 w-full rounded-lg border border-slate-300 bg-slate-50 px-4 py-2 text-slate-900 focus:ring-2 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+              class="focus:ring-brand-500/50 focus:border-brand-500 bg-page-alt w-full rounded-lg border border-slate-300 px-4 py-2 text-slate-900 focus:ring-2 focus:outline-none dark:border-slate-700 dark:text-slate-100"
             />
           </div>
           <button

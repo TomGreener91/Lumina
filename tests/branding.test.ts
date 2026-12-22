@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { brandCss, brandHtml, loadBrand, parseBrand } from '../build/branding.ts';
+import { brandCss, brandHtml, loadBrand, mermaidTheme, parseBrand } from '../build/branding.ts';
 
 void test('defaults', () => {
   const b = parseBrand(null, null, null);
@@ -121,4 +121,20 @@ void test('adds fonts and overrides only when set', () => {
   const out = brandHtml(head, parseBrand('{"fonts":{"sans":"Source Sans 3"}}', null, null));
   assert.match(out, /fonts\.googleapis\.com\/css2\?family=Source\+Sans\+3:wght@/);
   assert.match(out, /<style>[^<]*--font-sans[^<]*<\/style><\/head>/);
+});
+
+void test('secondary tile shades include the gradient end', () => {
+  const out = css({ colors: { secondary: '#0d9488' } });
+  assert.match(out, /--color-secondary-600: #0d9488;/);
+});
+
+void test('diagram theme only when primary or neutral is set, in plain hex', () => {
+  assert.equal(mermaidTheme({}), null);
+  assert.equal(mermaidTheme({ danger: '#b91c1c' }), null);
+  assert.deepEqual(mermaidTheme({ primary: '#000000' }), {
+    primaryColor: '#e0e0e0',
+    primaryBorderColor: '#000000',
+    lineColor: '#64748b',
+  });
+  assert.equal(mermaidTheme({ neutral: '#112233' })?.lineColor, '#112233');
 });

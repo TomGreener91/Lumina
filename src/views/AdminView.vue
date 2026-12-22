@@ -17,19 +17,17 @@
       class="animate-in fade-in fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm duration-200"
     >
       <div
-        class="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-slate-800 dark:bg-slate-900"
+        class="bg-surface w-full max-w-md rounded-2xl border border-slate-200 p-6 shadow-2xl dark:border-slate-800"
       >
         <div class="mb-4 flex items-start gap-3">
           <div class="rounded-xl bg-red-50 p-2.5 text-red-600 dark:bg-red-500/10 dark:text-red-400">
             <AlertTriangle class="h-5 w-5" />
           </div>
           <div class="flex-1">
-            <h3 class="text-lg font-bold text-slate-900 dark:text-white">Delete User</h3>
+            <h3 class="text-heading text-lg font-bold">Delete User</h3>
             <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">
               This permanently removes
-              <span class="font-semibold text-slate-900 dark:text-white">{{
-                deleteTarget.email
-              }}</span>
+              <span class="text-heading font-semibold">{{ deleteTarget.email }}</span>
               from Firebase Auth. This action cannot be undone.
             </p>
           </div>
@@ -66,10 +64,8 @@
             <Shield class="h-6 w-6" />
           </div>
           <div>
-            <h1 class="text-2xl font-bold text-slate-900 sm:text-3xl dark:text-white">
-              Admin Panel
-            </h1>
-            <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+            <h1 class="text-heading text-2xl font-bold sm:text-3xl">Admin Panel</h1>
+            <p class="text-muted mt-1 text-sm">
               Manage {{ brand.name }} users, role permissions, account status, and forced password
               resets.
             </p>
@@ -80,7 +76,7 @@
           <button
             type="button"
             :disabled="refreshing || loading"
-            class="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+            class="bg-surface flex items-center gap-2 rounded-lg border border-slate-200 px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
             @click="loadUsers(false)"
           >
             <RefreshCw class="h-4 w-4" :class="{ 'animate-spin': refreshing }" />
@@ -132,20 +128,20 @@
         <div
           v-for="stat in stats"
           :key="stat.label"
-          class="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900"
+          class="bg-surface rounded-xl border border-slate-200 p-4 dark:border-slate-800"
           :class="stat.boxClass"
         >
           <div class="mb-1 flex items-center justify-between" :class="stat.iconClass">
             <span class="text-xs font-semibold tracking-wider uppercase">{{ stat.label }}</span>
             <component :is="stat.icon" class="h-4 w-4" />
           </div>
-          <p class="text-2xl font-bold text-slate-900 dark:text-white">{{ stat.value }}</p>
+          <p class="text-heading text-2xl font-bold">{{ stat.value }}</p>
         </div>
       </div>
 
       <!-- Search & filters -->
       <div
-        class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900"
+        class="bg-surface overflow-hidden rounded-2xl border border-slate-200 shadow-sm dark:border-slate-800"
       >
         <div
           class="flex flex-col justify-between gap-3 border-b border-slate-100 p-4 md:flex-row md:items-center dark:border-slate-800"
@@ -157,7 +153,7 @@
               type="text"
               aria-label="Search users"
               placeholder="Search by name or email..."
-              class="focus:ring-brand-500/30 focus:border-brand-500 w-full rounded-lg border border-slate-200 bg-slate-50 py-2 ps-9 pe-4 text-sm text-slate-900 focus:ring-2 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+              class="focus:ring-brand-500/30 focus:border-brand-500 bg-page-alt text-heading w-full rounded-lg border border-slate-200 py-2 ps-9 pe-4 text-sm focus:ring-2 focus:outline-none dark:border-slate-700"
             />
           </div>
 
@@ -184,10 +180,7 @@
           <Loader2 class="text-brand-500 h-5 w-5 animate-spin" />
           <span class="text-sm">Loading users...</span>
         </div>
-        <div
-          v-else-if="filteredUsers.length === 0"
-          class="py-16 text-center text-sm text-slate-500 dark:text-slate-400"
-        >
+        <div v-else-if="filteredUsers.length === 0" class="text-muted py-16 text-center text-sm">
           No users match your current filter.
         </div>
         <div v-else class="overflow-x-auto">
@@ -224,7 +217,7 @@
                     </div>
                     <div class="min-w-0">
                       <div class="flex items-center gap-2">
-                        <span class="truncate font-semibold text-slate-900 dark:text-white">
+                        <span class="text-heading truncate font-semibold">
                           {{ u.displayName || u.email }}
                         </span>
                         <span
@@ -234,10 +227,7 @@
                           You
                         </span>
                       </div>
-                      <p
-                        v-if="u.displayName"
-                        class="truncate text-xs text-slate-500 dark:text-slate-400"
-                      >
+                      <p v-if="u.displayName" class="text-muted truncate text-xs">
                         {{ u.email }}
                       </p>
                     </div>
@@ -251,7 +241,7 @@
                       :disabled="isSelf(u) || busyUid === u.uid"
                       :title="isSelf(u) ? 'You cannot change your own role' : 'Change user role'"
                       :aria-label="`Role for ${u.email}`"
-                      class="focus:ring-brand-500/40 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-800 focus:ring-2 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200"
+                      class="focus:ring-brand-500/40 bg-page rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-semibold text-slate-800 focus:ring-2 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:text-slate-200"
                       @change="handleRoleChange(u, ($event.target as HTMLSelectElement).value)"
                     >
                       <option value="admin">Admin</option>
@@ -288,9 +278,7 @@
                   </div>
                 </td>
 
-                <td
-                  class="px-4 py-3.5 text-xs whitespace-nowrap text-slate-500 dark:text-slate-400"
-                >
+                <td class="text-muted px-4 py-3.5 text-xs whitespace-nowrap">
                   {{ formatDate(u.lastSignInAt) }}
                 </td>
 
@@ -304,7 +292,7 @@
                           ? 'Use Profile to change your own password'
                           : 'Force password reset / set temporary password'
                       "
-                      class="rounded-lg p-2 text-slate-500 transition-colors hover:bg-amber-50 hover:text-amber-600 disabled:cursor-not-allowed disabled:opacity-40 dark:text-slate-400 dark:hover:bg-amber-500/10 dark:hover:text-amber-400"
+                      class="text-muted rounded-lg p-2 transition-colors hover:bg-amber-50 hover:text-amber-600 disabled:cursor-not-allowed disabled:opacity-40 dark:hover:bg-amber-500/10 dark:hover:text-amber-400"
                       @click="resetTarget = u"
                     >
                       <KeyRound class="h-4 w-4" />
@@ -324,7 +312,7 @@
                       :class="
                         u.disabled
                           ? 'text-emerald-600 hover:bg-emerald-50 dark:text-emerald-400 dark:hover:bg-emerald-500/10'
-                          : 'text-slate-500 hover:bg-orange-50 hover:text-orange-600 dark:text-slate-400 dark:hover:bg-orange-500/10 dark:hover:text-orange-400'
+                          : 'text-muted hover:bg-orange-50 hover:text-orange-600 dark:hover:bg-orange-500/10 dark:hover:text-orange-400'
                       "
                       @click="handleToggleDisabled(u)"
                     >
@@ -336,7 +324,7 @@
                       type="button"
                       :disabled="isSelf(u) || busyUid === u.uid"
                       :title="isSelf(u) ? 'You cannot delete your own account' : 'Delete user'"
-                      class="rounded-lg p-2 text-slate-500 transition-colors hover:bg-red-50 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-40 dark:text-slate-400 dark:hover:bg-red-500/10 dark:hover:text-red-400"
+                      class="text-muted rounded-lg p-2 transition-colors hover:bg-red-50 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-40 dark:hover:bg-red-500/10 dark:hover:text-red-400"
                       @click="deleteTarget = u"
                     >
                       <Trash2 class="h-4 w-4" />
@@ -350,7 +338,7 @@
       </div>
 
       <!-- Role legend -->
-      <div class="grid grid-cols-1 gap-3 text-xs text-slate-500 md:grid-cols-3 dark:text-slate-400">
+      <div class="text-muted grid grid-cols-1 gap-3 text-xs md:grid-cols-3">
         <div
           class="rounded-xl border border-slate-200/70 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-900/60"
         >

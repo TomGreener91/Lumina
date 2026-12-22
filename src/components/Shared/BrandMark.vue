@@ -2,7 +2,7 @@
   <img v-if="brand.icon" :src="brand.icon" alt="" class="object-contain" :class="box" />
   <div
     v-else
-    class="flex items-center justify-center bg-linear-to-br/srgb from-amber-400 to-orange-500 shadow-lg shadow-amber-500/30"
+    class="from-secondary-400 to-secondary-600 shadow-secondary-500/30 flex items-center justify-center bg-linear-to-br/srgb shadow-lg"
     :class="[box, size === 'sm' ? 'rounded-lg' : 'rounded-xl']"
   >
     <LuminaLogo class="text-white" :class="size === 'sm' ? 'h-4 w-4' : 'h-6 w-6'" />

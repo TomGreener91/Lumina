@@ -15,11 +15,7 @@
           <File v-if="entry.isFile" class="h-3.5 w-3.5 text-slate-400" />
           <Folder v-else class="text-brand-500 fill-brand-500/10 h-3.5 w-3.5" />
           <span
-            :class="
-              entry.isFile
-                ? 'text-slate-700 dark:text-slate-300'
-                : 'font-bold text-slate-900 dark:text-white'
-            "
+            :class="entry.isFile ? 'text-slate-700 dark:text-slate-300' : 'text-heading font-bold'"
             >{{ entry.label }}</span
           >
         </div>

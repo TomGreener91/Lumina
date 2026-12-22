@@ -16,7 +16,7 @@
       >
         <article class="mx-auto w-full max-w-4xl lg:mx-0 xl:max-w-5xl 2xl:max-w-6xl">
           <nav
-            class="no-scrollbar mb-6 flex items-center gap-2 overflow-x-auto text-xs whitespace-nowrap text-slate-500 sm:text-sm dark:text-slate-400"
+            class="no-scrollbar text-muted mb-6 flex items-center gap-2 overflow-x-auto text-xs whitespace-nowrap sm:text-sm"
           >
             <RouterLink to="/" aria-label="Home" class="hover:text-brand-600 flex-shrink-0"
               ><Home class="h-4 w-4"
@@ -47,7 +47,7 @@
               </div>
             </div>
             <h1
-              class="mb-5 text-3xl leading-tight font-extrabold tracking-tight text-slate-900 sm:text-4xl sm:leading-10 md:text-5xl md:leading-none dark:text-white"
+              class="text-heading mb-5 text-3xl leading-tight font-extrabold tracking-tight sm:text-4xl sm:leading-10 md:text-5xl md:leading-none"
             >
               {{ currentDoc.title }}
             </h1>
@@ -74,7 +74,7 @@
               class="scroll-mt-8"
             >
               <h2
-                class="mb-8 border-b pb-4 text-2xl font-extrabold text-slate-900 sm:text-3xl dark:border-slate-800 dark:text-white"
+                class="text-heading mb-8 border-b pb-4 text-2xl font-extrabold sm:text-3xl dark:border-slate-800"
               >
                 {{ section.title }}
               </h2>

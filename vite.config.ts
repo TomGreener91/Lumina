@@ -7,7 +7,7 @@ import checker from 'vite-plugin-checker';
 import vueDevTools from 'vite-plugin-vue-devtools';
 import csp from '@greener-games/vite-csp';
 import screenSize from '@greener-games/vite-screen-size';
-import { brandHtml, loadBrand } from './build/branding';
+import { brandHtml, loadBrand, mermaidTheme } from './build/branding';
 
 const pkg = JSON.parse(readFileSync(path.resolve(__dirname, 'package.json'), 'utf8')) as {
   version: string;
@@ -17,10 +17,11 @@ const pkg = JSON.parse(readFileSync(path.resolve(__dirname, 'package.json'), 'ut
 function branding(): Plugin {
   const brand = loadBrand(process.env.BRANDING_DIR ?? path.resolve(__dirname, 'branding'));
   const { name, title, tagline, description, icon } = brand;
+  const mermaid = mermaidTheme(brand.colors);
   return {
     name: 'instance-branding',
     config: () => ({
-      define: { __BRAND__: JSON.stringify({ name, title, tagline, description, icon }) },
+      define: { __BRAND__: JSON.stringify({ name, title, tagline, description, icon, mermaid }) },
     }),
     transformIndexHtml: { order: 'post', handler: (html) => brandHtml(html, brand) },
   };

@@ -1,20 +1,18 @@
 <template>
-  <div
-    class="flex min-h-screen flex-col items-center justify-center bg-slate-50 p-4 dark:bg-slate-950"
-  >
+  <div class="bg-page-alt flex min-h-screen flex-col items-center justify-center p-4">
     <div
-      class="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-xl dark:border-slate-800 dark:bg-slate-900"
+      class="bg-surface w-full max-w-md rounded-2xl border border-slate-200 p-8 shadow-xl dark:border-slate-800"
     >
       <div class="mb-6 flex flex-col items-center justify-center text-center">
         <BrandMark size="lg" class="mb-4" />
         <div
-          class="mb-3 inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-700 dark:border-amber-500/20 dark:bg-amber-500/10 dark:text-amber-400"
+          class="border-secondary-200 bg-secondary-50 text-secondary-700 dark:border-secondary-500/20 dark:bg-secondary-500/10 dark:text-secondary-400 mb-3 inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold"
         >
           <ShieldAlert class="h-3.5 w-3.5" />
           Password Update Required
         </div>
-        <h1 class="text-2xl font-bold text-slate-900 dark:text-white">Set a New Password</h1>
-        <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">
+        <h1 class="text-heading text-2xl font-bold">Set a New Password</h1>
+        <p class="text-muted mt-2 text-sm">
           An administrator requires you to replace your temporary password for
           <span class="font-medium text-slate-700 dark:text-slate-200">{{ auth.user?.email }}</span>
           before continuing.
@@ -64,7 +62,7 @@
             :type="showNewPassword ? 'text' : 'password'"
             required
             minlength="8"
-            class="focus:ring-brand-500/50 focus:border-brand-500 w-full rounded-lg border border-slate-300 bg-slate-50 px-4 py-2.5 text-slate-900 transition-colors focus:ring-2 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+            class="focus:ring-brand-500/50 focus:border-brand-500 bg-page-alt w-full rounded-lg border border-slate-300 px-4 py-2.5 text-slate-900 transition-colors focus:ring-2 focus:outline-none dark:border-slate-700 dark:text-slate-100"
             placeholder="Re-enter your new password"
           />
         </div>

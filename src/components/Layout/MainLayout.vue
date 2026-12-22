@@ -1,5 +1,5 @@
 <template>
-  <div class="flex h-screen flex-col overflow-hidden bg-white dark:bg-slate-950">
+  <div class="bg-page flex h-screen flex-col overflow-hidden">
     <SearchModal />
     <PublishModal
       v-if="auth.canEdit"
@@ -8,7 +8,7 @@
     />
 
     <header
-      class="z-40 w-full flex-none border-b border-slate-200 bg-white/80 backdrop-blur-md dark:border-slate-800 dark:bg-slate-950/80"
+      class="bg-page/80 z-40 w-full flex-none border-b border-slate-200 backdrop-blur-md dark:border-slate-800"
     >
       <div class="mx-auto flex h-14 max-w-[1920px] items-center px-4 sm:h-16 sm:px-6 lg:px-8">
         <button
@@ -86,13 +86,11 @@
                 <!-- eslint-disable-next-line vuejs-accessibility/click-events-have-key-events, vuejs-accessibility/no-static-element-interactions -- click-away backdrop -->
                 <div class="fixed inset-0 z-40" @click="isProfileMenuOpen = false"></div>
                 <div
-                  class="absolute end-0 z-50 mt-2 w-52 overflow-hidden rounded-xl border border-slate-200 bg-white py-1 shadow-xl dark:border-slate-800 dark:bg-slate-900"
+                  class="bg-surface absolute end-0 z-50 mt-2 w-52 overflow-hidden rounded-xl border border-slate-200 py-1 shadow-xl dark:border-slate-800"
                 >
                   <div class="border-b border-slate-100 px-4 py-2 dark:border-slate-800">
                     <div class="flex items-center justify-between gap-2">
-                      <p
-                        class="text-xs font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400"
-                      >
+                      <p class="text-muted text-xs font-semibold tracking-wider uppercase">
                         Account
                       </p>
                       <span
@@ -101,7 +99,7 @@
                         {{ auth.role }}
                       </span>
                     </div>
-                    <p class="mt-0.5 truncate text-sm font-medium text-slate-900 dark:text-white">
+                    <p class="text-heading mt-0.5 truncate text-sm font-medium">
                       {{ auth.user.email }}
                     </p>
                   </div>

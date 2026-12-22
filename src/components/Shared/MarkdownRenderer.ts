@@ -120,15 +120,13 @@ export default defineComponent({
             );
           } else if (innerMatch.startsWith('***')) {
             parts.push(
-              h(
-                'strong',
-                { key: start, class: 'font-bold italic text-slate-900 dark:text-white' },
-                [parseInlineStyles(innerMatch.slice(3, -3))],
-              ),
+              h('strong', { key: start, class: 'font-bold italic text-heading' }, [
+                parseInlineStyles(innerMatch.slice(3, -3)),
+              ]),
             );
           } else if (innerMatch.startsWith('**')) {
             parts.push(
-              h('strong', { key: start, class: 'font-bold text-slate-900 dark:text-white' }, [
+              h('strong', { key: start, class: 'font-bold text-heading' }, [
                 parseInlineStyles(innerMatch.slice(2, -2)),
               ]),
             );
@@ -388,8 +386,7 @@ export default defineComponent({
               {
                 key: idx,
                 id: headingId(h1Match[1]),
-                class:
-                  'text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-12 mb-6 scroll-mt-24',
+                class: 'text-3xl sm:text-4xl font-extrabold text-heading mt-12 mb-6 scroll-mt-24',
               },
               h1Match[1].trim(),
             ),
@@ -408,7 +405,7 @@ export default defineComponent({
                 key: idx,
                 id: headingId(h2Match[1]),
                 class:
-                  'text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-12 mb-6 border-b dark:border-slate-800 pb-4 scroll-mt-24',
+                  'text-2xl sm:text-3xl font-extrabold text-heading mt-12 mb-6 border-b dark:border-slate-800 pb-4 scroll-mt-24',
               },
               h2Match[1].trim(),
             ),
@@ -426,7 +423,7 @@ export default defineComponent({
               {
                 key: idx,
                 id: headingId(h3Match[1]),
-                class: 'text-2xl font-bold text-slate-900 dark:text-white mt-12 mb-6 scroll-mt-24',
+                class: 'text-2xl font-bold text-heading mt-12 mb-6 scroll-mt-24',
               },
               h3Match[1].trim(),
             ),

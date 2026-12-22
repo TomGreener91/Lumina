@@ -52,6 +52,7 @@
   import { onBeforeUnmount, ref, watch } from 'vue';
   import { AlertCircle, Maximize2, X } from 'lucide-vue-next';
   import mermaid from 'mermaid';
+  import { brand } from '@/branding';
 
   const props = defineProps<{ content: string }>();
 
@@ -61,7 +62,8 @@
 
   mermaid.initialize({
     startOnLoad: true,
-    theme: 'default',
+    theme: brand.mermaid ? 'base' : 'default',
+    themeVariables: brand.mermaid ?? {},
     securityLevel: 'loose',
     fontFamily: 'Inter',
   });

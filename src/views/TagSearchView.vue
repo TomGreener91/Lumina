@@ -3,7 +3,7 @@
     <div class="mx-auto max-w-7xl px-4 py-8 sm:px-8 sm:py-12">
       <!-- Breadcrumbs -->
       <nav
-        class="no-scrollbar mb-8 flex items-center gap-2 overflow-x-auto text-xs whitespace-nowrap text-slate-500 sm:text-sm dark:text-slate-400"
+        class="no-scrollbar text-muted mb-8 flex items-center gap-2 overflow-x-auto text-xs whitespace-nowrap sm:text-sm"
       >
         <RouterLink to="/" aria-label="Home" class="hover:text-brand-600 flex-shrink-0">
           <Home class="h-4 w-4" />
@@ -29,16 +29,14 @@
           <div class="rounded-lg bg-indigo-100 p-2 dark:bg-indigo-900/30">
             <Hash class="h-5 w-5 text-indigo-600 dark:text-indigo-400" />
           </div>
-          <h2 class="text-xl font-bold text-slate-900 sm:text-2xl dark:text-white">
-            Explore Topics
-          </h2>
+          <h2 class="text-heading text-xl font-bold sm:text-2xl">Explore Topics</h2>
         </div>
 
         <div
-          class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-8 dark:border-slate-800 dark:bg-slate-900"
+          class="bg-surface rounded-2xl border border-slate-200 p-5 sm:p-8 dark:border-slate-800"
         >
           <div class="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-            <div class="text-sm text-slate-500 dark:text-slate-400">
+            <div class="text-muted text-sm">
               Switch to another topic to see related documentation.
             </div>
             <div class="relative w-full sm:max-w-xs">
@@ -50,7 +48,7 @@
                 type="text"
                 aria-label="Find a topic"
                 placeholder="Find a topic..."
-                class="focus:ring-brand-500/20 focus:border-brand-500 w-full rounded-lg border border-slate-200 bg-white py-2 ps-9 pe-4 text-sm text-slate-900 transition-all placeholder:text-slate-400 focus:ring-2 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:placeholder:text-slate-500"
+                class="focus:ring-brand-500/20 focus:border-brand-500 text-heading w-full rounded-lg border border-slate-200 bg-white py-2 ps-9 pe-4 text-sm transition-all placeholder:text-slate-400 focus:ring-2 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:placeholder:text-slate-500"
               />
             </div>
           </div>
@@ -100,13 +98,11 @@
               >
                 <Tag class="text-brand-600 dark:text-brand-400 h-6 w-6" />
               </div>
-              <h1
-                class="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white"
-              >
+              <h1 class="text-heading text-3xl font-extrabold tracking-tight sm:text-4xl">
                 Topic: <span class="text-brand-600">{{ tag }}</span>
               </h1>
             </div>
-            <p class="max-w-2xl text-lg text-slate-500 dark:text-slate-400">
+            <p class="text-muted max-w-2xl text-lg">
               Found {{ filteredDocs.length }}
               {{ filteredDocs.length === 1 ? 'document' : 'documents' }} tagged with this topic.
             </p>
@@ -120,7 +116,7 @@
               v-for="doc in filteredDocs"
               :key="doc.id"
               :to="`/docs/${doc.id}`"
-              class="hover:border-brand-300 dark:hover:border-brand-500 hover:shadow-brand-500/5 group flex flex-col rounded-2xl border border-slate-200 bg-white p-6 transition-all duration-300 hover:shadow-xl dark:border-slate-800 dark:bg-slate-900"
+              class="hover:border-brand-300 dark:hover:border-brand-500 hover:shadow-brand-500/5 group bg-surface flex flex-col rounded-2xl border border-slate-200 p-6 transition-all duration-300 hover:shadow-xl dark:border-slate-800"
             >
               <div class="mb-4 flex items-start justify-between">
                 <div class="flex items-center gap-2">
@@ -140,11 +136,11 @@
                 </div>
               </div>
               <h3
-                class="group-hover:text-brand-700 dark:group-hover:text-brand-400 mb-2 text-xl font-bold text-slate-900 transition-colors dark:text-white"
+                class="group-hover:text-brand-700 dark:group-hover:text-brand-400 text-heading mb-2 text-xl font-bold transition-colors"
               >
                 {{ doc.title }}
               </h3>
-              <p class="mb-6 line-clamp-2 flex-1 text-sm text-slate-500 dark:text-slate-400">
+              <p class="text-muted mb-6 line-clamp-2 flex-1 text-sm">
                 {{ doc.summary }}
               </p>
               <div
@@ -156,15 +152,11 @@
           </div>
           <div
             v-else
-            class="rounded-3xl border border-dashed border-slate-200 bg-white py-24 text-center dark:border-slate-800 dark:bg-slate-900"
+            class="bg-surface rounded-3xl border border-dashed border-slate-200 py-24 text-center dark:border-slate-800"
           >
             <Search class="mx-auto mb-4 h-12 w-12 text-slate-300 dark:text-slate-700" />
-            <h3 class="mb-2 text-xl font-bold text-slate-900 dark:text-white">
-              No documents found
-            </h3>
-            <p class="text-slate-500 dark:text-slate-400">
-              We couldn't find any documents matching the tag "{{ tag }}".
-            </p>
+            <h3 class="text-heading mb-2 text-xl font-bold">No documents found</h3>
+            <p class="text-muted">We couldn't find any documents matching the tag "{{ tag }}".</p>
             <RouterLink
               to="/"
               class="text-brand-600 mt-8 inline-flex items-center gap-2 font-semibold hover:underline"
@@ -175,11 +167,11 @@
         </template>
         <div
           v-else
-          class="rounded-3xl border border-dashed border-slate-200 bg-white py-24 text-center dark:border-slate-800 dark:bg-slate-900"
+          class="bg-surface rounded-3xl border border-dashed border-slate-200 py-24 text-center dark:border-slate-800"
         >
           <Hash class="mx-auto mb-4 h-12 w-12 text-slate-300 dark:text-slate-700" />
-          <h3 class="mb-2 text-xl font-bold text-slate-900 dark:text-white">Select a Topic</h3>
-          <p class="text-slate-500 dark:text-slate-400">
+          <h3 class="text-heading mb-2 text-xl font-bold">Select a Topic</h3>
+          <p class="text-muted">
             Choose a topic from the cloud above to see related documentation.
           </p>
         </div>

@@ -3,13 +3,13 @@
     <Loader2 class="text-brand-500 h-8 w-8 animate-spin" />
   </div>
   <div v-else-if="!doc">Doc not found</div>
-  <div v-else class="flex h-screen flex-col bg-white dark:bg-slate-950">
+  <div v-else class="bg-page flex h-screen flex-col">
     <div
       v-if="activeWizard"
       class="animate-in fade-in fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm duration-200"
     >
       <div
-        class="w-full max-w-2xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-900"
+        class="bg-surface w-full max-w-2xl overflow-hidden rounded-2xl border border-slate-200 shadow-2xl dark:border-slate-800"
       >
         <div
           class="flex items-center justify-between border-b border-slate-100 bg-slate-50 px-6 py-4 dark:border-slate-800 dark:bg-slate-950/30"
@@ -50,7 +50,7 @@
     />
 
     <header
-      class="relative z-30 flex items-center justify-between border-b border-slate-200 bg-white px-6 py-3 dark:border-slate-800 dark:bg-slate-900"
+      class="bg-surface relative z-30 flex items-center justify-between border-b border-slate-200 px-6 py-3 dark:border-slate-800"
     >
       <div class="flex items-center gap-4">
         <button
@@ -164,7 +164,7 @@
             ref="textarea"
             v-model="markdownContent"
             aria-label="Markdown content"
-            class="custom-scrollbar absolute inset-0 h-full w-full resize-none bg-white p-8 font-mono text-sm leading-relaxed text-slate-800 outline-none dark:bg-slate-950 dark:text-slate-200"
+            class="custom-scrollbar bg-page absolute inset-0 h-full w-full resize-none p-8 font-mono text-sm leading-relaxed text-slate-800 outline-none dark:text-slate-200"
             placeholder="Start writing markdown..."
           />
         </div>
@@ -174,9 +174,9 @@
         class="custom-scrollbar flex-1 overflow-y-auto bg-slate-50 p-8 dark:bg-slate-900"
       >
         <div
-          class="mx-auto min-h-full max-w-3xl rounded-xl border border-slate-200 bg-white p-12 shadow-sm dark:border-slate-800 dark:bg-slate-950"
+          class="bg-page mx-auto min-h-full max-w-3xl rounded-xl border border-slate-200 p-12 shadow-sm dark:border-slate-800"
         >
-          <h1 class="mb-8 text-4xl font-extrabold text-slate-900 dark:text-white">
+          <h1 class="text-heading mb-8 text-4xl font-extrabold">
             {{ doc.title }}
           </h1>
           <div class="max-w-none">

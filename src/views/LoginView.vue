@@ -1,16 +1,12 @@
 <template>
-  <div
-    class="flex min-h-screen flex-col items-center justify-center bg-slate-50 p-4 dark:bg-slate-950"
-  >
+  <div class="bg-page-alt flex min-h-screen flex-col items-center justify-center p-4">
     <div
-      class="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-xl dark:border-slate-800 dark:bg-slate-900"
+      class="bg-surface w-full max-w-md rounded-2xl border border-slate-200 p-8 shadow-xl dark:border-slate-800"
     >
       <div class="mb-8 flex flex-col items-center justify-center">
         <BrandMark size="lg" class="mb-4" />
-        <h1 class="text-2xl font-bold text-slate-900 dark:text-white">
-          Welcome to {{ brand.name }}
-        </h1>
-        <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">
+        <h1 class="text-heading text-2xl font-bold">Welcome to {{ brand.name }}</h1>
+        <p class="text-muted mt-2 text-sm">
           {{ brand.tagline }}
         </p>
       </div>
@@ -38,7 +34,7 @@
             v-model="email"
             type="email"
             required
-            class="focus:ring-brand-500/50 focus:border-brand-500 w-full rounded-lg border border-slate-300 bg-slate-50 px-4 py-2.5 text-slate-900 transition-colors focus:ring-2 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+            class="focus:ring-brand-500/50 focus:border-brand-500 bg-page-alt w-full rounded-lg border border-slate-300 px-4 py-2.5 text-slate-900 transition-colors focus:ring-2 focus:outline-none dark:border-slate-700 dark:text-slate-100"
             placeholder="you@example.com"
           />
         </div>
@@ -52,7 +48,7 @@
             v-model="password"
             type="password"
             required
-            class="focus:ring-brand-500/50 focus:border-brand-500 w-full rounded-lg border border-slate-300 bg-slate-50 px-4 py-2.5 text-slate-900 transition-colors focus:ring-2 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+            class="focus:ring-brand-500/50 focus:border-brand-500 bg-page-alt w-full rounded-lg border border-slate-300 px-4 py-2.5 text-slate-900 transition-colors focus:ring-2 focus:outline-none dark:border-slate-700 dark:text-slate-100"
             placeholder="••••••••"
           />
           <button
@@ -83,7 +79,7 @@
         >
           {{ loading ? 'Signing in...' : 'Demo Login (Editor)' }}
         </button>
-        <p class="mt-2 text-center text-xs text-slate-500 dark:text-slate-400">
+        <p class="text-muted mt-2 text-center text-xs">
           Try editing and staging changes without creating real pull requests.
         </p>
       </div>

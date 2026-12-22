@@ -1,7 +1,7 @@
 <template>
   <div
     v-if="rows.length > 0"
-    class="my-8 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900"
+    class="bg-surface my-8 overflow-hidden rounded-xl border border-slate-200 shadow-sm dark:border-slate-800"
   >
     <div class="custom-scrollbar overflow-x-auto">
       <table class="w-full min-w-[600px] border-collapse text-start">

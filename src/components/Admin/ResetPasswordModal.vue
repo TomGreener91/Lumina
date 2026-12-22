@@ -4,7 +4,7 @@
     class="animate-in fade-in fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm duration-200"
   >
     <div
-      class="flex max-h-[90vh] w-full max-w-md flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-900"
+      class="bg-surface flex max-h-[90vh] w-full max-w-md flex-col overflow-hidden rounded-2xl border border-slate-200 shadow-2xl dark:border-slate-800"
     >
       <div
         class="flex items-center justify-between border-b border-slate-100 bg-slate-50 px-6 py-4 dark:border-slate-800 dark:bg-slate-950/30"
@@ -44,20 +44,18 @@
         <div
           class="space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950/50"
         >
-          <span
-            class="block text-xs font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400"
-          >
+          <span class="text-muted block text-xs font-semibold tracking-wider uppercase">
             New Temporary Password
           </span>
           <div class="flex items-center gap-2">
             <code
-              class="flex-1 rounded-lg border border-slate-200 bg-white px-3 py-2 font-mono text-sm text-slate-900 select-all dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+              class="bg-surface flex-1 rounded-lg border border-slate-200 px-3 py-2 font-mono text-sm text-slate-900 select-all dark:border-slate-700 dark:text-slate-100"
             >
               {{ completedPassword }}
             </code>
             <button
               type="button"
-              class="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
+              class="bg-surface flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
               @click="copyToClipboard(completedPassword, 'password')"
             >
               <template v-if="copiedField === 'password'">
@@ -107,10 +105,10 @@
           class="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-950/60"
         >
           <p class="text-xs font-semibold tracking-wider text-slate-400 uppercase">Target User</p>
-          <p class="mt-0.5 truncate text-sm font-bold text-slate-900 dark:text-white">
+          <p class="text-heading mt-0.5 truncate text-sm font-bold">
             {{ user.displayName || user.email }}
           </p>
-          <p v-if="user.displayName" class="truncate text-xs text-slate-500 dark:text-slate-400">
+          <p v-if="user.displayName" class="text-muted truncate text-xs">
             {{ user.email }}
           </p>
         </div>
@@ -138,9 +136,7 @@
 
           <div v-if="setNewTempPassword" class="space-y-1.5 ps-6">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-medium text-slate-500 dark:text-slate-400">
-                Temporary Password
-              </span>
+              <span class="text-muted text-xs font-medium"> Temporary Password </span>
               <button
                 type="button"
                 class="text-brand-600 dark:text-brand-400 flex items-center gap-1 text-xs font-medium hover:underline"

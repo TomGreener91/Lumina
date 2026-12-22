@@ -1,6 +1,6 @@
 <template>
   <footer
-    class="flex-none border-t border-slate-200 bg-white text-xs text-slate-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400"
+    class="bg-page text-muted flex-none border-t border-slate-200 text-xs dark:border-slate-800"
   >
     <div
       class="mx-auto flex max-w-[1920px] flex-wrap items-center justify-between gap-2 px-4 py-2 sm:px-6 lg:px-8"
@@ -26,17 +26,14 @@
       aria-labelledby="lumina-update-title"
     >
       <div
-        class="w-full max-w-md space-y-4 rounded-xl border border-slate-200 bg-white p-5 shadow-xl dark:border-slate-800 dark:bg-slate-900"
+        class="bg-surface w-full max-w-md space-y-4 rounded-xl border border-slate-200 p-5 shadow-xl dark:border-slate-800"
       >
         <div class="flex items-start justify-between gap-3">
           <div>
-            <h2
-              id="lumina-update-title"
-              class="text-base font-semibold text-slate-900 dark:text-white"
-            >
+            <h2 id="lumina-update-title" class="text-heading text-base font-semibold">
               New version available
             </h2>
-            <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+            <p class="text-muted mt-0.5 text-xs">
               v{{ latestRelease.version }} is out (running v{{ currentVersion }})
             </p>
           </div>

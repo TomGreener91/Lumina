@@ -4,7 +4,7 @@
     class="animate-in fade-in fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm duration-200"
   >
     <div
-      class="flex max-h-[90vh] w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-900"
+      class="bg-surface flex max-h-[90vh] w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-slate-200 shadow-2xl dark:border-slate-800"
     >
       <div
         class="flex items-center justify-between border-b border-slate-100 bg-slate-50 px-6 py-4 dark:border-slate-800 dark:bg-slate-950/30"
@@ -50,32 +50,26 @@
           class="space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm dark:border-slate-800 dark:bg-slate-950/50"
         >
           <div class="flex justify-between gap-4">
-            <span class="text-slate-500 dark:text-slate-400">Email</span>
-            <span class="truncate font-medium text-slate-900 dark:text-white">{{
-              createdUser.email
-            }}</span>
+            <span class="text-muted">Email</span>
+            <span class="text-heading truncate font-medium">{{ createdUser.email }}</span>
           </div>
           <div class="flex justify-between gap-4">
-            <span class="text-slate-500 dark:text-slate-400">Role</span>
-            <span class="font-semibold text-slate-900 capitalize dark:text-white">{{
-              createdUser.role
-            }}</span>
+            <span class="text-muted">Role</span>
+            <span class="text-heading font-semibold capitalize">{{ createdUser.role }}</span>
           </div>
           <div class="border-t border-slate-200 pt-2 dark:border-slate-800">
-            <span
-              class="mb-1.5 block text-xs font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400"
-            >
+            <span class="text-muted mb-1.5 block text-xs font-semibold tracking-wider uppercase">
               Temporary Password
             </span>
             <div class="flex items-center gap-2">
               <code
-                class="flex-1 rounded-lg border border-slate-200 bg-white px-3 py-2 font-mono text-sm text-slate-900 select-all dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+                class="bg-surface flex-1 rounded-lg border border-slate-200 px-3 py-2 font-mono text-sm text-slate-900 select-all dark:border-slate-700 dark:text-slate-100"
               >
                 {{ tempPassword }}
               </code>
               <button
                 type="button"
-                class="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
+                class="bg-surface flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
                 @click="copyToClipboard(tempPassword, 'password')"
               >
                 <template v-if="copiedField === 'password'">
@@ -142,7 +136,7 @@
             type="email"
             required
             placeholder="teammate@company.com"
-            class="focus:ring-brand-500/40 focus:border-brand-500 w-full rounded-lg border border-slate-300 bg-slate-50 px-3.5 py-2 text-sm text-slate-900 focus:ring-2 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+            class="focus:ring-brand-500/40 focus:border-brand-500 bg-page-alt w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:ring-2 focus:outline-none dark:border-slate-700 dark:text-slate-100"
           />
         </div>
 
@@ -158,7 +152,7 @@
             v-model="displayName"
             type="text"
             placeholder="Alex Rivera"
-            class="focus:ring-brand-500/40 focus:border-brand-500 w-full rounded-lg border border-slate-300 bg-slate-50 px-3.5 py-2 text-sm text-slate-900 focus:ring-2 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+            class="focus:ring-brand-500/40 focus:border-brand-500 bg-page-alt w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:ring-2 focus:outline-none dark:border-slate-700 dark:text-slate-100"
           />
         </div>
 
@@ -187,10 +181,10 @@
                 class="text-brand-600 focus:ring-brand-500 mt-0.5"
               />
               <div>
-                <p class="text-sm font-semibold text-slate-900 dark:text-white">
+                <p class="text-heading text-sm font-semibold">
                   {{ option.label }}
                 </p>
-                <p class="text-xs text-slate-500 dark:text-slate-400">{{ option.description }}</p>
+                <p class="text-muted text-xs">{{ option.description }}</p>
               </div>
             </label>
           </div>

@@ -14,7 +14,7 @@
   />
 
   <aside
-    class="fixed inset-y-0 start-0 z-50 flex h-full w-72 flex-col border-e border-slate-200 bg-white transition-transform duration-300 ease-in-out lg:static dark:border-slate-800 dark:bg-slate-900"
+    class="bg-surface fixed inset-y-0 start-0 z-50 flex h-full w-72 flex-col border-e border-slate-200 transition-transform duration-300 ease-in-out lg:static dark:border-slate-800"
     :class="isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'"
   >
     <!-- Mobile section switcher -->
