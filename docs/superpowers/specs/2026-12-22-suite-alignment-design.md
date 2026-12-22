@@ -44,6 +44,21 @@ The keys in [the Lumina design](2026-12-22-instance-branding-design.md), plus op
 
 `info` and AgencyOS `primary` both use blue in AgencyOS, so `primary` wins there. Status is never shown by colour alone.
 
+## Shared token names
+
+Each app uses these CSS theme names for the roles, renaming its own where they differ. Values do not change: every source keeps its current colours, and instances align their looks later through `branding.json`.
+
+| Token | Replaces in Lumina | Replaces in Waypoint | Replaces in AgencyOS |
+| --- | --- | --- | --- |
+| `primary` (and `-hover`, `-ink`, `-wash`, shades) | `brand-*` | `accent*` | already `primary*` |
+| `success`, `warning`, `danger`, `info` | none | `status-good`, `-warn`, `-bad`, `-done` | already `success`, `danger` |
+| `background` | `page` | `paper` | `bg-base` |
+| `surface` | already `surface` | `sheet` | `bg-surface` |
+| `content` (setting `text`) | `heading` | `ink` | `text-main` |
+| `content-muted` (setting `textMuted`) | `muted` | `ink-2` | `text-muted` |
+
+Raw palette classes such as `slate-200` stay; the package overrides their palettes.
+
 ## 3. Aligned shell
 
 Looks, fonts and navigation stay as they are; AgencyOS keeps its sidebar.
@@ -82,6 +97,7 @@ Each step is its own branch and pull request.
 
 ## Constraints
 
+- Every source keeps its current colours and fonts.
 - With no `branding/` folder each app looks as it does today, apart from the footer changes above.
 - The only new dependency is the branding package.
 
