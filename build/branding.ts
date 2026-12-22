@@ -147,3 +147,86 @@ export function loadBrand(dir: string): Brand {
   };
   return parseBrand(read('branding.json'), read('icon.svg'), read('favicon.svg'));
 }
+
+const SCALE = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950] as const;
+
+/** How much of the given colour each shade keeps; 600 is the colour itself. */
+const MIX: Record<(typeof SCALE)[number], [number, 'white' | 'black' | null]> = {
+  50: [6, 'white'],
+  100: [12, 'white'],
+  200: [25, 'white'],
+  300: [45, 'white'],
+  400: [70, 'white'],
+  500: [88, 'white'],
+  600: [100, null],
+  700: [85, 'black'],
+  800: [70, 'black'],
+  900: [55, 'black'],
+  950: [35, 'black'],
+};
+
+/** Which theme palettes each brand colour replaces, and which shades of them exist. */
+const PALETTES: Partial<Record<ColorKey, [string[], readonly (typeof SCALE)[number][]]>> = {
+  primary: [['brand'], [50, 100, 500, 600, 700, 900]],
+  secondary: [['secondary'], [50, 200, 400, 500, 700]],
+  accent: [['purple', 'indigo'], SCALE],
+  success: [['emerald', 'green'], SCALE],
+  warning: [['amber', 'yellow'], SCALE],
+  danger: [['red', 'rose'], SCALE],
+  info: [['blue'], SCALE],
+  neutral: [['slate', 'gray'], SCALE],
+};
+
+const MODE_TOKENS: Record<ModeKey, string[]> = {
+  background: ['page', 'page-alt'],
+  surface: ['surface'],
+  text: ['heading'],
+  textMuted: ['muted'],
+};
+
+const RADIUS_REM = { sm: 0.25, md: 0.375, lg: 0.5, xl: 0.75, '2xl': 1, '3xl': 1.5 };
+const RADIUS_SCALE = { none: 0, small: 0.5, default: 1, large: 1.5 };
+
+function rule(selector: string, declarations: string[]): string {
+  return declarations.length ? `${selector} {\n  ${declarations.join('\n  ')}\n}` : '';
+}
+
+function modeTokens(colors: Partial<Record<ModeKey, string>>): string[] {
+  return MODE_KEYS.flatMap((key) => {
+    const value = colors[key];
+    return value ? MODE_TOKENS[key].map((token) => `--color-${token}: ${value};`) : [];
+  });
+}
+
+/** Theme overrides for whatever the instance set; empty when it set nothing. */
+export function brandCss(brand: Brand): string {
+  const root: string[] = [];
+  for (const key of COLOR_KEYS) {
+    const hex = brand.colors[key];
+    const palette = PALETTES[key];
+    if (!hex || !palette) continue;
+    const [names, shades] = palette;
+    for (const name of names) {
+      for (const shade of shades) {
+        const [percent, other] = MIX[shade];
+        const value = other ? `color-mix(in oklab, ${hex} ${percent}%, ${other})` : hex;
+        root.push(`--color-${name}-${shade}: ${value};`);
+      }
+    }
+  }
+  if (brand.radius !== 'default') {
+    for (const [size, rem] of Object.entries(RADIUS_REM)) {
+      root.push(`--radius-${size}: ${rem * RADIUS_SCALE[brand.radius]}rem;`);
+    }
+  }
+  if (brand.fonts.sans) root.push(`--font-sans: '${brand.fonts.sans}', sans-serif;`);
+  if (brand.fonts.mono) root.push(`--font-mono: '${brand.fonts.mono}', monospace;`);
+
+  return [
+    rule(':root', root),
+    rule(':root:not(.dark)', modeTokens(brand.colors)),
+    rule(':root.dark', modeTokens(brand.dark)),
+  ]
+    .filter(Boolean)
+    .join('\n');
+}
