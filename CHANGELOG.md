@@ -1,3 +1,9 @@
+## [2.1.2](https://github.com/TomGreener91/Lumina/compare/v2.1.1...v2.1.2) (2026-12-23)
+
+### Bug Fixes
+
+- show the instance name in the footer ([d7ab65a](https://github.com/TomGreener91/Lumina/commit/d7ab65aa8ec3c6e91c0cd31eac3feacade7206d2))
+
 ## [2.1.1](https://github.com/TomGreener91/Lumina/compare/v2.1.0...v2.1.1) (2026-12-22)
 
 ### Bug Fixes
