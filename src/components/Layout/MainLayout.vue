@@ -39,7 +39,7 @@
               class="rounded-md px-3 py-1.5 text-sm font-semibold transition-colors"
               :class="
                 activeRoot?.path === rootNode.path
-                  ? 'bg-primary-50 text-primary-700 dark:bg-primary-500/10 dark:text-primary-400'
+                  ? 'bg-primary-50 text-primary-700 dark:bg-primary-500/20 dark:text-[color-mix(in_oklab,var(--color-primary),white_45%)]'
                   : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200'
               "
             >
@@ -54,7 +54,7 @@
           <button
             v-if="auth.canEdit && workspace.stagedChanges.length > 0"
             type="button"
-            class="bg-primary-50 text-primary-600 dark:bg-primary-500/10 dark:text-primary-400 hover:bg-primary-100 dark:hover:bg-primary-500/20 hidden items-center gap-2 rounded-md px-3 py-1.5 text-sm font-semibold transition-all sm:flex"
+            class="bg-primary-50 text-primary-600 dark:bg-primary-500/10 dark:text-primary-400 hover:bg-primary-100 dark:hover:bg-primary-500/30 hidden items-center gap-2 rounded-md px-3 py-1.5 text-sm font-semibold transition-all sm:flex"
             @click="isPublishModalOpen = true"
           >
             <Save class="h-4 w-4" />
@@ -64,7 +64,7 @@
           <button
             type="button"
             aria-label="Search documentation"
-            class="hover:border-primary-500 group flex items-center gap-2 rounded-md border border-slate-200 bg-slate-50 px-2 py-1.5 text-slate-400 transition-all sm:px-3 md:w-56 lg:w-64 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-500"
+            class="hover:border-primary-500 group flex items-center gap-2 rounded-md border border-slate-200 bg-slate-50 px-2 py-1.5 text-slate-400 transition-all sm:px-3 md:w-56 lg:w-64 dark:border-slate-500 dark:bg-slate-800 dark:text-slate-300"
             @click="docs.isSearchOpen = true"
           >
             <Search class="group-hover:text-primary-500 h-4 w-4 shrink-0" />
@@ -75,7 +75,7 @@
             <div v-if="auth.isReady && auth.user" class="relative">
               <button
                 type="button"
-                class="text-primary-500 rounded-full p-2 transition-colors hover:bg-slate-100 focus:outline-none dark:hover:bg-slate-800"
+                class="text-primary-500 rounded-full p-2 transition-colors hover:bg-slate-100 focus:outline-none dark:text-[color-mix(in_oklab,var(--color-primary),white_45%)] dark:hover:bg-slate-800"
                 :title="`Logged in as ${auth.user.email}`"
                 @click="isProfileMenuOpen = !isProfileMenuOpen"
               >

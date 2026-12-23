@@ -107,7 +107,7 @@
               </div>
               <RouterLink
                 to="/tags"
-                class="text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-900/30 border-primary-100 dark:border-primary-800 hover:bg-primary-100 dark:hover:bg-primary-900/50 flex items-center justify-center gap-2 rounded-lg border px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors"
+                class="text-primary-600 bg-primary-50 dark:bg-primary-900/30 border-primary-100 dark:border-primary-500/50 hover:bg-primary-100 dark:hover:bg-primary-900/50 flex items-center justify-center gap-2 rounded-lg border px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors dark:text-[color-mix(in_oklab,var(--color-primary),white_45%)]"
               >
                 <Tag class="h-4 w-4" />
                 Full Topic Browser
