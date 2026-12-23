@@ -5,7 +5,7 @@
     <div
       class="mx-auto flex max-w-[1920px] flex-wrap items-center justify-between gap-2 px-4 py-2.5 sm:px-6 lg:px-8"
     >
-      <span class="font-mono">Lumina v{{ currentVersion }}</span>
+      <span class="font-mono">{{ brand.name }} v{{ currentVersion }}</span>
 
       <button
         v-if="updateAvailable && latestRelease"
@@ -78,6 +78,7 @@
 
 <script setup lang="ts">
   import { ref } from 'vue';
+  import { brand } from '@/branding';
   import { ArrowUpCircle, ExternalLink, X } from 'lucide-vue-next';
   import { useLatestRelease } from '@/composables/useLatestRelease';
 
