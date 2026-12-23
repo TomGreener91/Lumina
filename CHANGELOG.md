@@ -1,3 +1,9 @@
+## [2.1.3](https://github.com/TomGreener91/Lumina/compare/v2.1.2...v2.1.3) (2026-12-23)
+
+### Bug Fixes
+
+- brighten header and topic browser buttons in dark mode ([4bef0df](https://github.com/TomGreener91/Lumina/commit/4bef0df27a0b1565a7174ff6c5a3a2d3e1ab35e9))
+
 ## [2.1.2](https://github.com/TomGreener91/Lumina/compare/v2.1.1...v2.1.2) (2026-12-23)
 
 ### Bug Fixes
