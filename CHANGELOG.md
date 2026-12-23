@@ -1,3 +1,9 @@
+## [2.1.4](https://github.com/TomGreener91/Lumina/compare/v2.1.3...v2.1.4) (2026-12-23)
+
+### Bug Fixes
+
+- define the missing primary colour shades ([83ee9c1](https://github.com/TomGreener91/Lumina/commit/83ee9c1a603653f693f05ad08098fdb14401a38b))
+
 ## [2.1.3](https://github.com/TomGreener91/Lumina/compare/v2.1.2...v2.1.3) (2026-12-23)
 
 ### Bug Fixes
