@@ -31,10 +31,7 @@ void test('hover and focus styles keep their dark-mode value beside theme tokens
           ) {
             continue;
           }
-          const covered = classes.some(
-            (c) =>
-              c.startsWith(`dark:${match[1]}${property}-`) && !/-primary-(200|300|400|800)/.test(c),
-          );
+          const covered = classes.some((c) => c.startsWith(`dark:${match[1]}${property}-`));
           if (!covered) offenders.push(`${file}: ${token} ${name}`);
         }
       }

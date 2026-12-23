@@ -23,7 +23,7 @@ const brandingOptions: Options = {
       'The central knowledge base for technical processes, architecture, and coding standards. Everything you need to build at {name}.',
   },
   targets: {
-    primary: scale('primary', [50, 100, 500, 600, 700, 900]),
+    primary: scale('primary', [50, 100, 200, 300, 400, 500, 600, 700, 800, 900]),
     secondary: scale('secondary', [50, 200, 400, 500, 600, 700]),
     accent: [...scale('purple'), ...scale('indigo')],
     success: [...scale('emerald'), ...scale('green')],
